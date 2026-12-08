@@ -1,0 +1,87 @@
+# Joseph Ayomide — Portfolio (rebuild)
+
+A complete rebuild of `josephayomide.base44.app` — same words, better design, plus a full admin panel.
+
+- **Home hero** rebuilt around the reference: dark nav pill, "Hello" tag, big headline with the
+  name in italic serif, a portrait arching out of the middle with a *Portfolio / Hire me* strip
+  on the photo, a quote card on the left and a proof card on the right.
+- **Admin panel** at `#/admin` — edit every word, upload images, add projects and testimonials,
+  change the accent colour, connect Supabase and publish.
+- **Content is unchanged.** Every headline, paragraph, stat, project and tool came over verbatim.
+
+## Run it
+
+Works from the repository root — Vercel will detect Vite automatically.
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # static build in dist/
+```
+
+Deploy the `dist/` folder to Vercel (or any static host). `vercel.json` already handles routing.
+
+## The admin panel
+
+Open `#/admin` and sign in:
+
+| Mode | Login |
+| --- | --- |
+| No Supabase keys yet | password `stayfit2026` (demo, browser-only) |
+| Supabase keys added | your Supabase email + password (real auth) |
+
+What you can do:
+
+- **Home & Hero** — swap the portrait, change the arch shape, edit the headline split,
+  the quote card, the proof card and both buttons.
+- **About & Stats** — name, role, location, the four counters, the tool ticker.
+- **Services** — all three services with who-it's-for and scope, plus the six deliverable cards.
+- **Projects** — every field of all five case studies, each with its own image slot.
+- **Testimonials** — add client quotes; the section hides its placeholder once you add one.
+- **Contact & Links** — LinkedIn, email, WhatsApp, Upwork, Calendly and the form endpoint.
+- **SEO & Sharing** — title, description, keywords and the social share image, with a live Google preview.
+- **Theme** — six palettes, a custom accent colour, corner radius and grain texture.
+- **Publishing** — Supabase connection, deploy hook, analytics id, reset.
+
+Images you upload are compressed in the browser, stored locally while you work, then pushed to
+Supabase Storage when you press **Publish**.
+
+## Publishing setup (Supabase + Vercel, ~5 minutes)
+
+1. Create a Supabase project.
+2. **SQL editor** → paste and run the block shown in *Admin → Publishing → Supabase setup*.
+   It creates the `site_content` table with public read and authenticated write.
+3. **Storage** → create a **public** bucket named `site-images`.
+4. **Authentication → Users** → add an admin user with your email and a password.
+5. **Project settings → API** → copy the Project URL and the `anon public` key into
+   *Admin → Publishing*, then press **Test connection**.
+6. Sign out and back in — the admin now uses real Supabase login, and **Publish** writes to the
+   database every visitor reads.
+7. Optional: add a Vercel deploy hook URL so publishing also triggers a rebuild.
+
+Until step 5 is done everything still works — edits are stored in your browser so you can build
+the whole site before connecting anything.
+
+## What still needs your input
+
+| Needed | Where it goes | Why it matters |
+| --- | --- | --- |
+| **Your portrait** (cut-out, 3:4, ≥900px) | Admin → Home & Hero | Replaces the monogram placeholder in the arch |
+| **Workflow screenshots** (1600×1000) | Admin → Projects | Each of the 5 case studies has its own slot |
+| **Testimonials** (quote, name, role, photo) | Admin → Testimonials | Real client proof lifts conversion most |
+| **Calendly link** | Admin → Contact | Turns the booking panel into a live scheduler |
+| **Object storage / Supabase keys** | Admin → Publishing | Makes edits visible to every visitor, not just you |
+| **Logo or preferred monogram** | Admin → Home & Hero | Used in the nav, footer and share card |
+
+## Structure
+
+```
+src/
+  components/    Nav, Hero, Portrait, Ticker, About, Services, Work, Roi,
+                 Testimonials, FinalCta, Footer, ErrorBoundary, ui primitives
+  pages/         Home, Portfolio, Project case study, Contact
+  admin/         Admin shell, 12 editors, form controls, image picker, copy + media
+  lib/           content model, store, tiny hash router, IndexedDB images,
+                 Supabase publish, analytics, scroll spy
+public/          favicon, robots.txt, sitemap.xml
+```

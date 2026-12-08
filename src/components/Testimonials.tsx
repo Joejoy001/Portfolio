@@ -1,0 +1,46 @@
+import { useContent } from "../lib/store";
+import { Reveal, SectionHeading, Stars } from "./ui";
+import { useImage } from "../lib/useImage";
+
+function Avatar({ src, name }: { src: string; name: string }) {
+  const url = useImage(src);
+  return url ? <img src={url} alt={name} className="h-full w-full object-cover" /> : <>{name.slice(0, 1)}</>;
+}
+
+export function Testimonials() {
+  const { testimonials } = useContent();
+  const items = testimonials.items;
+
+  // an empty testimonial wall looks unfinished — hide it until there is real proof
+  if (items.length === 0) return null;
+
+  return (
+    <section id="testimonials" className="scroll-mt-28 border-y border-line bg-cream-deep/40 py-20 md:py-28">
+      <div className="container-x">
+        <Reveal>
+          <SectionHeading eyebrow={testimonials.eyebrow} title={testimonials.heading} align="center" />
+        </Reveal>
+
+        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {items.map((t, i) => (
+            <Reveal key={t.id} delay={i * 70} as="article" className="h-full">
+              <figure className="card flex h-full flex-col p-6">
+                <Stars className="text-[var(--accent)]" />
+                <blockquote className="mt-4 flex-1 text-[0.96rem] leading-relaxed text-ink/80">“{t.quote}”</blockquote>
+                <figcaption className="mt-5 flex items-center gap-3 border-t border-line pt-4">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full bg-cream-deep text-[0.8rem] font-extrabold text-ink/60">
+                    {t.avatar ? <Avatar src={t.avatar} name={t.name} /> : t.name.slice(0, 1)}
+                  </span>
+                  <span>
+                    <span className="block text-[0.86rem] font-extrabold text-ink">{t.name}</span>
+                    <span className="block text-[0.74rem] text-muted">{t.role}</span>
+                  </span>
+                </figcaption>
+              </figure>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
