@@ -10,9 +10,12 @@ class TrustProxies extends Middleware
     /**
      * The trusted proxies for this application.
      *
-     * @var array
+     * Trust all proxies: the app is designed to run behind a load balancer
+     * or reverse proxy (e.g. Vercel, nginx) that sets X-Forwarded-* headers.
+     *
+     * @var array|string
      */
-    protected $proxies;
+    protected $proxies = '*';
 
     /**
      * The headers that should be used to detect proxies.
