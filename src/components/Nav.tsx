@@ -159,13 +159,6 @@ export function Nav() {
               </Link>
             ))}
           </div>
-          <a
-            href={content.contact.links.find((l) => l.kind === "email")?.href ?? "#"}
-            className="mt-3 flex items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-4 py-3 text-sm font-bold text-white"
-          >
-            Send a brief
-            <ArrowUpRight size={15} strokeWidth={2.6} />
-          </a>
         </div>
       </div>
     </motion.header>

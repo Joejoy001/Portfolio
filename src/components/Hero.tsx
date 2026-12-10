@@ -63,16 +63,13 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: ease.out }}
         >
-          <a
-            href="#/contact"
-            className="group inline-flex items-center gap-2 rounded-full border border-line bg-white/85 px-4 py-1.5 shadow-sm backdrop-blur transition-all hover:-translate-y-0.5 hover:border-[var(--accent)]/45"
-          >
+          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white/85 px-4 py-1.5 shadow-sm backdrop-blur">
             <span className="relative flex h-2 w-2">
               <span className="pulse-dot absolute inset-0 rounded-full bg-[var(--accent)]" />
             </span>
             <span className="text-[0.76rem] font-extrabold tracking-tight text-ink">{hero.kicker}</span>
             <span className="wave-hand inline-block text-[0.85rem]">👋</span>
-          </a>
+          </span>
         </motion.div>
 
         {/* headline — each line rises on its own beat */}

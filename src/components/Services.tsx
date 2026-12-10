@@ -96,15 +96,15 @@ export function Services() {
                   </motion.div>
 
                   <div className="relative mt-auto pt-6">
-                    <Link
-                      to="/contact"
+                    <span
                       className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[0.78rem] font-extrabold transition-colors ${
-                        active ? "bg-[var(--accent)] text-white" : "bg-cream-deep text-ink/70 group-hover:bg-[var(--accent-soft)] group-hover:text-[var(--accent)]"
+                        active
+                          ? "bg-[var(--accent)] text-white"
+                          : "bg-cream-deep text-ink/55 group-hover:bg-[var(--accent-soft)] group-hover:text-[var(--accent)]"
                       }`}
                     >
-                      Start this project
-                      <ArrowRight size={13} strokeWidth={3} className="transition-transform group-hover:translate-x-0.5" />
-                    </Link>
+                      {active ? "Read the scope above" : "Tap to expand"}
+                    </span>
                   </div>
                 </motion.button>
               </StaggerItem>

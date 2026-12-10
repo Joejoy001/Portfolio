@@ -3,9 +3,7 @@ import { useContent } from "../lib/store";
 import { SectionHeading, Eyebrow } from "./ui";
 import { Rise, motion } from "./motion/prim";
 import { AnimatePresence } from "motion/react";
-import { ArrowRight, Calculator, Clock3, TrendingUp } from "lucide-react";
-import { Link } from "../lib/router";
-import { track } from "../lib/analytics";
+import { Calculator, Clock3, TrendingUp } from "lucide-react";
 
 /** Digits roll to their new value whenever the inputs change. */
 function AnimatedMoney({ value, prefix = "" }: { value: number; prefix?: string }) {
@@ -162,23 +160,6 @@ export function Roi() {
                     <p className="display mt-2 text-[1.6rem] leading-none text-white"><AnimatedMoney value={costYear} prefix="$" /></p>
                   </div>
                 </div>
-              </div>
-
-              <div className="mt-auto pt-8">
-                <Link
-                  to="/contact"
-                  onClick={() => track("roi_click", { costYear: String(costYear) })}
-                  className="group flex w-full items-center justify-between rounded-full bg-cream px-5 py-3.5 text-[0.92rem] font-extrabold text-ink transition-transform hover:-translate-y-0.5"
-                >
-                  {roi.ctaLabel}
-                  <span className="flex items-center gap-1.5">
-                    Contact me
-                    <ArrowRight size={15} strokeWidth={3} className="transition-transform group-hover:translate-x-1" />
-                  </span>
-                </Link>
-                <p className="mt-3 text-center text-[0.7rem] text-cream/40">
-                  Based on 22 working days a month, 264 a year.
-                </p>
               </div>
             </div>
           </Rise>

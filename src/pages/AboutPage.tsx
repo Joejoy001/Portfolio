@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import { useContent } from "../lib/store";
 import { Eyebrow } from "../components/ui";
-import { ArrowUpRight, BadgeCheck, CalendarDays, MapPin } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, MapPin } from "lucide-react";
 import { Link } from "../lib/router";
 import { useImage } from "../lib/useImage";
 import { mailtoFor } from "../lib/contact";
@@ -129,25 +129,6 @@ export function AboutPage() {
                 {identity.email}
                 <ArrowUpRight size={14} strokeWidth={2.8} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
-              {c.contact.calendly ? (
-                <a
-                  href={c.contact.calendly}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-5 py-2.5 text-[0.84rem] font-bold text-ink transition-colors hover:border-ink/30"
-                >
-                  <CalendarDays size={14} className="accent-text" />
-                  Book a call
-                </a>
-              ) : (
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-5 py-2.5 text-[0.84rem] font-bold text-ink transition-colors hover:border-ink/30"
-                >
-                  <CalendarDays size={14} className="accent-text" />
-                  Book a call
-                </Link>
-              )}
             </div>
           </div>
         </div>

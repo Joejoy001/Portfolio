@@ -98,10 +98,10 @@ export function Portrait({ content, className = "", size = "hero" }: Props) {
               />
             </a>
             <a
-              href="#/contact"
+              href="#/about"
               className="rounded-full px-4 py-2.5 text-[0.82rem] font-bold text-white transition-colors hover:bg-white/15"
             >
-              Hire me
+              About me
             </a>
           </div>
         </motion.div>

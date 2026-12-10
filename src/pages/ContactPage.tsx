@@ -111,7 +111,7 @@ export function ContactPage() {
             <div className="mt-7 flex flex-wrap gap-3">
               <a
                 href="#book-call"
-                className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-[0.9rem] font-bold text-cream transition-transform hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-3 text-[0.9rem] font-bold text-white transition-transform hover:-translate-y-0.5"
               >
                 <CalendarDays size={15} /> Book a 30-min call
               </a>
@@ -126,35 +126,26 @@ export function ContactPage() {
             </div>
           </Rise>
 
-          {/* channels */}
-          <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {/* channels — wide horizontal cards, two per row */}
+          <div className="mt-9 grid gap-3 sm:grid-cols-2">
             {contact.links.map((l, i) => (
-              <Rise key={l.label} delay={i * 60}>
+              <Rise key={l.label} delay={i * 55}>
                 <a
                   href={l.href}
                   target={l.href.startsWith("http") ? "_blank" : undefined}
                   rel={l.href.startsWith("http") ? "noreferrer noopener" : undefined}
-                  className="group flex h-full flex-col justify-between rounded-2xl border border-line bg-white p-5 transition-all hover:-translate-y-1 hover:border-ink/25"
+                  className="group flex h-full items-start gap-4 rounded-2xl border border-line bg-white px-5 py-4 transition-all hover:-translate-y-0.5 hover:border-ink/25 hover:shadow-[0_20px_44px_-38px_rgba(17,19,23,.7)]"
+                  style={{ ["--brand" as string]: brandColor(l.kind as BrandKey) }}
                 >
-                  <div className="flex items-start justify-between">
-                    <span
-                      className="grid h-9 w-9 place-items-center rounded-lg bg-cream-deep text-ink/60 transition-all group-hover:scale-105"
-                      style={{ ["--brand" as string]: brandColor(l.kind as BrandKey) }}
-                    >
-                      <BrandMark
-                        brand={l.kind as BrandKey}
-                        size={17}
-                        className="transition-colors group-hover:text-[var(--brand)]"
-                      />
-                    </span>
-                    <ArrowUpRight size={15} className="text-ink/20 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </div>
-                  <div className="mt-8">
-                    <p className="break-all text-[0.88rem] font-extrabold leading-tight text-ink">
+                  <span className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line bg-cream/60 text-ink/70 transition-colors group-hover:border-transparent group-hover:bg-[var(--brand)]/10 group-hover:text-[var(--brand)]">
+                    <BrandMark brand={l.kind as BrandKey} size={18} />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block break-all text-[0.9rem] font-extrabold leading-snug text-ink">
                       {l.kind === "email" ? identity.email : l.label}
-                    </p>
-                    <p className="mt-1 text-[0.75rem] text-muted">{l.sub}</p>
-                  </div>
+                    </span>
+                    <span className="mt-0.5 block text-[0.8rem] leading-snug text-muted">{l.sub}</span>
+                  </span>
                 </a>
               </Rise>
             ))}
@@ -163,7 +154,7 @@ export function ContactPage() {
       </section>
 
       {/* project brief — one full-width panel so the form gets the room */}
-      <section className="pb-16">
+      <section id="project-brief" className="scroll-mt-28 pb-10">
         <div className="container-x">
           <Rise>
             <div className="card p-6 sm:p-9">
@@ -218,22 +209,20 @@ export function ContactPage() {
                 </div>
               ) : (
                 <form onSubmit={onSubmit} className="grid gap-4">
-                  <div className="grid gap-6 border-b border-line pb-6 md:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] md:items-start">
+                  <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line pb-4">
                     <div className="min-w-0">
-                      <Eyebrow>Project brief</Eyebrow>
-                      <h2 className="display mt-2 text-[clamp(1.7rem,2.6vw,2.2rem)] leading-tight text-ink">
+                      <p className="font-mono text-[0.64rem] uppercase tracking-[0.16em] text-ink/35">
+                        {"// Tell me about your project:"}
+                      </p>
+                      <h2 className="display mt-1.5 text-[clamp(1.55rem,2.6vw,2rem)] leading-tight text-ink">
                         {contact.formHeading}
                       </h2>
-                      <p className="mt-3 max-w-xl text-[0.92rem] leading-relaxed text-muted">{contact.formIntro}</p>
                     </div>
-                    <div className="rounded-2xl bg-cream-deep/60 p-4 md:mt-1">
-                      <p className="text-[0.82rem] font-extrabold leading-snug text-ink">{contact.formSub}</p>
-                      <p className="mt-1.5 text-[0.76rem] leading-relaxed text-muted">
-                        Calls run 30 minutes, shared as Google Meet. Bring the messy version of your workflow — that is
-                        the useful one.
-                      </p>
-                    </div>
+                    <a href="#book-call" className="shrink-0 pt-1 text-[0.78rem] font-bold text-[var(--accent)] underline-offset-4 hover:underline">
+                      Prefer to talk? Book a call
+                    </a>
                   </div>
+                  <p className="-mt-1 max-w-3xl text-[0.9rem] leading-relaxed text-muted">{contact.formIntro}</p>
 
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
@@ -337,57 +326,52 @@ export function ContactPage() {
         </div>
       </section>
 
-      {/* booking */}
+      {/* booking — reference layout: heading + copy, then the scheduler */}
       <section id="book-call" className="scroll-mt-28 pb-20">
         <div className="container-x">
-          <div className="overflow-hidden rounded-[1.75rem] border border-line bg-cream-deep/50">
-            <div className="grid gap-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-              <div className="p-7 sm:p-10">
-                <Eyebrow>Book a call</Eyebrow>
-                <h2 className="display mt-3 text-[1.9rem] text-ink">Pick a time that works for you.</h2>
-                <p className="mt-3 max-w-md text-[0.94rem] leading-relaxed text-muted">
-                  See my live availability below and grab a 30-minute slot to dig into your project. Powered by
-                  Calendly, synced to my Google Calendar.
-                </p>
-                {contact.calendly ? (
-                  <Button href={contact.calendly} target="_blank" rel="noreferrer noopener" size="lg" className="mt-6">
-                    Open Calendly
-                  </Button>
-                ) : (
-                  <div className="mt-6 rounded-xl border border-dashed border-line bg-white/60 p-4">
-                    <p className="text-[0.82rem] font-bold text-ink">Calendly link not connected yet</p>
-                    <p className="mt-1 text-[0.78rem] text-muted">
-                      Add your booking link in Admin → Contact and this panel becomes a live scheduler.
-                    </p>
-                  </div>
-                )}
-              </div>
-              <div className="relative min-h-[16rem] bg-white p-3">
-                {contact.calendly ? (
-                  <iframe
-                    title="Calendly booking"
-                    src={contact.calendly}
-                    className="h-[22rem] w-full rounded-xl border-0"
-                    loading="lazy"
-                  />
-                ) : (
-                  <div className="grid h-full min-h-[15rem] place-items-center rounded-xl bg-[linear-gradient(135deg,#f7f4ed,#efeade)]">
-                    <div className="text-center">
-                      <CalendarDays size={22} className="mx-auto text-ink/25" />
-                      <p className="mt-2 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-ink/30">
-                        Calendly
-                      </p>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
+          <Rise>
+            <p className="eyebrow text-ink/45">Book a call</p>
+            <h2 className="display mt-2.5 text-[clamp(1.7rem,3.4vw,2.4rem)] text-ink">
+              Pick a time that <span className="accent-word">works for you.</span>
+            </h2>
+            <p className="mt-2 max-w-2xl text-[0.92rem] leading-relaxed text-muted">
+              See my live availability below and grab a 30-minute slot to dig into your project. Powered by Calendly,
+              synced to my Google Calendar.
+            </p>
+          </Rise>
 
-          <p className="mt-8 text-center text-[0.8rem] text-muted">
-            Prefer email? <Link to="/contact" className="font-bold text-ink underline-offset-4 hover:underline">Write a brief</Link>{" "}
-            and it lands straight in my inbox.
-          </p>
+          <Rise delay={0.06}>
+            <div className="mt-6 overflow-hidden rounded-[1.6rem] border border-line bg-white">
+              {contact.calendly ? (
+                <iframe
+                  title="Calendly booking — pick a time"
+                  src={contact.calendly}
+                  className="h-[42rem] w-full border-0"
+                  loading="lazy"
+                />
+              ) : (
+                <div className="grid min-h-[24rem] place-items-center bg-[linear-gradient(135deg,#fbf9f4,#f2ece0)] p-8">
+                  <div className="max-w-sm text-center">
+                    <span className="mx-auto grid h-12 w-12 place-items-center rounded-xl border border-line bg-white text-ink/40">
+                      <CalendarDays size={20} />
+                    </span>
+                    <p className="mt-4 font-mono text-[0.66rem] uppercase tracking-[0.18em] text-ink/35">Calendly</p>
+                    <p className="mt-2 text-[0.92rem] font-extrabold text-ink">Booking link not connected yet</p>
+                    <p className="mt-1.5 text-[0.82rem] leading-relaxed text-muted">
+                      Add it in Admin → Contact and this panel becomes a live scheduler, synced to your calendar.
+                    </p>
+                    <a
+                      href="#project-brief"
+                      className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2.5 text-[0.8rem] font-bold text-cream"
+                    >
+                      Write a brief instead
+                      <ArrowUpRight size={13} strokeWidth={2.8} />
+                    </a>
+                  </div>
+                </div>
+              )}
+            </div>
+          </Rise>
         </div>
       </section>
 
