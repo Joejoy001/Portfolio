@@ -126,6 +126,7 @@ export type SiteContent = {
     calendly: string;
     formEndpoint: string;
     formHeading: string;
+    formIntro: string;
     formSub: string;
   };
   footer: { note: string };

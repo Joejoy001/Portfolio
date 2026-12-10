@@ -430,8 +430,10 @@ export const defaultContent: SiteContent = {
     ],
     calendly: "",
     formEndpoint: "",
-    formHeading: "Tell me about your project:",
-    formSub: "Prefer to talk? Book a call",
+    formHeading: "Tell me about your project.",
+    formIntro:
+      "The more you share, the sharper the first reply. Describe what eats your team's time today, what you wish happened automatically, and any deadline you're working towards. I read every brief personally and come back with a plan, not a pitch deck.",
+    formSub: "Prefer to talk it through? Book a call instead.",
   },
   footer: {
     note: "AI Automation Specialist and Workflow Strategist. I help businesses build systems that remove repetitive work and scale without extra effort.",

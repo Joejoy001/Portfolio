@@ -219,12 +219,14 @@ export function ContactPage() {
                 </div>
               ) : (
                 <form onSubmit={onSubmit} className="grid gap-4">
-                  <div className="flex items-center justify-between">
-                    <div>
+                  <div className="flex items-start justify-between gap-4 border-b border-line pb-5">
+                    <div className="min-w-0">
                       <Eyebrow>Project brief</Eyebrow>
-                      <h2 className="display mt-2 text-[1.5rem] text-ink">{contact.formHeading}</h2>
+                      <h2 className="display mt-2 text-[1.7rem] leading-tight text-ink">{contact.formHeading}</h2>
+                      <p className="mt-3 max-w-lg text-[0.9rem] leading-relaxed text-muted">{contact.formIntro}</p>
+                      <p className="mt-3 text-[0.8rem] font-bold text-ink/45">{contact.formSub}</p>
                     </div>
-                    <Terminal size={20} className="text-ink/20" />
+                    <Terminal size={20} className="mt-1 shrink-0 text-ink/20" />
                   </div>
 
                   <div className="grid gap-4 sm:grid-cols-2">
@@ -297,12 +299,16 @@ export function ContactPage() {
                     <textarea
                       id="details"
                       required
-                      rows={5}
-                      className="field resize-y"
-                      placeholder="What is happening manually today, and what should happen on its own?"
+                      rows={9}
+                      className="field resize-y leading-relaxed"
+                      placeholder="What is happening manually today, and what should happen on its own? Walk me through the workflow: who does it, how often, and how long it takes. Mention the tools involved, and anything that has to stay the same."
                       value={form.details}
                       onChange={(e) => setForm({ ...form, details: e.target.value })}
                     />
+                    <div className="mt-1 flex items-center justify-between">
+                      <p className="text-[0.72rem] text-muted">A few sentences is plenty to start.</p>
+                      <p className="font-mono text-[0.68rem] text-ink/30">{form.details.length} characters</p>
+                    </div>
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
