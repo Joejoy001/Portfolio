@@ -85,6 +85,19 @@ The panel is locked to **one owner account only**:
 
 Change the password in **Admin → Security**. If it is ever forgotten, the
 login screen has an "email me a reset link" button.
+
+**If sign-in says "Invalid login credentials":**
+
+1. Confirm the email is exactly `josephayomide013@gmail.com` — the field shows
+   the address it actually sent, lowercased, under any error.
+2. Use the reset link on the login screen to set a known password.
+3. Check Supabase → Authentication → Users that the account still exists and
+   is confirmed. Recreating a user by hand in SQL does not work: GoTrue must
+   write the record itself (its `instance_id` has to match the auth service).
+   Create accounts with **Add user** in the dashboard.
+
+Sessions now persist across reloads (`ayomide.admin.session`), and an expired
+token is cleared automatically on mount.
 | Supabase keys added | your Supabase email + password (real auth) |
 
 What you can do:

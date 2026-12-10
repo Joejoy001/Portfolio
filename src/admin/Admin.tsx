@@ -129,6 +129,22 @@ export function Admin() {
 
   useEffect(() => {
     document.body.style.background = "#f7f4ed";
+    // a token from an earlier visit can be expired or point at a deleted
+    // user, which makes every request fail with "invalid credentials".
+    // Drop it once on mount and let the fresh session decide.
+    try {
+      for (const key of Object.keys(localStorage)) {
+        if (key.startsWith("ayomide.admin.session") && !key.endsWith("-code-verifier")) {
+          const raw = localStorage.getItem(key);
+          if (!raw) continue;
+          const parsed = JSON.parse(raw);
+          const expires = parsed?.expires_at ?? 0;
+          if (expires && expires * 1000 < Date.now()) localStorage.removeItem(key);
+        }
+      }
+    } catch {
+      /* storage unavailable — nothing to clean */
+    }
   }, []);
 
   useEffect(() => {
@@ -178,6 +194,9 @@ export function Admin() {
                     type="email"
                     className="field"
                     autoFocus
+                    autoComplete="username"
+                    autoCapitalize="none"
+                    spellCheck={false}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@studio.com"
@@ -188,7 +207,8 @@ export function Admin() {
                 <input
                   type="password"
                   className="field"
-                  autoFocus
+                  autoFocus={!supabaseMode}
+                  autoComplete="current-password"
                   value={pw}
                   onChange={(e) => {
                     setPw(e.target.value);
@@ -197,7 +217,14 @@ export function Admin() {
                   placeholder="••••••••"
                 />
               </Field>
-              {pwErr && <p className="text-[0.78rem] font-bold text-red-600">{pwErr}</p>}
+              {pwErr && (
+                <div className="rounded-xl border border-red-200 bg-red-50 px-3 py-2">
+                  <p className="text-[0.78rem] font-bold leading-relaxed text-red-700">{pwErr}</p>
+                  {email && (
+                    <p className="mt-1 font-mono text-[0.68rem] text-red-500/80">trying: {email.trim().toLowerCase()}</p>
+                  )}
+                </div>
+              )}
               <button
                 type="submit"
                 className="mt-1 rounded-full bg-[var(--accent)] px-5 py-3 text-[0.9rem] font-extrabold text-white transition-transform hover:-translate-y-0.5"

@@ -42,7 +42,16 @@ function getClient(): SupabaseClient | null {
   if (!url || !key) return null;
   const id = `${url}::${key}`;
   if (client && clientKey === id) return client;
-  client = createClient(url, key, { auth: { persistSession: false } });
+  client = createClient(url, key, {
+    auth: {
+      // stay signed in across reloads — the admin is a long-lived workspace,
+      // not a one-off form
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: false,
+      storageKey: "ayomide.admin.session",
+    },
+  });
   clientKey = id;
   return client;
 }
@@ -66,9 +75,29 @@ export function authConfigured() {
 export async function signInAdmin(email: string, password: string) {
   const sb = getClient();
   if (!sb) return { ok: false, message: "Add your Supabase keys first." };
-  const { error } = await sb.auth.signInWithPassword({ email, password });
-  if (error) return { ok: false, message: error.message };
-  return { ok: true, message: "Signed in." };
+
+  const cleanEmail = email.trim().toLowerCase();
+  const { data, error } = await sb.auth.signInWithPassword({ email: cleanEmail, password });
+
+  if (error) {
+    const msg = error.message.toLowerCase();
+    if (msg.includes("invalid login credentials")) {
+      return {
+        ok: false,
+        message: "That email and password do not match an account. Check for typos, or use the reset link below.",
+      };
+    }
+    if (msg.includes("email not confirmed")) {
+      return { ok: false, message: "This email is not confirmed yet. Confirm it in Supabase → Authentication → Users." };
+    }
+    if (msg.includes("failed to fetch") || msg.includes("network")) {
+      return { ok: false, message: "Could not reach Supabase. Check the project URL and your connection." };
+    }
+    return { ok: false, message: error.message };
+  }
+
+  if (!data.session) return { ok: false, message: "Signed in but no session was returned. Try again." };
+  return { ok: true, message: `Signed in as ${data.session.user.email}.` };
 }
 
 export async function signOutAdmin() {
