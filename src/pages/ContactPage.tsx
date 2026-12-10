@@ -14,6 +14,7 @@ import {
 import { track } from "../lib/analytics";
 import { hasBackend, submitEnquiry } from "../lib/remote";
 import { gmailComposeFor, mailtoFor } from "../lib/contact";
+import { BrandMark, brandColor, type BrandKey } from "../components/BrandMark";
 import { Link } from "../lib/router";
 
 const needs = ["Automation / workflow", "App or website", "Voice agent / chatbot", "CRM / leads", "Not sure yet"];
@@ -121,7 +122,7 @@ export function ContactPage() {
                 rel="noreferrer noopener"
                 className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-5 py-3 text-[0.9rem] font-bold text-ink transition-colors hover:border-ink/30"
               >
-                <MessageCircle size={15} /> Chat on WhatsApp
+                <BrandMark brand="whatsapp" size={15} /> Chat on WhatsApp
               </a>
             </div>
           </Rise>
@@ -137,14 +138,21 @@ export function ContactPage() {
                   className="group flex h-full flex-col justify-between rounded-2xl border border-line bg-white p-5 transition-all hover:-translate-y-1 hover:border-ink/25"
                 >
                   <div className="flex items-start justify-between">
-                    <span className="grid h-9 w-9 place-items-center rounded-lg bg-cream-deep text-ink/60 transition-colors group-hover:bg-[var(--accent-soft)] group-hover:text-[var(--accent)]">
-                      {l.kind === "email" ? <Mail size={16} /> : <ArrowUpRight size={16} />}
+                    <span
+                      className="grid h-9 w-9 place-items-center rounded-lg bg-cream-deep text-ink/60 transition-all group-hover:scale-105"
+                      style={{ ["--brand" as string]: brandColor(l.kind as BrandKey) }}
+                    >
+                      <BrandMark
+                        brand={l.kind as BrandKey}
+                        size={17}
+                        className="transition-colors group-hover:text-[var(--brand)]"
+                      />
                     </span>
                     <ArrowUpRight size={15} className="text-ink/20 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </div>
                   <div className="mt-8">
-                    <p className="text-[0.88rem] font-extrabold leading-tight text-ink">
-                      {l.kind === "email" ? "Email" : l.label}
+                    <p className="break-all text-[0.88rem] font-extrabold leading-tight text-ink">
+                      {l.kind === "email" ? identity.email : l.label}
                     </p>
                     <p className="mt-1 text-[0.75rem] text-muted">{l.sub}</p>
                   </div>
@@ -344,7 +352,12 @@ export function ContactPage() {
                       rel="noreferrer noopener"
                       className="flex items-center justify-between gap-3 rounded-lg px-2 py-1.5 text-cream/70 transition-colors hover:bg-white/5 hover:text-cream"
                     >
-                      <span className="truncate">{l.kind === "email" ? identity.email : l.label.toLowerCase()}</span>
+                      <span className="flex min-w-0 items-center gap-2">
+                        <span className="shrink-0 text-cream/45">
+                          <BrandMark brand={l.kind as BrandKey} size={12} />
+                        </span>
+                        <span className="truncate">{l.kind === "email" ? identity.email : l.label}</span>
+                      </span>
                       <span className="shrink-0 text-cream/25">↗</span>
                     </a>
                   ))}

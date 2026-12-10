@@ -5,6 +5,7 @@ import { Link } from "../lib/router";
 import { ArrowUpRight, Quote, Star } from "lucide-react";
 import { Counter } from "./motion/prim";
 import { PointerGlow } from "./Chrome";
+import { BrandMark, brandColor, type BrandKey } from "./BrandMark";
 import { ease, rise } from "../lib/motion";
 
 /**
@@ -225,10 +226,18 @@ export function Hero() {
               href={l.href}
               target={l.href.startsWith("http") ? "_blank" : undefined}
               rel={l.href.startsWith("http") ? "noreferrer noopener" : undefined}
-              className="relative text-[0.78rem] font-bold text-ink/45 transition-colors hover:text-ink"
+              title={l.kind === "email" ? identity.email : l.label}
+              className="group inline-flex items-center gap-1.5 text-[0.78rem] font-bold text-ink/45 transition-colors hover:text-ink"
             >
-              {l.kind === "email" ? "Email" : l.label}
-              <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-ink transition-all duration-300 hover:w-full" />
+              <span className="text-ink/30 transition-colors group-hover:text-[var(--brand)]"
+                style={{ ["--brand" as string]: brandColor(l.kind as BrandKey) }}
+              >
+                <BrandMark brand={l.kind as BrandKey} size={13} />
+              </span>
+              <span className="relative">
+                {l.kind === "email" ? identity.email : l.label}
+                <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-ink transition-all duration-300 group-hover:w-full" />
+              </span>
             </a>
           ))}
         </motion.div>

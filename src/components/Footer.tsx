@@ -1,13 +1,14 @@
 import { useContent } from "../lib/store";
 import { Link } from "../lib/router";
 import { ArrowUpRight, Lock } from "lucide-react";
+import { BrandMark, brandColor, type BrandKey } from "./BrandMark";
 
 const cols = [
   {
     title: "Explore",
     links: [
       { label: "Home", to: "/" },
-      { label: "About", to: "/#about" },
+      { label: "About", to: "/about" },
       { label: "Services", to: "/#services" },
       { label: "Projects", to: "/portfolio" },
     ],
@@ -39,6 +40,24 @@ export function Footer() {
               </span>
             </Link>
             <p className="mt-4 max-w-xs text-[0.86rem] leading-relaxed text-muted">{footer.note}</p>
+
+            {/* social row — the real marks, so the platform is unambiguous */}
+            <div className="mt-5 flex items-center gap-2">
+              {contact.links.map((l) => (
+                <a
+                  key={l.label}
+                  href={l.href}
+                  target={l.href.startsWith("http") ? "_blank" : undefined}
+                  rel={l.href.startsWith("http") ? "noreferrer noopener" : undefined}
+                  aria-label={l.kind === "email" ? `Email ${identity.email}` : l.label}
+                  title={l.kind === "email" ? identity.email : l.label}
+                  className="group grid h-9 w-9 place-items-center rounded-full border border-line bg-white text-ink/45 transition-all hover:-translate-y-0.5 hover:border-transparent hover:bg-[var(--brand)] hover:text-white"
+                  style={{ ["--brand" as string]: brandColor(l.kind as BrandKey) }}
+                >
+                  <BrandMark brand={l.kind as BrandKey} size={15} />
+                </a>
+              ))}
+            </div>
           </div>
 
           {cols.map((col) => (
@@ -65,10 +84,18 @@ export function Footer() {
                     href={l.href}
                     target={l.href.startsWith("http") ? "_blank" : undefined}
                     rel={l.href.startsWith("http") ? "noreferrer noopener" : undefined}
-                    className="group inline-flex items-center gap-1.5 text-[0.88rem] font-semibold text-ink/70 transition-colors hover:text-ink"
+                    className="group inline-flex items-center gap-2 text-[0.88rem] font-semibold text-ink/70 transition-colors hover:text-ink"
                   >
-                    {l.kind === "email" ? identity.email : l.label}
-                    <ArrowUpRight size={13} className="text-ink/30 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    <span className="text-ink/35 transition-colors group-hover:text-[var(--brand)]"
+                      style={{ ["--brand" as string]: brandColor(l.kind as BrandKey) }}
+                    >
+                      <BrandMark brand={l.kind as BrandKey} size={13} />
+                    </span>
+                    <span className="break-all">{l.kind === "email" ? identity.email : l.label}</span>
+                    <ArrowUpRight
+                      size={12}
+                      className="shrink-0 text-ink/25 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    />
                   </a>
                 </li>
               ))}
@@ -83,7 +110,7 @@ export function Footer() {
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1.5 text-[0.78rem] text-muted">
               <span className="h-1.5 w-1.5 rounded-full bg-mint" />
-              Available for new projects
+              {identity.availability}
             </span>
             <Link
               to="/admin"
