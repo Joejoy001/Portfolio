@@ -3,6 +3,7 @@ import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "mo
 import type { SiteContent } from "../lib/types";
 import { useImage } from "../lib/useImage";
 import { BadgeCheck, MapPin } from "lucide-react";
+import { HandDrawnOverlay } from "./HandDrawn";
 
 type Props = {
   content: SiteContent;
@@ -55,6 +56,9 @@ export function Portrait({ content, className = "", size = "hero" }: Props) {
 
   return (
     <figure ref={figRef} className={`relative mx-auto w-full max-w-[23rem] ${className}`}>
+      {/* sketched marginalia sits outside the frame so it never fights the photo */}
+      <HandDrawnOverlay className="-inset-x-[18%] -inset-y-[9%] z-0 hidden lg:block" />
+
       <motion.div
         className="relative"
         style={reduced ? undefined : { y: portraitY, scale: portraitScale }}

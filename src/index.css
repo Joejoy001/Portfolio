@@ -2,6 +2,7 @@
 @import "@fontsource-variable/bricolage-grotesque";
 @import "@fontsource-variable/manrope";
 @import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource-variable/caveat";
 @import "@fontsource/instrument-serif/400-italic.css";
 
 @theme {
@@ -9,6 +10,7 @@
   --font-sans: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
   --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-hand: "Caveat Variable", "Caveat", ui-rounded, cursive;
 
   --color-cream: #f7f4ed;
   --color-cream-deep: #efeade;
