@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "../lib/router";
 import { useContent } from "../lib/store";
-import { Monogram } from "./ui";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { useScrollSpy } from "../lib/useScrollSpy";
 import { motion, useReducedMotion } from "motion/react";
@@ -92,17 +91,15 @@ export function Nav() {
 
           {/* center monogram */}
           <Link to="/" className="group flex items-center gap-2.5" aria-label={`${content.identity.name} — home`}>
-            <span className="grid h-9 w-9 place-items-center rounded-full bg-[var(--accent)] text-white transition-transform duration-300 group-hover:rotate-[-8deg]">
-              <Monogram text={content.identity.monogram} className="text-[0.82rem] font-extrabold" />
-            </span>
-            <span className="display text-[1.02rem] font-extrabold uppercase tracking-[0.14em] text-cream">
-              {content.identity.firstName}
+            <span className="display text-[1.05rem] font-extrabold tracking-[-0.02em] text-cream transition-opacity group-hover:opacity-70">
+              {content.identity.monogram}
+              <span className="text-[var(--accent)]">{"//"}</span>
             </span>
           </Link>
 
           {/* right links */}
           <div className="flex items-center gap-1.5">
-            {links.slice(3, 5).map((l) => (
+            {links.slice(3, 4).map((l) => (
               <Link
                 key={l.to}
                 to={l.to}

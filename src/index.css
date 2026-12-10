@@ -18,9 +18,9 @@
   --color-ink-3: #2a2e35;
   --color-muted: #61656e;
   --color-line: #e3ddcf;
-  --color-accent: #f4570d;
-  --color-accent-2: #ff7a3c;
-  --color-accent-soft: #ffe9db;
+  --color-accent: #2554e6;
+  --color-accent-2: #4f77ff;
+  --color-accent-soft: #e2e9ff;
   --color-mint: #0f8a63;
 
   --radius-card: 1.75rem;
@@ -28,9 +28,9 @@
 }
 
 :root {
-  --accent: #f4570d;
+  --accent: #2554e6;
   --accent-ink: #ffffff;
-  --accent-soft: #ffe9db;
+  --accent-soft: #e2e9ff;
   color-scheme: light;
 }
 

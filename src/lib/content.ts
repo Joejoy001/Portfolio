@@ -428,7 +428,7 @@ export const defaultContent: SiteContent = {
         kind: "upwork",
       },
     ],
-    calendly: "",
+    calendly: "https://calendly.com/josephayomide/automation-meeting",
     formEndpoint: "",
     formHeading: "Tell me about your project.",
     formIntro:
@@ -448,8 +448,8 @@ export const defaultContent: SiteContent = {
       "AI automation, n8n, workflow automation, AI agents, CRM automation, lead qualification, WhatsApp automation, Supabase",
   },
   theme: {
-    accent: "#f4570d",
-    accentSoft: "#ffe9db",
+    accent: "#2554e6",
+    accentSoft: "#e2e9ff",
     radius: "1.75rem",
     grain: true,
     heroLayout: "centered",

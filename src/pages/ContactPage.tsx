@@ -129,7 +129,7 @@ export function ContactPage() {
           {/* channels — wide horizontal cards, two per row */}
           <div className="mt-9 grid gap-3 sm:grid-cols-2">
             {contact.links.map((l, i) => (
-              <Rise key={l.label} delay={i * 55}>
+              <Rise key={l.label} delay={i * 0.05}>
                 <a
                   href={l.href}
                   target={l.href.startsWith("http") ? "_blank" : undefined}

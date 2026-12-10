@@ -87,7 +87,7 @@ export function ProjectPage({ slug }: { slug: string }) {
               </div>
             </Rise>
 
-            <Rise delay={80}>
+            <Rise delay={0.08}>
               <div className="overflow-hidden rounded-[1.5rem] border border-line bg-ink shadow-[0_40px_80px_-50px_rgba(17,19,23,.9)]">
                 <div className="aspect-[16/11]">
                   {heroSrc ? (
@@ -114,19 +114,19 @@ export function ProjectPage({ slug }: { slug: string }) {
           </div>
         </Block>
 
-        <Block icon={<Sparkles size={17} />} kicker="Overview" title="What it does" delay={40}>
+        <Block icon={<Sparkles size={17} />} kicker="Overview" title="What it does" delay={0.04}>
           <p>{project.overview}</p>
         </Block>
 
-        <Block icon={<Target size={17} />} kicker="The problem" title="Where it started" delay={60}>
+        <Block icon={<Target size={17} />} kicker="The problem" title="Where it started" delay={0.06}>
           <p>{project.problem}</p>
         </Block>
 
-        <Block icon={<ArrowRight size={17} />} kicker="The solution" title="How it works" delay={80}>
+        <Block icon={<ArrowRight size={17} />} kicker="The solution" title="How it works" delay={0.08}>
           <p>{project.solution}</p>
         </Block>
 
-        <Block icon={<TrendingUp size={17} />} kicker="Outcome & impact" title="What changed" delay={100}>
+        <Block icon={<TrendingUp size={17} />} kicker="Outcome & impact" title="What changed" delay={0.1}>
           <ul className="grid gap-2.5 sm:grid-cols-2">
             {project.impact.map((it) => (
               <li key={it} className="flex gap-2.5 rounded-xl bg-white/60 p-3 ring-1 ring-line">

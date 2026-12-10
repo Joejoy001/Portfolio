@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import { useContent } from "../lib/store";
 import { Eyebrow } from "../components/ui";
-import { ArrowUpRight, BadgeCheck, MapPin } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, Eye, MapPin, Target } from "lucide-react";
 import { Link } from "../lib/router";
 import { useImage } from "../lib/useImage";
 import { mailtoFor } from "../lib/contact";
@@ -22,9 +22,13 @@ export function AboutPage() {
   const reduced = useReducedMotion();
 
   const missionVision = [
-    { label: "Mission", text: about.mission, icon: "◎" },
-    { label: "Vision", text: about.vision, icon: "◉" },
+    { label: "Mission", text: about.mission, Icon: Target },
+    { label: "Vision", text: about.vision, Icon: Eye },
   ];
+
+  // only the closing phrase carries the accent, as in the reference
+  const words = about.heading.split(" ");
+  const accentFrom = Math.max(0, words.length - 2);
 
   return (
     <>
@@ -72,20 +76,17 @@ export function AboutPage() {
             >
               <Eyebrow>{about.eyebrow}</Eyebrow>
               <h1 className="display mt-4 text-[clamp(2rem,4.4vw,3.3rem)] leading-[1.06] text-ink">
-                {about.heading.split(" ").map((w, i) => {
-                  const accent = /smarter|work|build/i.test(w);
-                  return (
-                    <motion.span
-                      key={i}
-                      className={`mr-[0.28em] inline-block ${accent ? "accent-word" : ""}`}
-                      initial={{ opacity: 0, y: 18 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.6, ease: ease.out, delay: 0.15 + i * 0.05 }}
-                    >
-                      {w}
-                    </motion.span>
-                  );
-                })}
+                {words.map((w, i) => (
+                  <motion.span
+                    key={i}
+                    className={`mr-[0.26em] inline-block ${i >= accentFrom ? "accent-word" : ""}`}
+                    initial={{ opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, ease: ease.out, delay: 0.15 + i * 0.045 }}
+                  >
+                    {w}
+                  </motion.span>
+                ))}
               </h1>
             </motion.div>
 
@@ -102,7 +103,7 @@ export function AboutPage() {
             ))}
 
             {/* Mission / Vision sit beside the copy, as in the reference */}
-            <div className="mt-7 grid gap-3 sm:grid-cols-2">
+            <div className="mt-8 grid gap-3 sm:grid-cols-2">
               {missionVision.map((m, i) => (
                 <motion.div
                   key={m.label}
@@ -110,13 +111,13 @@ export function AboutPage() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, ease: ease.out, delay: 0.6 + i * 0.08 }}
                   whileHover={reduced ? undefined : { y: -3 }}
-                  className="rounded-xl border border-line bg-white px-4 py-3.5 transition-colors hover:border-ink/25"
+                  className="rounded-2xl border border-line bg-white p-4 transition-colors hover:border-ink/25"
                 >
-                  <span className="grid h-6 w-6 place-items-center rounded-md bg-cream-deep text-[0.8rem] font-bold text-[var(--accent)]">
-                    {m.icon}
+                  <span className="grid h-8 w-8 place-items-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
+                    <m.Icon size={15} strokeWidth={2.4} />
                   </span>
-                  <p className="mt-2.5 text-[0.78rem] font-extrabold tracking-tight text-ink">{m.label}</p>
-                  <p className="mt-1 text-[0.74rem] leading-snug text-muted">{m.text}</p>
+                  <p className="mt-3 text-[0.8rem] font-extrabold tracking-tight text-ink">{m.label}</p>
+                  <p className="mt-1 text-[0.76rem] leading-snug text-muted">{m.text}</p>
                 </motion.div>
               ))}
             </div>
@@ -153,7 +154,7 @@ export function AboutPage() {
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.5, ease: ease.out, delay: i * 0.07 }}
                 whileHover={reduced ? undefined : { y: -4 }}
-                className="group relative rounded-xl border border-line bg-white p-4 transition-colors hover:border-ink/25"
+                className="group relative flex flex-col rounded-xl border border-line bg-white p-4 transition-colors hover:border-ink/25"
               >
                 <div className="flex items-start justify-between">
                   <span className="grid h-7 w-7 place-items-center rounded-md bg-[var(--accent-soft)] text-[var(--accent)]">
@@ -211,29 +212,21 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* ── close ────────────────────────────────────────────────── */}
+      {/* ── close: open, left-aligned, as in the reference ────────── */}
       <section className="pb-20 md:pb-28">
         <div className="container-x">
           <Rise>
-            <div className="rounded-[1.6rem] border border-line bg-cream-deep/50 px-6 py-10 text-center sm:px-10">
-              <h2 className="display mx-auto max-w-2xl text-[clamp(1.5rem,3.2vw,2.1rem)] leading-snug text-ink">
-                Curious how this could work for <span className="accent-word">your business?</span>
-              </h2>
-              <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
-                <Link
-                  to="/contact"
-                  className="group inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-[0.88rem] font-extrabold text-white transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
-                >
-                  Let's talk
-                  <ArrowUpRight size={15} strokeWidth={3} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </Link>
-                <Link
-                  to="/portfolio"
-                  className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-6 py-3 text-[0.88rem] font-bold text-ink transition-colors hover:border-ink/30"
-                >
-                  See the work
-                </Link>
-              </div>
+            <h2 className="display max-w-3xl text-[clamp(1.6rem,3.4vw,2.4rem)] leading-tight text-ink">
+              Curious how this could work for <span className="accent-word">your business?</span>
+            </h2>
+            <div className="mt-6 flex flex-wrap items-center gap-2.5">
+              <Link
+                to="/contact"
+                className="group inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-[0.88rem] font-extrabold text-white transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
+              >
+                Let's talk
+                <ArrowUpRight size={15} strokeWidth={3} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </Link>
             </div>
           </Rise>
         </div>
