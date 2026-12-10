@@ -22,6 +22,39 @@ npm run build    # static build in dist/
 
 Deploy the `dist/` folder to Vercel (or any static host). `vercel.json` already handles routing.
 
+## Pages
+
+| Route | What lives there |
+|---|---|
+| `#/` | Hero, tool marquee, services, selected work, ROI calculator, testimonials, CTA |
+| `#/about` | The full story — statement, Mission / Vision, the five-step approach, the complete tool stack |
+| `#/portfolio` | Every case study, filterable |
+| `#/portfolio/:slug` | A single case study |
+| `#/contact` | Brief form, email, WhatsApp, booking |
+| `#/admin` | Content, media, theme, inbox and publishing |
+
+**About is its own page.** It is no longer a band inside the home scroll — the home
+page is the pitch, the About page is the story. The organisation follows the live
+site: intro statement + portrait → Mission / Vision → My Approach (five numbered
+steps) → Skills & Tools in four groups (Automation, AI, Web, Data) → a closing proof
+block with the stats and a CTA.
+
+## Database (Supabase)
+
+The site is wired to a real Supabase project, not just local storage.
+
+| Table / bucket | Purpose |
+|---|---|
+| `site_content` | One row (`id = 'main'`) holding the whole site as JSON. Public read, authenticated write. |
+| `site_messages` | Contact-form enquiries. Anonymous insert, authenticated read — so an enquiry can never be lost. |
+| `site-images` (Storage) | Public bucket for images uploaded from the admin; authenticated write. |
+
+Credentials come from `.env` (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`) — copy
+`.env.example`. On first boot the app writes the default content into an empty
+`site_content` row, so the project self-seeds and later edits are never overwritten.
+
+Admin → **Inbox** reads enquiries live, with unread state, reply links and delete.
+
 ## The admin panel
 
 Open `#/admin` and sign in:

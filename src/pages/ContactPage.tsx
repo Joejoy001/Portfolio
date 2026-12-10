@@ -12,6 +12,7 @@ import {
   Terminal,
 } from "lucide-react";
 import { track } from "../lib/analytics";
+import { hasBackend, submitEnquiry } from "../lib/remote";
 import { Link } from "../lib/router";
 
 const needs = ["Automation / workflow", "App or website", "Voice agent / chatbot", "CRM / leads", "Not sure yet"];
@@ -34,6 +35,7 @@ export function ContactPage() {
   const { contact, identity } = useContent();
   const [form, setForm] = useState({ name: "", email: "", need: needs[0], budget: budgets[0], details: "" });
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
   const [copied, setCopied] = useState(false);
   const [ending, setEnding] = useState<string | null>(null);
 
@@ -53,6 +55,20 @@ export function ContactPage() {
       /* ignore */
     }
     track("contact_submit", { need: form.need });
+    setSending(true);
+    // the real inbox: Supabase writes, so no enquiry is ever lost in a
+    // single browser
+    if (hasBackend()) {
+      await submitEnquiry({
+        name: form.name,
+        email: form.email,
+        budget: form.budget,
+        service: form.need,
+        message: form.details || "(no details provided)",
+        source: "contact-page",
+      });
+    }
+    setSending(false);
     if (contact.formEndpoint) {
       try {
         await fetch(contact.formEndpoint, {
@@ -261,8 +277,8 @@ export function ContactPage() {
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                    <Button type="submit" size="lg">
-                      Send Message
+                    <Button type="submit" size="lg" disabled={sending}>
+                      {sending ? "Sending…" : "Send Message"}
                     </Button>
                     <button
                       type="button"

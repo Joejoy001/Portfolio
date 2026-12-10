@@ -17,7 +17,7 @@ import {
   saveState,
 } from "./content";
 import type { SiteContent, SiteState } from "./types";
-import { publishContent, supabaseConfigured, pullRemote, triggerDeploy } from "./remote";
+import { publishContent, seedIfEmpty, supabaseConfigured, pullRemote, triggerDeploy } from "./remote";
 
 type Ctx = {
   state: SiteState;
@@ -52,7 +52,10 @@ export function SiteProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let alive = true;
     if (!supabaseConfigured()) return;
-    pullRemote().then((remote) => {
+    (async () => {
+      // first ever deploy: put the default copy in so every visitor shares it
+      await seedIfEmpty(defaultContent).catch(() => false);
+      const remote = await pullRemote();
       if (!alive || !remote) return;
       const local = loadState();
       // remote wins only if it is newer than what this browser has
@@ -60,7 +63,7 @@ export function SiteProvider({ children }: { children: ReactNode }) {
         setState(remote);
         saveState(remote);
       }
-    });
+    })();
     return () => {
       alive = false;
     };

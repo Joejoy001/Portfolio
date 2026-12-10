@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useSite } from "../lib/store";
 import { Link } from "../lib/router";
 import { readEvents } from "../lib/analytics";
@@ -42,14 +42,30 @@ import {
   Lock,
   Menu,
   X,
+  Mail,
+  MailOpen,
+  RefreshCw,
+  Database,
 } from "lucide-react";
 import type { Deliverable, Project, Service, SiteContent, Testimonial } from "../lib/types";
 import { CopyEditor } from "./CopyEditor";
 import { MediaEditor } from "./MediaEditor";
-import { authConfigured, currentAdmin, signInAdmin, signOutAdmin } from "../lib/remote";
+import {
+  authConfigured,
+  countUnread,
+  currentAdmin,
+  deleteEnquiry,
+  hasBackend,
+  listEnquiries,
+  markEnquiryRead,
+  signInAdmin,
+  signOutAdmin,
+  type Enquiry,
+} from "../lib/remote";
 
 type Tab =
   | "overview"
+  | "inbox"
   | "hero"
   | "about"
   | "services"
@@ -64,6 +80,7 @@ type Tab =
 
 const TABS: { id: Tab; label: string; icon: React.ReactNode }[] = [
   { id: "overview", label: "Overview", icon: <LayoutDashboard size={16} /> },
+  { id: "inbox", label: "Inbox", icon: <Inbox size={16} /> },
   { id: "hero", label: "Home & Hero", icon: <Sparkles size={16} /> },
   { id: "copy", label: "All Copy", icon: <Type size={16} /> },
   { id: "media", label: "Images", icon: <ImageIcon size={16} /> },
@@ -336,6 +353,9 @@ export function Admin() {
         <div className="min-w-0 flex-1 pb-16">
           {tab === "overview" && (
             <Overview content={content} events={events} leads={leads} onJump={setTab} onPublish={runPublish} />
+          )}
+          {tab === "inbox" && (
+            <InboxPanel onJump={setTab} />
           )}
           {tab === "hero" && <HeroEditor />}
           {tab === "copy" && <CopyEditor />}
@@ -659,6 +679,129 @@ function AboutEditor() {
           <Field label="Public email">
             <Input value={content.identity.email} onChange={(v) => update((d) => void (d.identity.email = v))} />
           </Field>
+        </div>
+      </Card>
+
+      <Card title="About page copy" desc="Lives on its own /about route, organised like the live site.">
+        <div className="grid gap-4">
+          <Field label="Page eyebrow">
+            <Input value={content.about.eyebrow} onChange={(v) => update((d) => void (d.about.eyebrow = v))} />
+          </Field>
+          <Field label="Headline">
+            <Textarea rows={2} value={content.about.heading} onChange={(v) => update((d) => void (d.about.heading = v))} />
+          </Field>
+          <Field label="Intro — first paragraph">
+            <Textarea rows={4} value={content.about.intro[0] ?? ""} onChange={(v) => update((d) => void (d.about.intro[0] = v))} />
+          </Field>
+          <Field label="Intro — second paragraph">
+            <Textarea rows={4} value={content.about.intro[1] ?? ""} onChange={(v) => update((d) => void (d.about.intro[1] = v))} />
+          </Field>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field label="Mission">
+              <Textarea rows={2} value={content.about.mission} onChange={(v) => update((d) => void (d.about.mission = v))} />
+            </Field>
+            <Field label="Vision">
+              <Textarea rows={2} value={content.about.vision} onChange={(v) => update((d) => void (d.about.vision = v))} />
+            </Field>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field label="Skills eyebrow">
+              <Input value={content.about.skillsEyebrow} onChange={(v) => update((d) => void (d.about.skillsEyebrow = v))} />
+            </Field>
+            <Field label="Skills heading">
+              <Input value={content.about.skillsHeading} onChange={(v) => update((d) => void (d.about.skillsHeading = v))} />
+            </Field>
+          </div>
+        </div>
+      </Card>
+
+      <Card
+        title="My approach"
+        desc="The numbered steps on the About page."
+        action={
+          <button
+            type="button"
+            onClick={() =>
+              update((d) => void d.approach.push({ n: String(d.approach.length + 1).padStart(2, "0"), title: "New step", desc: "" }))
+            }
+            className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-[0.76rem] font-bold text-ink/60 hover:border-ink/30"
+          >
+            <Plus size={13} /> Add step
+          </button>
+        }
+      >
+        <div className="grid gap-3">
+          {content.approach.map((step, i) => (
+            <div key={i} className="grid gap-2 rounded-xl border border-line p-3 sm:grid-cols-[4rem_1fr_auto] sm:items-end">
+              <Field label="No.">
+                <Input value={step.n} onChange={(v) => update((d) => void (d.approach[i].n = v))} />
+              </Field>
+              <div className="grid gap-2">
+                <Field label="Title">
+                  <Input value={step.title} onChange={(v) => update((d) => void (d.approach[i].title = v))} />
+                </Field>
+                <Field label="Description">
+                  <Textarea rows={2} value={step.desc} onChange={(v) => update((d) => void (d.approach[i].desc = v))} />
+                </Field>
+              </div>
+              <button
+                type="button"
+                onClick={() => update((d) => void d.approach.splice(i, 1))}
+                className="mb-1 grid h-8 w-8 place-items-center rounded-lg text-ink/30 hover:bg-red-50 hover:text-red-600"
+                aria-label="Remove step"
+              >
+                <Trash2 size={14} />
+              </button>
+            </div>
+          ))}
+        </div>
+      </Card>
+
+      <Card
+        title="Tool stack"
+        desc="Shown as grouped columns on the About page and scrolled in the home marquee."
+        action={
+          <button
+            type="button"
+            onClick={() => update((d) => void d.toolStack.push({ group: "New group", items: [] }))}
+            className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-[0.76rem] font-bold text-ink/60 hover:border-ink/30"
+          >
+            <Plus size={13} /> Add group
+          </button>
+        }
+      >
+        <div className="grid gap-3">
+          {content.toolStack.map((group, gi) => (
+            <div key={gi} className="rounded-xl border border-line p-3">
+              <div className="flex items-end gap-2">
+                <Field label="Group name" className="flex-1">
+                  <Input value={group.group} onChange={(v) => update((d) => void (d.toolStack[gi].group = v))} />
+                </Field>
+                <button
+                  type="button"
+                  onClick={() => update((d) => void d.toolStack.splice(gi, 1))}
+                  className="mb-1 grid h-8 w-8 place-items-center rounded-lg text-ink/30 hover:bg-red-50 hover:text-red-600"
+                  aria-label="Remove group"
+                >
+                  <Trash2 size={14} />
+                </button>
+              </div>
+              <Field label="Tools (comma separated)" className="mt-2">
+                <Input
+                  value={group.items.join(", ")}
+                  onChange={(v) =>
+                    update((d) => {
+                      d.toolStack[gi].items = v
+                        .split(",")
+                        .map((t) => t.trim())
+                        .filter(Boolean);
+                    })
+                  }
+                />
+              </Field>
+              <p className="mt-1.5 font-mono text-[0.64rem] text-ink/30">{group.items.length} tools</p>
+            </div>
+          ))}
         </div>
       </Card>
 
@@ -1445,6 +1588,190 @@ on conflict (id) do nothing;`}
           </button>
         </div>
       </Card>
+    </div>
+  );
+}
+
+
+/* ------------------------------------------------------------------ inbox */
+
+function InboxPanel({ onJump }: { onJump: (t: Tab) => void }) {
+  const [rows, setRows] = useState<Enquiry[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [filter, setFilter] = useState<"all" | "unread">("all");
+  const backend = hasBackend();
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const data = await listEnquiries();
+      setRows(data);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not load enquiries.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (backend) void load();
+    else setLoading(false);
+  }, [backend, load]);
+
+  const shown = filter === "unread" ? rows.filter((r) => !r.read) : rows;
+  const unread = rows.filter((r) => !r.read).length;
+
+  const toggleRead = async (row: Enquiry) => {
+    setRows((prev) => prev.map((r) => (r.id === row.id ? { ...r, read: !r.read } : r)));
+    await markEnquiryRead(row.id, !row.read);
+  };
+
+  const remove = async (id: string) => {
+    setRows((prev) => prev.filter((r) => r.id !== id));
+    await deleteEnquiry(id);
+  };
+
+  if (!backend) {
+    return (
+      <Card className="p-8">
+        <div className="flex items-start gap-3">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-cream-deep text-ink/60">
+            <Database size={18} />
+          </span>
+          <div>
+            <h2 className="display text-[1.15rem] text-ink">Connect Supabase to receive enquiries</h2>
+            <p className="mt-2 max-w-lg text-[0.9rem] leading-relaxed text-muted">
+              The contact form is already wired to the <code className="font-mono text-[0.82rem]">site_messages</code> table.
+              Add your project URL and anon key under Publishing, and submissions will land here.
+            </p>
+            <button
+              type="button"
+              onClick={() => onJump("settings")}
+              className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2.5 text-[0.82rem] font-bold text-cream"
+            >
+              Open publishing settings <ArrowUpRight size={14} />
+            </button>
+          </div>
+        </div>
+      </Card>
+    );
+  }
+
+  return (
+    <div className="grid gap-4">
+      <Card className="p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="display text-[1.15rem] text-ink">Enquiries</h2>
+            <p className="mt-1 text-[0.82rem] text-muted">
+              {rows.length} total{unread > 0 ? ` · ${unread} unread` : ""} · live from Supabase
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="flex rounded-full border border-line bg-cream p-0.5">
+              {(["all", "unread"] as const).map((f) => (
+                <button
+                  key={f}
+                  type="button"
+                  onClick={() => setFilter(f)}
+                  className={`rounded-full px-3 py-1.5 text-[0.75rem] font-bold capitalize transition-colors ${
+                    filter === f ? "bg-ink text-cream" : "text-ink/50"
+                  }`}
+                >
+                  {f}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => void load()}
+              className="grid h-9 w-9 place-items-center rounded-full border border-line text-ink/60 transition-colors hover:border-ink/30"
+              aria-label="Refresh"
+            >
+              <RefreshCw size={14} className={loading ? "animate-spin" : ""} />
+            </button>
+          </div>
+        </div>
+      </Card>
+
+      {error && (
+        <Card className="border-red-200 bg-red-50 p-4 text-[0.85rem] text-red-700">{error}</Card>
+      )}
+
+      {loading ? (
+        <Card className="p-10 text-center text-[0.88rem] text-muted">Loading enquiries…</Card>
+      ) : shown.length === 0 ? (
+        <Card className="p-10 text-center">
+          <Mail size={22} className="mx-auto text-ink/25" />
+          <p className="mt-3 text-[0.9rem] font-bold text-ink">{filter === "unread" ? "Nothing unread" : "No enquiries yet"}</p>
+          <p className="mt-1 text-[0.82rem] text-muted">
+            {filter === "unread" ? "You are all caught up." : "Submissions from the contact page will appear here."}
+          </p>
+        </Card>
+      ) : (
+        <div className="grid gap-2.5">
+          {shown.map((row) => (
+            <Card key={row.id} className={`p-4 transition-colors ${row.read ? "" : "border-[var(--accent)]/35 bg-[var(--accent-soft)]/25"}`}>
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  {row.read ? <MailOpen size={14} className="text-ink/30" /> : <Mail size={14} className="accent-text" />}
+                  <span className="text-[0.9rem] font-bold text-ink">{row.name}</span>
+                  <a href={`mailto:${row.email}`} className="text-[0.8rem] text-muted hover:text-ink hover:underline">
+                    {row.email}
+                  </a>
+                </div>
+                <span className="font-mono text-[0.66rem] text-ink/35">
+                  {new Date(row.created_at).toLocaleString("en-GB", {
+                    day: "2-digit",
+                    month: "short",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  })}
+                </span>
+              </div>
+
+              {(row.service || row.budget) && (
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {row.service && (
+                    <span className="rounded-full bg-cream-deep px-2 py-0.5 text-[0.68rem] font-bold text-ink/60">{row.service}</span>
+                  )}
+                  {row.budget && (
+                    <span className="rounded-full bg-cream-deep px-2 py-0.5 text-[0.68rem] font-bold text-ink/60">{row.budget}</span>
+                  )}
+                </div>
+              )}
+
+              <p className="mt-2.5 whitespace-pre-wrap text-[0.86rem] leading-relaxed text-ink/75">{row.message}</p>
+
+              <div className="mt-3 flex items-center gap-2 border-t border-line pt-2.5">
+                <a
+                  href={`mailto:${row.email}?subject=Re: your project enquiry`}
+                  className="rounded-full bg-ink px-3 py-1.5 text-[0.72rem] font-bold text-cream"
+                >
+                  Reply
+                </a>
+                <button
+                  type="button"
+                  onClick={() => void toggleRead(row)}
+                  className="rounded-full border border-line px-3 py-1.5 text-[0.72rem] font-bold text-ink/60 hover:border-ink/30"
+                >
+                  Mark {row.read ? "unread" : "read"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void remove(row.id)}
+                  className="ml-auto grid h-7 w-7 place-items-center rounded-full text-ink/30 transition-colors hover:bg-red-50 hover:text-red-600"
+                  aria-label="Delete enquiry"
+                >
+                  <Trash2 size={13} />
+                </button>
+              </div>
+            </Card>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

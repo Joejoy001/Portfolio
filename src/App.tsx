@@ -3,6 +3,7 @@ import { RouterProvider, useLocation } from "./lib/router";
 import { Nav } from "./components/Nav";
 import { Footer } from "./components/Footer";
 import { Home } from "./pages/Home";
+import { AboutPage } from "./pages/AboutPage";
 import { PortfolioPage } from "./pages/PortfolioPage";
 import { ProjectPage } from "./pages/ProjectPage";
 import { ContactPage } from "./pages/ContactPage";
@@ -30,7 +31,8 @@ function Shell() {
   }
 
   let page = <Home />;
-  if (pathname === "/portfolio") page = <PortfolioPage />;
+  if (pathname === "/about") page = <AboutPage />;
+  else if (pathname === "/portfolio") page = <PortfolioPage />;
   else if (pathname.startsWith("/portfolio/")) page = <ProjectPage slug={pathname.replace("/portfolio/", "")} />;
   else if (pathname === "/contact") page = <ContactPage />;
 

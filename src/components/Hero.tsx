@@ -130,7 +130,7 @@ export function Hero() {
         <div className="mt-8 grid grid-cols-1 items-center gap-5 sm:grid-cols-2 lg:mt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24.5rem)_minmax(0,1fr)] lg:gap-3">
           {/* left: quote */}
           <motion.div
-            className="order-2 sm:order-3 lg:order-1 lg:pr-2"
+            className="order-2 sm:order-3 lg:order-1 lg:self-center lg:pr-2"
             initial={{ opacity: 0, x: -30, rotate: -3 }}
             animate={{ opacity: 1, x: 0, rotate: -1.6 }}
             transition={{ duration: 1, ease: ease.out, delay: 0.55 }}
@@ -158,7 +158,7 @@ export function Hero() {
 
           {/* right: proof */}
           <motion.div
-            className="order-3 sm:order-4 lg:pl-2"
+            className="order-3 sm:order-4 lg:self-center lg:pl-2"
             initial={{ opacity: 0, x: 30, rotate: 3 }}
             animate={{ opacity: 1, x: 0, rotate: 1.6 }}
             transition={{ duration: 1, ease: ease.out, delay: 0.7 }}

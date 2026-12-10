@@ -206,6 +206,46 @@ export const defaultContent: SiteContent = {
     ctaPrimary: "Contact me",
     ctaSecondary: "View my work",
   },
+  about: {
+    eyebrow: "About",
+    heading: "I build systems that help businesses work smarter.",
+    intro: [
+      "I'm an AI automation specialist who helps businesses eliminate repetitive work, streamline operations, and scale with confidence. My focus is building AI-powered workflows, intelligent agents, and premium digital experiences that deliver measurable ROI.",
+      "From discovery and system design to deployment, optimization, and ongoing support, I combine strategic thinking with technical precision — turning complex challenges into elegant automated solutions.",
+    ],
+    mission: "Eliminate repetitive work through intelligent automation",
+    vision: "Every business operating at peak AI-augmented efficiency",
+    approachHeading: "Five steps, repeated with care.",
+    skillsEyebrow: "My Skills & Tools",
+    skillsHeading: "The arsenal.",
+  },
+  approach: [
+    {
+      n: "01",
+      title: "Discovery",
+      desc: "I audit your current workflows to find the single biggest automation opportunity.",
+    },
+    {
+      n: "02",
+      title: "Strategy",
+      desc: "I design a custom automation roadmap, starting with the highest-ROI tasks.",
+    },
+    {
+      n: "03",
+      title: "Build",
+      desc: "I build, test, and integrate your new AI agents with your existing software.",
+    },
+    {
+      n: "04",
+      title: "Test & Refine",
+      desc: "We validate every workflow, edge case, and integration before launch.",
+    },
+    {
+      n: "05",
+      title: "Deploy & Scale",
+      desc: "We monitor performance, refine the agents, and scale to the next process.",
+    },
+  ],
   stats: [
     { value: "32+", label: "Automations Shipped", to: 32, suffix: "+" },
     { value: "38k", label: "Hours Saved / Year", to: 38, suffix: "k" },
@@ -225,28 +265,42 @@ export const defaultContent: SiteContent = {
   ],
   toolStack: [
     {
-      group: "Automation platforms",
-      items: ["n8n", "Make.com", "Zapier", "Google Apps Script"],
+      group: "Automation",
+      items: ["n8n", "Make.com", "Zapier", "Google Apps Script", "Webhooks", "APIs"],
     },
     {
-      group: "AI & language models",
-      items: ["Claude", "OpenAI / GPT", "Gemini", "Groq", "LangChain", "Qwen", "DeepSeek"],
+      group: "AI",
+      items: [
+        "OpenAI / GPT",
+        "Claude",
+        "Gemini",
+        "Groq",
+        "LangChain",
+        "Qwen",
+        "DeepSeek",
+        "AI Agents",
+        "Voice Bots",
+        "RAG",
+        "Chatbots",
+      ],
     },
     {
-      group: "Data & databases",
-      items: ["Airtable", "Supabase", "Google Sheets", "PostgreSQL"],
+      group: "Web",
+      items: ["Lovable", "Framer", "Bolt", "Replit", "v0", "React", "Vercel", "Claude Code", "Cursor"],
     },
     {
-      group: "Comms & channels",
-      items: ["Gmail", "Slack", "WhatsApp API", "Telegram API", "Calendly"],
-    },
-    {
-      group: "Build & ship",
-      items: ["Claude Code", "Cursor", "v0", "Bolt", "n8n", "React", "Vercel"],
-    },
-    {
-      group: "Cloud & storage",
-      items: ["Google Drive", "Google Forms", "Google Calendar", "Cloudinary"],
+      group: "Data",
+      items: [
+        "Supabase",
+        "Airtable",
+        "Google Sheets",
+        "PostgreSQL",
+        "CRMs",
+        "Google Drive",
+        "Google Forms",
+        "Google Calendar",
+        "Cloudinary",
+      ],
     },
   ],
   services: {

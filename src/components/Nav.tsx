@@ -9,7 +9,7 @@ import { ease } from "../lib/motion";
 
 const baseLinks = [
   { label: "Home", to: "/" },
-  { label: "About", to: "/#about" },
+  { label: "About", to: "/about" },
   { label: "Services", to: "/#services" },
   { label: "Projects", to: "/portfolio" },
   { label: "Testimonials", to: "/#testimonials" },
@@ -21,7 +21,7 @@ export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const content = useContent();
   const { pathname } = useLocation();
-  const spy = useScrollSpy(["about", "services", "testimonials"], 180);
+  const spy = useScrollSpy(["services", "testimonials"], 180);
 
   // drop the Testimonials link while that section has nothing to show
   const links = baseLinks.filter(

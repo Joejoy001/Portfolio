@@ -47,6 +47,16 @@ function getClient(): SupabaseClient | null {
   return client;
 }
 
+/** The same client, but only when real credentials exist. Public helper so
+    the contact form can post enquiries without importing auth machinery. */
+export function publicClient(): SupabaseClient | null {
+  return getClient();
+}
+
+export function hasBackend() {
+  return Boolean(getClient());
+}
+
 /* ------------------------------- auth ------------------------------- */
 
 export function authConfigured() {
@@ -220,4 +230,103 @@ export async function publishContent(state: SiteState): Promise<{ uploaded: numb
   const { value, uploaded, failed } = await uploadAssets(state.content);
   await pushRemote({ content: value, updatedAt: Date.now() });
   return { uploaded, failed };
+}
+
+
+/* ----------------------------- enquiries ----------------------------- */
+
+export type Enquiry = {
+  id: string;
+  name: string;
+  email: string;
+  company: string | null;
+  budget: string | null;
+  service: string | null;
+  message: string;
+  source: string;
+  read: boolean;
+  created_at: string;
+};
+
+/**
+ * Save a contact-form submission. Returns the local fallback payload when the
+ * backend is unavailable so the caller can still confirm to the visitor.
+ */
+export async function submitEnquiry(input: {
+  name: string;
+  email: string;
+  company?: string;
+  budget?: string;
+  service?: string;
+  message: string;
+  source?: string;
+}): Promise<{ ok: boolean; stored: "remote" | "local"; message?: string }> {
+  const sb = getClient();
+  if (!sb) return { ok: false, stored: "local" };
+  const { error } = await sb.from("site_messages").insert({
+    name: input.name,
+    email: input.email,
+    company: input.company || null,
+    budget: input.budget || null,
+    service: input.service || null,
+    message: input.message,
+    source: input.source ?? "contact",
+  });
+  if (error) return { ok: false, stored: "local", message: error.message };
+  return { ok: true, stored: "remote" };
+}
+
+export async function listEnquiries(): Promise<Enquiry[]> {
+  const sb = getClient();
+  if (!sb) return [];
+  const { data, error } = await sb
+    .from("site_messages")
+    .select("*")
+    .order("created_at", { ascending: false })
+    .limit(200);
+  if (error || !data) return [];
+  return data as Enquiry[];
+}
+
+export async function markEnquiryRead(id: string, read: boolean) {
+  const sb = getClient();
+  if (!sb) return;
+  await sb.from("site_messages").update({ read }).eq("id", id);
+}
+
+export async function deleteEnquiry(id: string) {
+  const sb = getClient();
+  if (!sb) return;
+  await sb.from("site_messages").delete().eq("id", id);
+}
+
+/** Row count used by the admin overview badge. */
+export async function countUnread(): Promise<number> {
+  const sb = getClient();
+  if (!sb) return 0;
+  const { count } = await sb
+    .from("site_messages")
+    .select("id", { count: "exact", head: true })
+    .eq("read", false);
+  return count ?? 0;
+}
+
+
+/* ------------------------------ seeding ------------------------------ */
+
+/**
+ * Write the site's default content into an empty project. Only runs when the
+ * row has no content yet, so it can never overwrite edited copy.
+ */
+export async function seedIfEmpty(content: unknown): Promise<boolean> {
+  const sb = getClient();
+  if (!sb) return false;
+  const { data, error } = await sb.from(TABLE).select("data").eq("id", ROW_ID).maybeSingle();
+  if (error) return false;
+  const existing = data?.data as Record<string, unknown> | undefined;
+  if (existing && Object.keys(existing).length > 0) return false;
+  const { error: writeError } = await sb
+    .from(TABLE)
+    .upsert({ id: ROW_ID, data: content, updated_at: new Date().toISOString() }, { onConflict: "id" });
+  return !writeError;
 }

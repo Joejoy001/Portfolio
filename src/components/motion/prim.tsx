@@ -67,14 +67,25 @@ export function StaggerItem({
 
 /* ------------------------------ word reveal ------------------------------- */
 
-export function Words({ text, delay = 0, className = "" }: { text: string; delay?: number; className?: string }) {
+export function Words({
+  text,
+  delay = 0,
+  className = "",
+  render,
+}: {
+  text: string;
+  delay?: number;
+  className?: string;
+  /** style individual words, e.g. to accent the last one */
+  render?: (word: string, index: number) => React.ReactNode;
+}) {
   const words = text.split(" ");
   return (
     <motion.span className={`inline ${className}`} {...wordParent(delay)}>
       {words.map((w, i) => (
         <motion.span key={`${w}-${i}`} variants={wordChild} className="inline-block whitespace-pre">
-          {w}
-          {i < words.length - 1 ? " " : ""}
+          {render ? render(i < words.length - 1 ? `${w} ` : w, i) : w}
+          {render ? null : i < words.length - 1 ? " " : ""}
         </motion.span>
       ))}
     </motion.span>

@@ -48,6 +48,12 @@ export type Stat = {
   decimals?: number;
 };
 
+export type ApproachStep = {
+  n: string;
+  title: string;
+  desc: string;
+};
+
 export type ToolGroup = { group: string; items: string[] };
 
 export type ContactLink = {
@@ -84,6 +90,17 @@ export type SiteContent = {
     ctaPrimary: string;
     ctaSecondary: string;
   };
+  about: {
+    eyebrow: string;
+    heading: string;
+    intro: string[];
+    mission: string;
+    vision: string;
+    approachHeading: string;
+    skillsEyebrow: string;
+    skillsHeading: string;
+  };
+  approach: ApproachStep[];
   stats: Stat[];
   ticker: string[];
   toolStack: ToolGroup[];
