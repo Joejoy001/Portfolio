@@ -16,9 +16,8 @@ const cols = [
   {
     title: "More",
     links: [
-      { label: "Testimonials", to: "/#testimonials" },
       { label: "ROI calculator", to: "/#roi" },
-      { label: "Contact", to: "/contact" },
+      { label: "Contact me", to: "/contact" },
     ],
   },
 ];
@@ -40,26 +39,6 @@ export function Footer() {
               </span>
             </Link>
             <p className="mt-4 max-w-xs text-[0.86rem] leading-relaxed text-muted">{footer.note}</p>
-
-            {/* every channel, named, so nothing is hidden behind an icon */}
-            <div className="mt-5 flex flex-wrap gap-2">
-              {contact.links.map((l) => (
-                <a
-                  key={l.label}
-                  href={l.href}
-                  target={l.href.startsWith("http") ? "_blank" : undefined}
-                  rel={l.href.startsWith("http") ? "noreferrer noopener" : undefined}
-                  title={l.kind === "email" ? identity.email : l.label}
-                  className="group inline-flex items-center gap-2 rounded-full border border-line bg-white py-1.5 pl-2.5 pr-3.5 text-[0.78rem] font-bold text-ink/60 transition-all hover:-translate-y-0.5 hover:border-ink/25 hover:text-ink"
-                  style={{ ["--brand" as string]: brandColor(l.kind as BrandKey) }}
-                >
-                  <span className="text-[var(--brand)] opacity-70 transition-opacity group-hover:opacity-100">
-                    <BrandMark brand={l.kind as BrandKey} size={14} />
-                  </span>
-                  {l.kind === "email" ? "Email" : l.label}
-                </a>
-              ))}
-            </div>
           </div>
 
           {cols.map((col) => (

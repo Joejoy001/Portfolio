@@ -16,6 +16,12 @@ import { gmailComposeFor, mailtoFor } from "../lib/contact";
 import { BrandMark, brandColor, type BrandKey } from "../components/BrandMark";
 import { Link } from "../lib/router";
 
+/** Scrolls to a section on THIS page. Deliberately does not touch the URL hash:
+    hash navigation used to bounce people back to the homepage from here. */
+function scrollToId(id: string) {
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 const needs = ["Automation / workflow", "App or website", "Voice agent / chatbot", "CRM / leads", "Not sure yet"];
 const budgets = ["Not sure yet", "Under $1,000", "$1,000 – $3,000", "$3,000 – $7,000", "$7,000+"];
 
@@ -109,12 +115,13 @@ export function ContactPage() {
             </h1>
             <p className="mt-4 max-w-2xl text-[1.02rem] leading-relaxed text-muted">{contact.intro}</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <a
-                href="#book-call"
+              <button
+                type="button"
+                onClick={() => scrollToId("book-call")}
                 className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-3 text-[0.9rem] font-bold text-white transition-transform hover:-translate-y-0.5"
               >
                 <CalendarDays size={15} /> Book a 30-min call
-              </a>
+              </button>
               <a
                 href={contact.links.find((l) => l.kind === "whatsapp")?.href}
                 target="_blank"
@@ -227,12 +234,13 @@ export function ContactPage() {
 
                   <p className="max-w-3xl text-[0.9rem] leading-relaxed text-muted">{contact.formIntro}</p>
 
-                  <a
-                    href="#book-call"
+                  <button
+                    type="button"
+                    onClick={() => scrollToId("book-call")}
                     className="w-fit text-[0.8rem] font-bold text-[var(--accent)] underline-offset-4 hover:underline"
                   >
                     Prefer to talk? Book a call
-                  </a>
+                  </button>
 
                   <div className="mt-2 grid gap-4 sm:grid-cols-2">
                     <div>
@@ -370,13 +378,14 @@ export function ContactPage() {
                     <p className="mt-1.5 text-[0.82rem] leading-relaxed text-muted">
                       Add it in Admin → Contact and this panel becomes a live scheduler, synced to your calendar.
                     </p>
-                    <a
-                      href="#project-brief"
+                    <button
+                      type="button"
+                      onClick={() => scrollToId("project-brief")}
                       className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2.5 text-[0.8rem] font-bold text-cream"
                     >
                       Write a brief instead
                       <ArrowUpRight size={13} strokeWidth={2.8} />
-                    </a>
+                    </button>
                   </div>
                 </div>
               )}

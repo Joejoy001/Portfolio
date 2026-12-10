@@ -114,7 +114,7 @@ export function Nav() {
               to="/contact"
               className="hidden items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-2 text-[0.82rem] font-bold text-white transition-transform hover:-translate-y-0.5 sm:inline-flex"
             >
-              Contact
+              Contact me
               <ArrowUpRight size={14} strokeWidth={2.8} />
             </Link>
             <button
