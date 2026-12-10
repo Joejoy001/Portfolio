@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import type { SiteContent } from "../lib/types";
 import { useImage } from "../lib/useImage";
+import { BadgeCheck, MapPin } from "lucide-react";
 
 type Props = {
   content: SiteContent;
@@ -54,55 +55,55 @@ export function Portrait({ content, className = "", size = "hero" }: Props) {
 
   return (
     <figure ref={figRef} className={`relative mx-auto w-full max-w-[23rem] ${className}`}>
-      {/* warm bloom behind the shoulders — the only thing that touches the page */}
-      <motion.div
-        aria-hidden
-        className="absolute inset-x-[4%] bottom-[6%] top-[22%] -z-10 rounded-[50%] blur-3xl"
-        style={{
-          background:
-            "radial-gradient(55% 50% at 50% 58%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 74%)",
-        }}
-        animate={reduced ? undefined : { opacity: [0.65, 0.95, 0.65], scale: [1, 1.03, 1] }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-      />
-
       <motion.div
         className="relative"
         style={reduced ? undefined : { y: portraitY, scale: portraitScale }}
       >
-        {hasImage ? (
-          <motion.img
-            src={imgSrc}
-            alt={`${identity.name}, ${identity.role}`}
-            onError={() => setFailed(true)}
-            initial={{ opacity: 0, y: 26 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full drop-shadow-[0_36px_54px_rgba(17,19,23,0.22)]"
-            style={{
-              // dissolve the cut edge into whatever sits behind it
-              maskImage: "linear-gradient(to top, transparent 0%, #000 14%)",
-              WebkitMaskImage: "linear-gradient(to top, transparent 0%, #000 14%)",
-            }}
-            draggable={false}
-          />
-        ) : (
-          <Placeholder content={content} />
-        )}
+        {/* framed like the About portrait: contained card, hairline ring, no
+            floating cut-out — the two pages now treat the photo the same way */}
+        <div className="overflow-hidden rounded-[1.4rem] bg-cream-deep ring-1 ring-line shadow-[0_30px_70px_-52px_rgba(17,19,23,.55)]">
+          {hasImage ? (
+            <motion.img
+              src={imgSrc}
+              alt={`${identity.name}, ${identity.role}`}
+              onError={() => setFailed(true)}
+              initial={{ opacity: 0, y: 26 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+              className="aspect-[4/4.6] w-full object-cover object-top"
+              draggable={false}
+            />
+          ) : (
+            <Placeholder content={content} />
+          )}
+        </div>
 
-        {/* currently card — sits low, where the Portfolio/About pills used to */}
+        {/* currently card — inside the frame now, so it captions the photo
+            instead of floating over a cut-out */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.75 }}
-          className="absolute inset-x-0 bottom-[3%] flex justify-center"
+          className="absolute inset-x-3 bottom-3 flex justify-center"
         >
-          <div className="w-[min(18rem,88%)] rounded-2xl bg-ink/95 px-4 py-3 text-center text-cream shadow-[0_20px_46px_-20px_rgba(9,10,12,.8)] ring-1 ring-white/15 backdrop-blur-md">
-            <p className="eyebrow text-[0.58rem] text-cream/45">Currently</p>
-            <p className="mt-1 text-[0.8rem] font-bold leading-snug">{content.hero.currently}</p>
+          <div className="w-full rounded-xl bg-ink/92 px-4 py-2.5 text-center text-cream ring-1 ring-white/15 backdrop-blur-md">
+            <p className="eyebrow text-[0.56rem] text-cream/45">Currently</p>
+            <p className="mt-0.5 text-[0.78rem] font-bold leading-snug">{content.hero.currently}</p>
           </div>
         </motion.div>
       </motion.div>
+
+      {/* same detail row the About portrait carries, so the pages agree */}
+      <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5">
+        <span className="inline-flex items-center gap-1.5 text-[0.74rem] font-bold text-ink/55">
+          <MapPin size={12} className="accent-text" />
+          {identity.location}
+        </span>
+        <span className="inline-flex items-center gap-1.5 text-[0.74rem] font-bold text-ink/55">
+          <BadgeCheck size={12} className="accent-text" />
+          {identity.availability}
+        </span>
+      </div>
     </figure>
   );
 }

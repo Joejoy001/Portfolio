@@ -188,8 +188,8 @@ export const defaultContent: SiteContent = {
     monogram: "AJ",
     location: "Lagos, Nigeria",
     availability: "Available for new projects",
-    heroImage: "/portraits/hero-transparent.webp",
-    aboutImage: "/portraits/about.webp",
+    heroImage: "/portraits/about.webp",
+    aboutImage: "/portraits/about-transparent.webp",
     heroShape: "arch",
   },
   hero: {
