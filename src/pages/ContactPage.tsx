@@ -9,7 +9,6 @@ import {
   Copy,
   Mail,
   MessageCircle,
-  Terminal,
 } from "lucide-react";
 import { track } from "../lib/analytics";
 import { hasBackend, submitEnquiry } from "../lib/remote";
@@ -163,11 +162,11 @@ export function ContactPage() {
         </div>
       </section>
 
-      {/* form + terminal */}
+      {/* project brief — one full-width panel so the form gets the room */}
       <section className="pb-16">
-        <div className="container-x grid gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+        <div className="container-x">
           <Rise>
-            <div className="card p-6 sm:p-8">
+            <div className="card p-6 sm:p-9">
               {sent ? (
                 <div className="grid place-items-center py-14 text-center">
                   <span className="grid h-14 w-14 place-items-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
@@ -219,14 +218,21 @@ export function ContactPage() {
                 </div>
               ) : (
                 <form onSubmit={onSubmit} className="grid gap-4">
-                  <div className="flex items-start justify-between gap-4 border-b border-line pb-5">
+                  <div className="grid gap-6 border-b border-line pb-6 md:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] md:items-start">
                     <div className="min-w-0">
                       <Eyebrow>Project brief</Eyebrow>
-                      <h2 className="display mt-2 text-[1.7rem] leading-tight text-ink">{contact.formHeading}</h2>
-                      <p className="mt-3 max-w-lg text-[0.9rem] leading-relaxed text-muted">{contact.formIntro}</p>
-                      <p className="mt-3 text-[0.8rem] font-bold text-ink/45">{contact.formSub}</p>
+                      <h2 className="display mt-2 text-[clamp(1.7rem,2.6vw,2.2rem)] leading-tight text-ink">
+                        {contact.formHeading}
+                      </h2>
+                      <p className="mt-3 max-w-xl text-[0.92rem] leading-relaxed text-muted">{contact.formIntro}</p>
                     </div>
-                    <Terminal size={20} className="mt-1 shrink-0 text-ink/20" />
+                    <div className="rounded-2xl bg-cream-deep/60 p-4 md:mt-1">
+                      <p className="text-[0.82rem] font-extrabold leading-snug text-ink">{contact.formSub}</p>
+                      <p className="mt-1.5 text-[0.76rem] leading-relaxed text-muted">
+                        Calls run 30 minutes, shared as Google Meet. Bring the messy version of your workflow — that is
+                        the useful one.
+                      </p>
+                    </div>
                   </div>
 
                   <div className="grid gap-4 sm:grid-cols-2">
@@ -292,7 +298,7 @@ export function ContactPage() {
                     </div>
                   </div>
 
-                  <div>
+                  <div className="sm:col-span-2">
                     <label className="label" htmlFor="details">
                       Project Details
                     </label>
@@ -326,56 +332,6 @@ export function ContactPage() {
                   </div>
                 </form>
               )}
-            </div>
-          </Rise>
-
-          {/* terminal card */}
-          <Rise delay={90}>
-            <div className="overflow-hidden rounded-[1.75rem] border border-ink/20 bg-ink text-cream">
-              <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-3">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-                <span className="ml-3 font-mono text-[0.66rem] text-cream/40">
-                  contact@ayomide-joseph: ~/new-project
-                </span>
-              </div>
-              <div className="p-6 font-mono text-[0.82rem] leading-relaxed">
-                <p className="text-[var(--accent-2)]">$ whoami</p>
-                <p className="text-cream/75">{identity.name} — {identity.role}</p>
-                <p className="mt-4 text-[var(--accent-2)]">$ status</p>
-                <p className="text-cream/75">
-                  <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-mint align-middle" />
-                  {identity.availability}
-                </p>
-                <p className="mt-4 text-[var(--accent-2)]">$ contact --list</p>
-                <div className="mt-1 grid gap-1.5">
-                  {contact.links.map((l) => (
-                    <a
-                      key={l.label}
-                      href={l.href}
-                      target={l.href.startsWith("http") ? "_blank" : undefined}
-                      rel="noreferrer noopener"
-                      className="flex items-center justify-between gap-3 rounded-lg px-2 py-1.5 text-cream/70 transition-colors hover:bg-white/5 hover:text-cream"
-                    >
-                      <span className="flex min-w-0 items-center gap-2">
-                        <span className="shrink-0 text-cream/45">
-                          <BrandMark brand={l.kind as BrandKey} size={12} />
-                        </span>
-                        <span className="truncate">{l.kind === "email" ? identity.email : l.label}</span>
-                      </span>
-                      <span className="shrink-0 text-cream/25">↗</span>
-                    </a>
-                  ))}
-                </div>
-                <p className="mt-4 text-[var(--accent-2)]">$ open book-a-call</p>
-                <a href="#book-call" className="text-cream/75 underline-offset-4 hover:text-cream hover:underline">
-                  Prefer to talk? Book a call
-                </a>
-                <p className="mt-4 flex items-center gap-2 text-[var(--accent-2)]">
-                  $ <span className="inline-block h-4 w-2 animate-pulse bg-[var(--accent-2)] align-middle" />
-                </p>
-              </div>
             </div>
           </Rise>
         </div>
