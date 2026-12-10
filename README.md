@@ -50,8 +50,18 @@ The site is wired to a real Supabase project, not just local storage.
 | `site-images` (Storage) | Public bucket for images uploaded from the admin; authenticated write. |
 
 Credentials come from `.env` (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`) — copy
-`.env.example`. On first boot the app writes the default content into an empty
-`site_content` row, so the project self-seeds and later edits are never overwritten.
+`.env.example`. This project is already connected:
+
+```
+project ref  aunfmdzbrehlkazskxti   (eu-west-2, Postgres 17)
+row          site_content / id = 'main'   — seeded with all copy, 4 tool groups, 5 projects
+bucket       site-images (public)
+```
+
+On first boot the app writes the default content into an empty `site_content` row,
+so a fresh project self-seeds and later edits are never overwritten. Row-level
+security: public read on content, anonymous insert on messages, authenticated
+write everywhere else.
 
 Admin → **Inbox** reads enquiries live, with unread state, reply links and delete.
 
