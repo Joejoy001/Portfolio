@@ -1,5 +1,6 @@
 import { useContent } from "../lib/store";
-import { Reveal, SectionHeading, Stars } from "./ui";
+import { SectionHeading, Stars } from "./ui";
+import { Rise, Stagger, StaggerItem } from "./motion/prim";
 import { useImage } from "../lib/useImage";
 
 function Avatar({ src, name }: { src: string; name: string }) {
@@ -17,13 +18,13 @@ export function Testimonials() {
   return (
     <section id="testimonials" className="scroll-mt-28 border-y border-line bg-cream-deep/40 py-20 md:py-28">
       <div className="container-x">
-        <Reveal>
+        <Rise>
           <SectionHeading eyebrow={testimonials.eyebrow} title={testimonials.heading} align="center" />
-        </Reveal>
+        </Rise>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {items.map((t, i) => (
-            <Reveal key={t.id} delay={i * 70} as="article" className="h-full">
+        <Stagger className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3" each={0.07}>
+          {items.map((t) => (
+            <StaggerItem key={t.id} as="article" className="h-full">
               <figure className="card flex h-full flex-col p-6">
                 <Stars className="text-[var(--accent)]" />
                 <blockquote className="mt-4 flex-1 text-[0.96rem] leading-relaxed text-ink/80">“{t.quote}”</blockquote>
@@ -37,9 +38,9 @@ export function Testimonials() {
                   </span>
                 </figcaption>
               </figure>
-            </Reveal>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </div>
     </section>
   );

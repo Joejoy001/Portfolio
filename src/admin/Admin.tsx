@@ -563,6 +563,14 @@ function HeroEditor() {
             hint="Portrait orientation, at least 900px wide."
           />
           <div className="grid content-start gap-4">
+            <ImagePicker
+              label="About section photo"
+              value={content.identity.aboutImage}
+              onChange={(v) => update((d) => void (d.identity.aboutImage = v))}
+              aspect="aspect-[4/5]"
+              placeholder="Upload a second portrait"
+              hint="Used in the About block. Falls back to the hero photo."
+            />
             <Field label="Arch shape behind the photo" hint="Matches the reference design when set to Arch.">
               <select
                 className="field"

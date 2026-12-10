@@ -4,6 +4,8 @@ import { useContent } from "../lib/store";
 import { Monogram } from "./ui";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { useScrollSpy } from "../lib/useScrollSpy";
+import { motion, useReducedMotion } from "motion/react";
+import { ease } from "../lib/motion";
 
 const baseLinks = [
   { label: "Home", to: "/" },
@@ -51,7 +53,12 @@ export function Nav() {
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <motion.header
+      className="fixed inset-x-0 top-0 z-50"
+      initial={{ y: -70, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.8, ease: ease.out, delay: 0.15 }}
+    >
       <div className="container-x pt-3 md:pt-5">
         <nav
           className={`flex items-center justify-between gap-3 rounded-full pl-4 pr-2 py-2 transition-all duration-300 md:pl-5 ${
@@ -161,6 +168,6 @@ export function Nav() {
           </a>
         </div>
       </div>
-    </header>
+    </motion.header>
   );
 }

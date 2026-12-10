@@ -234,6 +234,14 @@ body {
   animation-play-state: paused;
 }
 
+/* heavy blurs are expensive on low-end phones — trim them */
+@media (max-width: 640px) {
+  .blur-3xl,
+  .blur-2xl {
+    --tw-blur: blur(28px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

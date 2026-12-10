@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useContent } from "../lib/store";
 import { ProjectCard } from "../components/Work";
-import { Reveal } from "../components/ui";
+import { Rise, Stagger, StaggerItem } from "../components/motion/prim";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "../lib/router";
 
@@ -20,7 +20,7 @@ export function PortfolioPage() {
           className="pointer-events-none absolute left-1/2 top-0 h-[26rem] w-[50rem] -translate-x-1/2 rounded-[50%] bg-[var(--accent-soft)]/60 blur-3xl"
         />
         <div className="container-x relative">
-          <Reveal>
+          <Rise>
             <p className="eyebrow text-ink/45">Portfolio</p>
             <h1 className="display mt-3 max-w-2xl text-[clamp(2.4rem,6vw,4.2rem)] text-ink">
               Selected <span className="accent-word">projects</span>
@@ -29,9 +29,9 @@ export function PortfolioPage() {
               A glimpse into recent AI automations, system workflows, and web builds delivered for clients across
               industries.
             </p>
-          </Reveal>
+          </Rise>
 
-          <Reveal delay={80}>
+          <Rise delay={0.08}>
             <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
               <div className="flex flex-wrap gap-1.5 rounded-full border border-line bg-white p-1">
                 {cats.map((c) => (
@@ -51,17 +51,17 @@ export function PortfolioPage() {
                 {shown.length} {shown.length === 1 ? "project" : "projects"}
               </span>
             </div>
-          </Reveal>
+          </Rise>
         </div>
       </section>
 
       {/* grid */}
       <section className="py-12 md:py-16">
-        <div className="container-x grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <Stagger className="container-x grid gap-5 sm:grid-cols-2 lg:grid-cols-3" each={0.06}>
           {shown.map((p, i) => (
             <ProjectCard key={p.id} project={p} index={i} />
           ))}
-        </div>
+        </Stagger>
       </section>
 
       {/* cta */}

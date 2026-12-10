@@ -1,5 +1,5 @@
 import { useContent } from "../lib/store";
-import { Reveal } from "./ui";
+import { Rise, Magnetic, motion, useReducedMotion } from "./motion/prim";
 import { ArrowUpRight, CalendarDays } from "lucide-react";
 import { Link } from "../lib/router";
 
@@ -9,7 +9,7 @@ export function FinalCta() {
   return (
     <section className="py-20 md:py-28">
       <div className="container-x">
-        <Reveal>
+        <Rise>
           <div className="relative overflow-hidden rounded-[2rem] bg-ink px-6 py-14 text-center text-cream sm:px-12 md:py-20">
             <div aria-hidden className="pointer-events-none absolute inset-0">
               <div className="absolute left-1/2 top-0 h-64 w-[46rem] -translate-x-1/2 rounded-full bg-[var(--accent)]/25 blur-3xl" />
@@ -33,13 +33,15 @@ export function FinalCta() {
               <h2 className="display mt-6 text-[clamp(2rem,4.6vw,3.6rem)] text-cream">{finalCta.heading}</h2>
               <p className="mx-auto mt-4 max-w-xl text-[1rem] leading-relaxed text-cream/65">{finalCta.body}</p>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-                <Link
-                  to="/contact"
-                  className="group inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3.5 text-[0.95rem] font-extrabold text-white transition-transform hover:-translate-y-0.5"
-                >
-                  {finalCta.primary}
-                  <ArrowUpRight size={16} strokeWidth={2.8} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </Link>
+                <Magnetic>
+                  <Link
+                    to="/contact"
+                    className="group inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3.5 text-[0.95rem] font-extrabold text-white shadow-[0_20px_50px_-24px_rgba(244,87,13,.9)] transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
+                  >
+                    {finalCta.primary}
+                    <ArrowUpRight size={16} strokeWidth={2.8} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </Link>
+                </Magnetic>
                 <a
                   href={contact.links.find((l) => l.kind === "whatsapp")?.href ?? "#"}
                   target="_blank"
@@ -51,7 +53,7 @@ export function FinalCta() {
               </div>
             </div>
           </div>
-        </Reveal>
+        </Rise>
       </div>
     </section>
   );

@@ -1,7 +1,8 @@
 import { useContent } from "../lib/store";
 import { Link, useLocation } from "../lib/router";
 import { WorkflowArt } from "../components/Work";
-import { Reveal, Chip } from "../components/ui";
+import { Chip } from "../components/ui";
+import { Rise } from "../components/motion/prim";
 import { ArrowLeft, ArrowUpRight, ArrowRight, Sparkles, Target, Wrench, TrendingUp, Check } from "lucide-react";
 import { useEffect } from "react";
 import type { Project } from "../lib/types";
@@ -21,7 +22,7 @@ function Block({
   delay?: number;
 }) {
   return (
-    <Reveal delay={delay}>
+    <Rise delay={delay}>
       <section className="grid gap-5 border-t border-line py-9 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-10">
         <div>
           <span className="grid h-10 w-10 place-items-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
@@ -32,7 +33,7 @@ function Block({
         </div>
         <div className="text-[0.98rem] leading-relaxed text-ink/75">{children}</div>
       </section>
-    </Reveal>
+    </Rise>
   );
 }
 
@@ -65,7 +66,7 @@ export function ProjectPage({ slug }: { slug: string }) {
           </Link>
 
           <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:items-center">
-            <Reveal>
+            <Rise>
               <Chip tone="accent">{project.category}</Chip>
               <h1 className="display mt-4 max-w-2xl text-[clamp(1.9rem,4.4vw,3.2rem)] text-ink">
                 Case Study: <span className="accent-word">{project.title}</span>
@@ -84,9 +85,9 @@ export function ProjectPage({ slug }: { slug: string }) {
                   <p className="mt-1.5 text-[0.82rem] font-semibold leading-snug">{project.result}</p>
                 </div>
               </div>
-            </Reveal>
+            </Rise>
 
-            <Reveal delay={80}>
+            <Rise delay={80}>
               <div className="overflow-hidden rounded-[1.5rem] border border-line bg-ink shadow-[0_40px_80px_-50px_rgba(17,19,23,.9)]">
                 <div className="aspect-[16/11]">
                   {heroSrc ? (
@@ -96,7 +97,7 @@ export function ProjectPage({ slug }: { slug: string }) {
                   )}
                 </div>
               </div>
-            </Reveal>
+            </Rise>
           </div>
         </div>
       </header>

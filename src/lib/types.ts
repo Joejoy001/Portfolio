@@ -38,7 +38,17 @@ export type Testimonial = {
   avatar: string;
 };
 
-export type Stat = { value: string; label: string };
+export type Stat = {
+  value: string;
+  label: string;
+  /** numeric target for the count-up animation */
+  to?: number;
+  suffix?: string;
+  prefix?: string;
+  decimals?: number;
+};
+
+export type ToolGroup = { group: string; items: string[] };
 
 export type ContactLink = {
   label: string;
@@ -59,6 +69,7 @@ export type SiteContent = {
     location: string;
     availability: string;
     heroImage: string;
+    aboutImage: string;
     heroShape: "arch" | "circle" | "squircle";
   };
   hero: {
@@ -75,6 +86,7 @@ export type SiteContent = {
   };
   stats: Stat[];
   ticker: string[];
+  toolStack: ToolGroup[];
   services: { eyebrow: string; heading: string; intro: string; items: Service[] };
   deliverables: { eyebrow: string; heading: string; items: Deliverable[] };
   work: { eyebrow: string; heading: string; intro: string };

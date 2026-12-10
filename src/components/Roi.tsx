@@ -1,12 +1,31 @@
 import { useState } from "react";
 import { useContent } from "../lib/store";
-import { Reveal, SectionHeading, Eyebrow } from "./ui";
+import { SectionHeading, Eyebrow } from "./ui";
+import { Rise, motion } from "./motion/prim";
+import { AnimatePresence } from "motion/react";
 import { ArrowRight, Calculator, Clock3, TrendingUp } from "lucide-react";
 import { Link } from "../lib/router";
 import { track } from "../lib/analytics";
 
-const money = (n: number) =>
-  `$${n.toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
+/** Digits roll to their new value whenever the inputs change. */
+function AnimatedMoney({ value, prefix = "" }: { value: number; prefix?: string }) {
+  return (
+    <span className="inline-flex overflow-hidden font-variant-numeric tabular-nums">
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.span
+          key={value}
+          initial={{ y: "60%", opacity: 0 }}
+          animate={{ y: "0%", opacity: 1 }}
+          exit={{ y: "-60%", opacity: 0 }}
+          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+        >
+          {prefix}
+          {value.toLocaleString("en-US", { maximumFractionDigits: 0 })}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+}
 
 function Slider({
   label,
@@ -65,12 +84,12 @@ export function Roi() {
   return (
     <section id="roi" className="scroll-mt-28 py-20 md:py-28">
       <div className="container-x">
-        <Reveal>
+        <Rise>
           <SectionHeading eyebrow={roi.eyebrow} title={roi.heading} intro={roi.intro} />
-        </Reveal>
+        </Rise>
 
         <div className="mt-10 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)]">
-          <Reveal>
+          <Rise>
             <div className="card p-6 sm:p-8">
               <div className="flex items-center gap-2.5">
                 <span className="grid h-9 w-9 place-items-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
@@ -111,9 +130,9 @@ export function Roi() {
                 />
               </div>
             </div>
-          </Reveal>
+          </Rise>
 
-          <Reveal delay={80}>
+          <Rise delay={0.08}>
             <div className="relative flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-ink p-6 text-cream sm:p-8">
               <div
                 aria-hidden
@@ -127,20 +146,20 @@ export function Roi() {
                     <Clock3 size={11} /> Hours lost per year
                   </p>
                   <p className="display mt-2 text-[2.6rem] leading-none text-cream">
-                    {hoursYear.toLocaleString("en-US")}
+                    <AnimatedMoney value={hoursYear} />
                     <span className="ml-1 text-[1.2rem] text-cream/40">h</span>
                   </p>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="rounded-2xl bg-white/6 p-5 ring-1 ring-white/10">
                     <p className="eyebrow text-[0.58rem] text-cream/45">Cost per month</p>
-                    <p className="display mt-2 text-[1.6rem] leading-none text-cream">{money(costMonth)}</p>
+                    <p className="display mt-2 text-[1.6rem] leading-none text-cream"><AnimatedMoney value={costMonth} prefix="$" /></p>
                   </div>
                   <div className="rounded-2xl bg-[var(--accent)] p-5">
                     <p className="flex items-center gap-1 eyebrow text-[0.58rem] text-white/70">
                       <TrendingUp size={11} /> Cost per year
                     </p>
-                    <p className="display mt-2 text-[1.6rem] leading-none text-white">{money(costYear)}</p>
+                    <p className="display mt-2 text-[1.6rem] leading-none text-white"><AnimatedMoney value={costYear} prefix="$" /></p>
                   </div>
                 </div>
               </div>
@@ -162,7 +181,7 @@ export function Roi() {
                 </p>
               </div>
             </div>
-          </Reveal>
+          </Rise>
         </div>
       </div>
     </section>

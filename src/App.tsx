@@ -8,6 +8,7 @@ import { ProjectPage } from "./pages/ProjectPage";
 import { ContactPage } from "./pages/ContactPage";
 import { lazy, Suspense } from "react";
 import { ErrorBoundary } from "./components/ErrorBoundary";
+import { Grain, PageFade, ScrollProgress } from "./components/Chrome";
 
 const Admin = lazy(() => import("./admin/Admin").then((m) => ({ default: m.Admin })));
 
@@ -42,9 +43,13 @@ function Shell() {
         Skip to content
       </a>
       <Nav />
+      <ScrollProgress />
       <main id="main" className="flex-1">
-        <ErrorBoundary>{page}</ErrorBoundary>
+        <ErrorBoundary>
+          <PageFade routeKey={pathname}>{page}</PageFade>
+        </ErrorBoundary>
       </main>
+      <Grain />
       <Footer />
     </div>
   );

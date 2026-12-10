@@ -7,7 +7,8 @@ A complete rebuild of `josephayomide.base44.app` — same words, better design, 
   on the photo, a quote card on the left and a proof card on the right.
 - **Admin panel** at `#/admin` — edit every word, upload images, add projects and testimonials,
   change the accent colour, connect Supabase and publish.
-- **Content is unchanged.** Every headline, paragraph, stat, project and tool came over verbatim.
+- **Content matches the live site.** Every headline, paragraph, project and case study came
+  over verbatim, and the stats now mirror `josephayomide.base44.app` (32+, 38k, 314.9%, 32+).
 
 ## Run it
 

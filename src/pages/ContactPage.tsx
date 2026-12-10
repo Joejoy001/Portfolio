@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useContent } from "../lib/store";
-import { Reveal, Button, Eyebrow } from "../components/ui";
+import { Button, Eyebrow } from "../components/ui";
+import { Rise } from "../components/motion/prim";
 import {
   ArrowUpRight,
   CalendarDays,
@@ -84,7 +85,7 @@ export function ContactPage() {
           className="pointer-events-none absolute left-1/2 top-0 h-[26rem] w-[50rem] -translate-x-1/2 rounded-[50%] bg-[var(--accent-soft)]/60 blur-3xl"
         />
         <div className="container-x relative">
-          <Reveal>
+          <Rise>
             <p className="eyebrow text-ink/45">{contact.kicker}</p>
             <h1 className="display mt-3 max-w-2xl text-[clamp(2.3rem,5.6vw,4rem)] text-ink">
               Let's build something <span className="accent-word">smarter.</span>
@@ -106,12 +107,12 @@ export function ContactPage() {
                 <MessageCircle size={15} /> Chat on WhatsApp
               </a>
             </div>
-          </Reveal>
+          </Rise>
 
           {/* channels */}
           <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {contact.links.map((l, i) => (
-              <Reveal key={l.label} delay={i * 60}>
+              <Rise key={l.label} delay={i * 60}>
                 <a
                   href={l.href}
                   target={l.href.startsWith("http") ? "_blank" : undefined}
@@ -131,7 +132,7 @@ export function ContactPage() {
                     <p className="mt-1 text-[0.75rem] text-muted">{l.sub}</p>
                   </div>
                 </a>
-              </Reveal>
+              </Rise>
             ))}
           </div>
         </div>
@@ -140,7 +141,7 @@ export function ContactPage() {
       {/* form + terminal */}
       <section className="pb-16">
         <div className="container-x grid gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
-          <Reveal>
+          <Rise>
             <div className="card p-6 sm:p-8">
               {sent ? (
                 <div className="grid place-items-center py-14 text-center">
@@ -275,10 +276,10 @@ export function ContactPage() {
                 </form>
               )}
             </div>
-          </Reveal>
+          </Rise>
 
           {/* terminal card */}
-          <Reveal delay={90}>
+          <Rise delay={90}>
             <div className="overflow-hidden rounded-[1.75rem] border border-ink/20 bg-ink text-cream">
               <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-3">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
@@ -320,7 +321,7 @@ export function ContactPage() {
                 </p>
               </div>
             </div>
-          </Reveal>
+          </Rise>
         </div>
       </section>
 

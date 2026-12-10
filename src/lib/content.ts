@@ -188,7 +188,8 @@ export const defaultContent: SiteContent = {
     monogram: "AJ",
     location: "Lagos, Nigeria",
     availability: "Available for new projects",
-    heroImage: "",
+    heroImage: "/portraits/hero.webp",
+    aboutImage: "/portraits/about.webp",
     heroShape: "arch",
   },
   hero: {
@@ -206,10 +207,10 @@ export const defaultContent: SiteContent = {
     ctaSecondary: "View my work",
   },
   stats: [
-    { value: "41+", label: "Automations Shipped" },
-    { value: "49k", label: "Hours Saved / Year" },
-    { value: "407.7%", label: "System Uptime" },
-    { value: "41+", label: "Tools Mastered" },
+    { value: "32+", label: "Automations Shipped", to: 32, suffix: "+" },
+    { value: "38k", label: "Hours Saved / Year", to: 38, suffix: "k" },
+    { value: "314.9%", label: "System Uptime", to: 314.9, suffix: "%", decimals: 1 },
+    { value: "32+", label: "Tools Mastered", to: 32, suffix: "+" },
   ],
   ticker: [
     "N8N",
@@ -221,6 +222,32 @@ export const defaultContent: SiteContent = {
     "GOOGLE SHEETS",
     "EMAIL AUTOMATION",
     "WHATSAPP / TELEGRAM API",
+  ],
+  toolStack: [
+    {
+      group: "Automation platforms",
+      items: ["n8n", "Make.com", "Zapier", "Google Apps Script"],
+    },
+    {
+      group: "AI & language models",
+      items: ["Claude", "OpenAI / GPT", "Gemini", "Groq", "LangChain", "Qwen", "DeepSeek"],
+    },
+    {
+      group: "Data & databases",
+      items: ["Airtable", "Supabase", "Google Sheets", "PostgreSQL"],
+    },
+    {
+      group: "Comms & channels",
+      items: ["Gmail", "Slack", "WhatsApp API", "Telegram API", "Calendly"],
+    },
+    {
+      group: "Build & ship",
+      items: ["Claude Code", "Cursor", "v0", "Bolt", "n8n", "React", "Vercel"],
+    },
+    {
+      group: "Cloud & storage",
+      items: ["Google Drive", "Google Forms", "Google Calendar", "Cloudinary"],
+    },
   ],
   services: {
     eyebrow: "What I Do",
