@@ -15,8 +15,14 @@ const RouterCtx = createContext<RouterValue | null>(null);
 
 function parse(): { pathname: string; hash: string } {
   const raw = window.location.hash.replace(/^#/, "") || "/";
+
+  // A bare "#book-call" is an in-page anchor, not a route. Treating it as one
+  // used to resolve to "/book-call", match no page, and silently fall back to
+  // Home — so "Prefer to talk? Book a call" bounced people to the homepage.
+  if (raw && !raw.startsWith("/")) return { pathname: "(anchor)", hash: raw };
+
   const [pathPart, anchor = ""] = raw.split("#");
-  const pathname = pathPart.startsWith("/") ? pathPart : `/${pathPart}`;
+  const pathname = pathPart.startsWith("/") ? pathPart || "/" : `/${pathPart}`;
   return { pathname, hash: anchor };
 }
 
@@ -26,7 +32,8 @@ export function RouterProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const onHash = () => {
       const next = parse();
-      setRoute(next);
+      // an anchor jump keeps the current page; only a real route change re-renders
+      setRoute((prev) => (next.pathname === "(anchor)" ? { ...prev, hash: next.hash } : next));
       if (next.hash) {
         // wait one frame so the target page is mounted
         requestAnimationFrame(() => {

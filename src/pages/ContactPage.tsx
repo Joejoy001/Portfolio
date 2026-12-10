@@ -209,22 +209,32 @@ export function ContactPage() {
                 </div>
               ) : (
                 <form onSubmit={onSubmit} className="grid gap-4">
-                  <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line pb-4">
+                  {/* panel head: dot marker left, terminal motif right — as in the reference */}
+                  <div className="flex items-start justify-between gap-4 border-b border-line pb-4">
                     <div className="min-w-0">
-                      <p className="font-mono text-[0.64rem] uppercase tracking-[0.16em] text-ink/35">
-                        {"// Tell me about your project:"}
+                      <p className="flex items-center gap-2 font-mono text-[0.64rem] uppercase tracking-[0.18em] text-ink/45">
+                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
+                        Project brief
                       </p>
-                      <h2 className="display mt-1.5 text-[clamp(1.55rem,2.6vw,2rem)] leading-tight text-ink">
+                      <h2 className="display mt-2 text-[clamp(1.55rem,2.8vw,2.05rem)] leading-tight text-ink">
                         {contact.formHeading}
                       </h2>
                     </div>
-                    <a href="#book-call" className="shrink-0 pt-1 text-[0.78rem] font-bold text-[var(--accent)] underline-offset-4 hover:underline">
-                      Prefer to talk? Book a call
-                    </a>
+                    <span aria-hidden className="hidden shrink-0 font-mono text-[0.95rem] font-bold text-ink/20 sm:block">
+                      {">_"}
+                    </span>
                   </div>
-                  <p className="-mt-1 max-w-3xl text-[0.9rem] leading-relaxed text-muted">{contact.formIntro}</p>
 
-                  <div className="grid gap-4 sm:grid-cols-2">
+                  <p className="max-w-3xl text-[0.9rem] leading-relaxed text-muted">{contact.formIntro}</p>
+
+                  <a
+                    href="#book-call"
+                    className="w-fit text-[0.8rem] font-bold text-[var(--accent)] underline-offset-4 hover:underline"
+                  >
+                    Prefer to talk? Book a call
+                  </a>
+
+                  <div className="mt-2 grid gap-4 sm:grid-cols-2">
                     <div>
                       <label className="label" htmlFor="name">
                         Your Name
@@ -287,7 +297,7 @@ export function ContactPage() {
                     </div>
                   </div>
 
-                  <div className="sm:col-span-2">
+                  <div>
                     <label className="label" htmlFor="details">
                       Project Details
                     </label>
