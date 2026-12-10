@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useRef, useState } from "react";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import type { SiteContent } from "../lib/types";
 import { useImage } from "../lib/useImage";
 
@@ -24,6 +24,15 @@ export function Portrait({ content, className = "", size = "hero" }: Props) {
   const hasImage = Boolean(imgSrc) && !failed;
   const reduced = useReducedMotion();
 
+  /* scroll choreography for the hero portrait: it rises, settles back a touch,
+     and drifts at a different rate to the page so the composition has depth */
+  const figRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: figRef, offset: ["start end", "end start"] });
+  const rawY = useTransform(scrollYProgress, [0, 1], [46, -70]);
+  const rawScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.06, 1, 1.03]);
+  const portraitY = useSpring(rawY, { stiffness: 80, damping: 24, mass: 0.5 });
+  const portraitScale = useSpring(rawScale, { stiffness: 90, damping: 26, mass: 0.4 });
+
   if (size === "mini") {
     return (
       <div className={`relative h-11 w-11 shrink-0 overflow-hidden rounded-full bg-cream-deep ring-2 ring-white ${className}`}>
@@ -44,7 +53,7 @@ export function Portrait({ content, className = "", size = "hero" }: Props) {
   }
 
   return (
-    <figure className={`relative mx-auto w-full max-w-[23rem] ${className}`}>
+    <figure ref={figRef} className={`relative mx-auto w-full max-w-[23rem] ${className}`}>
       {/* warm bloom behind the shoulders — the only thing that touches the page */}
       <motion.div
         aria-hidden
@@ -59,8 +68,7 @@ export function Portrait({ content, className = "", size = "hero" }: Props) {
 
       <motion.div
         className="relative"
-        animate={reduced ? undefined : { y: [0, -8, 0] }}
-        transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+        style={reduced ? undefined : { y: portraitY, scale: portraitScale }}
       >
         {hasImage ? (
           <motion.img
@@ -71,6 +79,11 @@ export function Portrait({ content, className = "", size = "hero" }: Props) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
             className="relative w-full drop-shadow-[0_36px_54px_rgba(17,19,23,0.22)]"
+            style={{
+              // dissolve the cut edge into whatever sits behind it
+              maskImage: "linear-gradient(to top, transparent 0%, #000 14%)",
+              WebkitMaskImage: "linear-gradient(to top, transparent 0%, #000 14%)",
+            }}
             draggable={false}
           />
         ) : (

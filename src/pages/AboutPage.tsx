@@ -4,7 +4,6 @@ import { Eyebrow } from "../components/ui";
 import { ArrowUpRight, BadgeCheck, Eye, MapPin, Target } from "lucide-react";
 import { Link } from "../lib/router";
 import { useImage } from "../lib/useImage";
-import { mailtoFor } from "../lib/contact";
 import { Rise } from "../components/motion/prim";
 import { ease } from "../lib/motion";
 
@@ -122,15 +121,6 @@ export function AboutPage() {
               ))}
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center gap-2.5">
-              <a
-                href={mailtoFor(identity.email, { service: "New project" })}
-                className="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[0.84rem] font-bold text-cream transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
-              >
-                {identity.email}
-                <ArrowUpRight size={14} strokeWidth={2.8} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </a>
-            </div>
           </div>
         </div>
       </section>

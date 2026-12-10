@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { Portrait } from "./Portrait";
 import { useContent } from "../lib/store";
 import { Link } from "../lib/router";
@@ -7,6 +7,7 @@ import { Counter } from "./motion/prim";
 import { PointerGlow } from "./Chrome";
 import { BrandMark, brandColor, type BrandKey } from "./BrandMark";
 import { ease, rise } from "../lib/motion";
+import { useRef } from "react";
 
 /**
  * Home hero.
@@ -19,6 +20,18 @@ export function Hero() {
   const c = useContent();
   const { hero, identity, stats } = c;
   const reduced = useReducedMotion();
+
+  /* the two side cards drift slower than the portrait, so the hero has depth */
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress: heroProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const cardLift = useSpring(useTransform(heroProgress, [0, 1], [0, -46]), {
+    stiffness: 80,
+    damping: 24,
+    mass: 0.5,
+  });
   const headline = stats[0] ?? { value: "32+", label: "Automations Shipped", to: 32, suffix: "+" };
 
   const lead = hero.titleLead.trim();
@@ -26,7 +39,7 @@ export function Hero() {
   const tail = hero.titleTail.trim();
 
   return (
-    <section className="relative overflow-hidden pb-12 pt-[5.75rem] sm:pt-24 md:pb-16">
+    <section ref={heroRef} className="relative overflow-hidden pb-12 pt-[5.75rem] sm:pt-24 md:pb-16">
       {/* drifting mesh + grid, the same five-layer idea as the motion reference */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-20 overflow-hidden">
         <motion.div
@@ -128,6 +141,7 @@ export function Hero() {
         <div className="mt-8 grid grid-cols-1 items-center gap-5 sm:grid-cols-2 lg:mt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24.5rem)_minmax(0,1fr)] lg:gap-3">
           {/* left: quote */}
           <motion.div
+            style={reduced ? undefined : { y: cardLift }}
             className="order-2 sm:order-3 lg:order-1 lg:self-center lg:pr-2"
             initial={{ opacity: 0, x: -30, rotate: -3 }}
             animate={{ opacity: 1, x: 0, rotate: -1.6 }}
@@ -156,6 +170,7 @@ export function Hero() {
 
           {/* right: proof */}
           <motion.div
+            style={reduced ? undefined : { y: cardLift }}
             className="order-3 sm:order-4 lg:self-center lg:pl-2"
             initial={{ opacity: 0, x: 30, rotate: 3 }}
             animate={{ opacity: 1, x: 0, rotate: 1.6 }}
