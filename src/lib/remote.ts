@@ -330,3 +330,31 @@ export async function seedIfEmpty(content: unknown): Promise<boolean> {
     .upsert({ id: ROW_ID, data: content, updated_at: new Date().toISOString() }, { onConflict: "id" });
   return !writeError;
 }
+
+/* --------------------------- account --------------------------- */
+
+/**
+ * Change the signed-in admin's password. Requires an active Supabase session,
+ * which is exactly what the admin panel has after signing in.
+ */
+export async function changePassword(newPassword: string): Promise<{ ok: boolean; message: string }> {
+  const sb = getClient();
+  if (!sb) return { ok: false, message: "Supabase is not configured." };
+  if (newPassword.length < 8) return { ok: false, message: "Use at least 8 characters." };
+  const { error } = await sb.auth.updateUser({ password: newPassword });
+  if (error) return { ok: false, message: error.message };
+  return { ok: true, message: "Password updated. Use it next time you sign in." };
+}
+
+/** Send a reset email — useful if the password is forgotten. */
+export async function sendPasswordReset(): Promise<{ ok: boolean; message: string }> {
+  const sb = getClient();
+  if (!sb) return { ok: false, message: "Supabase is not configured." };
+  const mail = await currentAdmin();
+  if (!mail) return { ok: false, message: "Not signed in." };
+  const { error } = await sb.auth.resetPasswordForEmail(mail, {
+    redirectTo: `${window.location.origin}/#/admin`,
+  });
+  if (error) return { ok: false, message: error.message };
+  return { ok: true, message: `Reset link sent to ${mail}.` };
+}

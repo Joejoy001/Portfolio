@@ -71,7 +71,20 @@ Open `#/admin` and sign in:
 
 | Mode | Login |
 | --- | --- |
-| No Supabase keys yet | password `stayfit2026` (demo, browser-only) |
+| This project (Supabase connected) | `josephayomide013@gmail.com` + owner password |
+| No Supabase keys yet | password `stayfit2026` (demo, browser-only, shows a warning banner) |
+
+### Admin access
+
+The panel is locked to **one owner account only**:
+
+- `josephayomide013@gmail.com` — the only address that can read enquiries, edit copy or upload images
+- New sign-ups are **disabled** on the Supabase project, so nobody can create a second account
+- A `public.is_site_owner()` SQL function gates every write policy, so even a valid session for another user has no access
+- Visitors can submit the contact form but cannot read anyone else's message
+
+Change the password in **Admin → Security**. If it is ever forgotten, the
+login screen has an "email me a reset link" button.
 | Supabase keys added | your Supabase email + password (real auth) |
 
 What you can do:

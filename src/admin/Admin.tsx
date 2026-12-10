@@ -17,6 +17,7 @@ import {
 import {
   ArrowUpRight,
   BarChart3,
+  Check,
   CircleUser,
   Eye,
   ExternalLink,
@@ -53,11 +54,13 @@ import { MediaEditor } from "./MediaEditor";
 import {
   authConfigured,
   countUnread,
+  changePassword,
   currentAdmin,
   deleteEnquiry,
   hasBackend,
   listEnquiries,
   markEnquiryRead,
+  sendPasswordReset,
   signInAdmin,
   signOutAdmin,
   type Enquiry,
@@ -76,7 +79,8 @@ type Tab =
   | "theme"
   | "copy"
   | "media"
-  | "settings";
+  | "settings"
+  | "security";
 
 const TABS: { id: Tab; label: string; icon: React.ReactNode }[] = [
   { id: "overview", label: "Overview", icon: <LayoutDashboard size={16} /> },
@@ -92,6 +96,7 @@ const TABS: { id: Tab; label: string; icon: React.ReactNode }[] = [
   { id: "seo", label: "SEO & Sharing", icon: <Search size={16} /> },
   { id: "theme", label: "Theme", icon: <Palette size={16} /> },
   { id: "settings", label: "Publishing", icon: <Settings size={16} /> },
+  { id: "security", label: "Security", icon: <Lock size={16} /> },
 ];
 
 const DEMO_PASSWORD = "stayfit2026";
@@ -202,12 +207,21 @@ export function Admin() {
             </form>
             {supabaseMode ? (
               <div className="mt-5 rounded-xl bg-cream-deep/70 p-3">
-                <p className="text-[0.72rem] font-bold text-ink/60">
-                  Signed in with your Supabase admin account.
-                </p>
+                <p className="text-[0.72rem] font-bold text-ink/60">Owner sign-in</p>
                 <p className="mt-1 text-[0.68rem] leading-relaxed text-ink/40">
-                  Use the email and password from Supabase → Authentication → Users.
+                  Use the email and password for the site owner account. Forgot it? Send yourself a reset link.
                 </p>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const res = await sendPasswordReset();
+                    setPwErr(res.ok ? "" : res.message);
+                    setToast({ msg: res.message, ok: res.ok });
+                  }}
+                  className="mt-2 text-[0.7rem] font-bold text-ink/60 underline decoration-ink/20 underline-offset-2 hover:text-ink"
+                >
+                  Email me a reset link
+                </button>
               </div>
             ) : (
               <div className="mt-5 rounded-xl bg-cream-deep/70 p-3">
@@ -309,6 +323,18 @@ export function Admin() {
         </div>
       </header>
 
+      {!supabaseMode && (
+        <div className="mx-auto mt-3 max-w-[100rem] px-4 sm:px-6">
+          <div className="flex flex-wrap items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-4 py-2.5">
+            <span className="text-[0.8rem] font-extrabold text-amber-900">Demo mode</span>
+            <span className="text-[0.78rem] text-amber-800">
+              Changes save to this browser only, and the password is public. Add Supabase keys under Publishing to
+              make edits live and lock the panel to your account.
+            </span>
+          </div>
+        </div>
+      )}
+
       <div className="mx-auto flex max-w-[100rem] gap-6 px-4 py-6 sm:px-6">
         {/* sidebar */}
         <aside
@@ -357,6 +383,7 @@ export function Admin() {
           {tab === "inbox" && (
             <InboxPanel onJump={setTab} />
           )}
+          {tab === "security" && <SecurityPanel />}
           {tab === "hero" && <HeroEditor />}
           {tab === "copy" && <CopyEditor />}
           {tab === "media" && <MediaEditor />}
@@ -1772,6 +1799,72 @@ function InboxPanel({ onJump }: { onJump: (t: Tab) => void }) {
           ))}
         </div>
       )}
+    </div>
+  );
+}
+
+
+/* --------------------------------------------------------------- security */
+
+function SecurityPanel() {
+  const [pw, setPw] = useState("");
+  const [pw2, setPw2] = useState("");
+  const [state, setState] = useState<{ msg: string; ok: boolean } | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const save = async () => {
+    if (pw.length < 8) return setState({ msg: "Use at least 8 characters.", ok: false });
+    if (pw !== pw2) return setState({ msg: "The two passwords do not match.", ok: false });
+    setBusy(true);
+    const res = await changePassword(pw);
+    setBusy(false);
+    setState({ msg: res.message, ok: res.ok });
+    if (res.ok) {
+      setPw("");
+      setPw2("");
+    }
+  };
+
+  return (
+    <div className="grid gap-4">
+      <Card title="Admin password" desc="Set your own password. You will use it the next time you sign in.">
+        <div className="grid max-w-md gap-3">
+          <Field label="New password" hint="At least 8 characters.">
+            <input type="password" className="field" value={pw} onChange={(e) => setPw(e.target.value)} placeholder="••••••••" />
+          </Field>
+          <Field label="Repeat password">
+            <input type="password" className="field" value={pw2} onChange={(e) => setPw2(e.target.value)} placeholder="••••••••" />
+          </Field>
+          {state && (
+            <p className={`text-[0.78rem] font-bold ${state.ok ? "text-emerald-600" : "text-red-600"}`}>{state.msg}</p>
+          )}
+          <button
+            type="button"
+            onClick={() => void save()}
+            disabled={busy}
+            className="mt-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-ink px-5 py-3 text-[0.86rem] font-extrabold text-cream disabled:opacity-60"
+          >
+            <Lock size={14} /> {busy ? "Saving…" : "Update password"}
+          </button>
+        </div>
+      </Card>
+
+      <Card title="Who can edit this site" desc="Access is locked to one owner account.">
+        <div className="grid gap-2 text-[0.85rem] text-ink/70">
+          <p className="flex items-start gap-2">
+            <Check size={15} className="mt-0.5 shrink-0 text-emerald-600" />
+            Only <span className="font-bold text-ink">josephayomide013@gmail.com</span> can read enquiries, change copy or upload images.
+          </p>
+          <p className="flex items-start gap-2">
+            <Check size={15} className="mt-0.5 shrink-0 text-emerald-600" />
+            New sign-ups are disabled on the Supabase project.
+          </p>
+          <p className="flex items-start gap-2">
+            <Check size={15} className="mt-0.5 shrink-0 text-emerald-600" />
+            Visitors can submit the contact form but cannot read anyone else's message.
+          </p>
+        </div>
+      </Card>
     </div>
   );
 }
