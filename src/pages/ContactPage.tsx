@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { track } from "../lib/analytics";
 import { hasBackend, submitEnquiry } from "../lib/remote";
+import { gmailComposeFor, mailtoFor } from "../lib/contact";
 import { Link } from "../lib/router";
 
 const needs = ["Automation / workflow", "App or website", "Voice agent / chatbot", "CRM / leads", "Not sure yet"];
@@ -171,10 +172,30 @@ export function ContactPage() {
                   </p>
                   <div className="mt-6 flex flex-wrap justify-center gap-2.5">
                     <a
-                      href={`mailto:${identity.email}?subject=${encodeURIComponent("Project enquiry — " + form.need)}&body=${encodeURIComponent(form.details + "\n\nBudget: " + form.budget)}`}
+                      href={mailtoFor(identity.email, {
+                        service: form.need,
+                        details: form.details,
+                        budget: form.budget,
+                        name: form.name,
+                        email: form.email,
+                      })}
                       className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[0.84rem] font-bold text-cream"
                     >
                       <Mail size={14} /> Open in email
+                    </a>
+                    <a
+                      href={gmailComposeFor(identity.email, {
+                        service: form.need,
+                        details: form.details,
+                        budget: form.budget,
+                        name: form.name,
+                        email: form.email,
+                      })}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-5 py-2.5 text-[0.84rem] font-bold text-ink"
+                    >
+                      Open in Gmail
                     </a>
                     <button
                       type="button"

@@ -4,6 +4,7 @@ import { Eyebrow } from "../components/ui";
 import { ArrowUpRight, BadgeCheck, CalendarDays, Check, Mail, MapPin, Quote } from "lucide-react";
 import { Link } from "../lib/router";
 import { useImage } from "../lib/useImage";
+import { mailtoFor } from "../lib/contact";
 import { Counter, Rise, Stagger, StaggerItem, Words } from "../components/motion/prim";
 import { ease } from "../lib/motion";
 
@@ -77,7 +78,7 @@ export function AboutPage() {
               className="mt-7 flex flex-wrap items-center gap-2.5"
             >
               <a
-                href={`mailto:${identity.email}`}
+                href={mailtoFor(identity.email, { service: "New project" })}
                 className="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-[0.88rem] font-bold text-cream transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
               >
                 <Mail size={15} className="transition-transform group-hover:-rotate-6" />
