@@ -203,8 +203,8 @@ export const defaultContent: SiteContent = {
     quote:
       "I build AI workflows, agents, CRM systems, lead qualification, customer support and payment verification. The goal is the same each time: save your team time and keep operations running smoothly.",
     currently: "Building AI systems & CRM automations for growth",
-    ctaPrimary: "Contact me",
-    ctaSecondary: "View my work",
+    ctaPrimary: "Portfolio",
+    ctaSecondary: "About me",
   },
   about: {
     eyebrow: "About",

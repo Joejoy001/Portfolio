@@ -2,7 +2,6 @@ import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import type { SiteContent } from "../lib/types";
 import { useImage } from "../lib/useImage";
-import { ArrowUpRight } from "lucide-react";
 
 type Props = {
   content: SiteContent;
@@ -78,45 +77,19 @@ export function Portrait({ content, className = "", size = "hero" }: Props) {
           <Placeholder content={content} />
         )}
 
-        {/* CTAs float on the cut-out, just like the reference */}
+        {/* currently card — sits low, where the Portfolio/About pills used to */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.75 }}
-          className="absolute inset-x-0 bottom-[2%] flex justify-center"
+          className="absolute inset-x-0 bottom-[3%] flex justify-center"
         >
-          <div className="flex items-center gap-1 rounded-full bg-ink/85 p-1.5 shadow-[0_20px_46px_-20px_rgba(9,10,12,.8)] ring-1 ring-white/15 backdrop-blur-md">
-            <a
-              href="#/portfolio"
-              className="group flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-2.5 text-[0.82rem] font-extrabold text-white transition-colors hover:bg-[var(--accent-2)]"
-            >
-              Portfolio
-              <ArrowUpRight
-                size={13}
-                strokeWidth={3.2}
-                className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              />
-            </a>
-            <a
-              href="#/about"
-              className="rounded-full px-4 py-2.5 text-[0.82rem] font-bold text-white transition-colors hover:bg-white/15"
-            >
-              About me
-            </a>
+          <div className="w-[min(18rem,88%)] rounded-2xl bg-ink/95 px-4 py-3 text-center text-cream shadow-[0_20px_46px_-20px_rgba(9,10,12,.8)] ring-1 ring-white/15 backdrop-blur-md">
+            <p className="eyebrow text-[0.58rem] text-cream/45">Currently</p>
+            <p className="mt-1 text-[0.8rem] font-bold leading-snug">{content.hero.currently}</p>
           </div>
         </motion.div>
       </motion.div>
-
-      {/* currently card */}
-      <motion.figcaption
-        initial={{ opacity: 0, x: 16, scale: 0.94 }}
-        animate={{ opacity: 1, x: 0, scale: 1 }}
-        transition={{ delay: 1, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className="absolute -right-1 bottom-[26%] z-10 hidden max-w-[12rem] rounded-2xl bg-ink/95 px-4 py-3 text-cream shadow-[0_26px_54px_-32px_rgba(17,19,23,.95)] ring-1 ring-white/10 backdrop-blur sm:block lg:-right-5"
-      >
-        <p className="eyebrow text-[0.58rem] text-cream/45">Currently</p>
-        <p className="mt-1 text-[0.79rem] font-bold leading-snug">{content.hero.currently}</p>
-      </motion.figcaption>
     </figure>
   );
 }

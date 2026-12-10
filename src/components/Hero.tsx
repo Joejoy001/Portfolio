@@ -187,7 +187,7 @@ export function Hero() {
           </motion.div>
         </div>
 
-        {/* CTAs */}
+        {/* CTAs — Portfolio + About, moved down from the portrait pills */}
         <motion.div
           className="mt-10 flex flex-wrap items-center justify-center gap-3"
           initial={{ opacity: 0, y: 18 }}
@@ -195,15 +195,15 @@ export function Hero() {
           transition={{ duration: 0.7, ease: ease.out, delay: 0.95 }}
         >
           <Link
-            to="/contact"
-            className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-[0.95rem] font-bold text-cream shadow-[0_18px_40px_-24px_rgba(17,19,23,.9)] transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
+            to="/portfolio"
+            className="group inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3.5 text-[0.95rem] font-extrabold text-white shadow-[0_18px_40px_-24px_var(--accent)] transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-2)] active:scale-[0.98]"
           >
             {hero.ctaPrimary}
-            <ArrowUpRight size={16} strokeWidth={2.6} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            <ArrowUpRight size={16} strokeWidth={2.8} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </Link>
           <Link
-            to="/portfolio"
-            className="inline-flex items-center gap-2 rounded-full border border-[color-mix(in_srgb,var(--color-ink)_16%,transparent)] px-6 py-3.5 text-[0.95rem] font-bold text-ink transition-all hover:-translate-y-0.5 hover:border-ink/40 hover:bg-white/70 active:scale-[0.98]"
+            to="/about"
+            className="inline-flex items-center gap-2 rounded-full border border-[color-mix(in_srgb,var(--color-ink)_16%,transparent)] bg-white/70 px-6 py-3.5 text-[0.95rem] font-bold text-ink transition-all hover:-translate-y-0.5 hover:border-ink/40 hover:bg-white active:scale-[0.98]"
           >
             {hero.ctaSecondary}
           </Link>
