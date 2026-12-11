@@ -439,7 +439,7 @@ export const defaultContent: SiteContent = {
     note: "AI Automation Specialist and Workflow Strategist. I help businesses build systems that remove repetitive work and scale without extra effort.",
   },
   seo: {
-    siteUrl: "https://josephayomide.base44.app",
+    siteUrl: "https://josephayomide.vercel.app",
     title: "Joseph Ayomide — AI Automation Specialist",
     description:
       "AI Automation Specialist and Workflow Strategist. I help businesses build systems that remove repetitive work and scale without extra effort.",
