@@ -71,7 +71,7 @@ export function Portrait({ content, className = "", size = "hero" }: Props) {
               onError={() => setFailed(true)}
               initial={{ opacity: 0, y: 26 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 1.9, ease: [0.16, 1, 0.3, 1] }}
               className="aspect-[4/5.6] w-full object-cover object-[50%_18%]"
               draggable={false}
             />
@@ -90,7 +90,7 @@ export function Portrait({ content, className = "", size = "hero" }: Props) {
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.75 }}
+          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 1.1 }}
           className="absolute inset-x-3 bottom-3 flex justify-center"
         >
           <div className="w-full rounded-xl bg-ink/92 px-4 py-2.5 text-center text-cream ring-1 ring-white/15 backdrop-blur-md">

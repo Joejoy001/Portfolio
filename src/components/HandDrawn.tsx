@@ -40,7 +40,7 @@ function makeDraw(reduced: boolean) {
       transition: { duration: 0.2, ease: "easeOut" as const, delay: delay * 0.1 },
     });
   }
-  return (delay: number, duration = 0.9) => ({
+  return (delay: number, duration = 1.5) => ({
     initial: { pathLength: 0, opacity: 0 },
     whileInView: { pathLength: 1, opacity: 1 },
     viewport: { once: true, margin: "-60px" },
@@ -54,7 +54,7 @@ function makeDraw(reduced: boolean) {
 type Draw = ReturnType<typeof makeDraw>;
 
 /** one pen mark, drawn as a thin even stroke with a slightly relaxed width */
-function Stroke({ d, delay, draw, width = 2, duration = 0.9 }: {
+function Stroke({ d, delay, draw, width = 2, duration = 1.5 }: {
   d: string;
   delay: number;
   draw: Draw;
@@ -77,9 +77,9 @@ function Stroke({ d, delay, draw, width = 2, duration = 0.9 }: {
 type Note = { lines: string[]; x: string; y: string; rotate: number; delay: number; anchor: "start" | "end" };
 
 const notes: Note[] = [
-  { lines: ["good day to", "build things"], x: "97%", y: "7%", rotate: 3, delay: 1.0, anchor: "end" },
-  { lines: ["deep in the", "work I love"], x: "4%", y: "70%", rotate: -3, delay: 1.1, anchor: "start" },
-  { lines: ["keep it simple"], x: "97%", y: "58%", rotate: 2.5, delay: 1.2, anchor: "end" },
+  { lines: ["good day to", "build things"], x: "97%", y: "7%", rotate: 3, delay: 2.1, anchor: "end" },
+  { lines: ["deep in the", "work I love"], x: "4%", y: "70%", rotate: -3, delay: 2.3, anchor: "start" },
+  { lines: ["keep it simple"], x: "97%", y: "58%", rotate: 2.5, delay: 2.5, anchor: "end" },
 ];
 
 export function HandDrawnOverlay({ className = "" }: { className?: string }): ReactNode {
@@ -96,17 +96,17 @@ export function HandDrawnOverlay({ className = "" }: { className?: string }): Re
       >
         {/* ── left margin ─────────────────────────────────────────────── */}
         {/* cloud, loose and open */}
-        <Stroke draw={draw} delay={0.05} d="M30 300c-6-10 2-19 12-16 2-9 16-9 18 1 9-2 14 8 6 14z" />
+        <Stroke draw={draw} delay={0.25} d="M30 300c-6-10 2-19 12-16 2-9 16-9 18 1 9-2 14 8 6 14z" />
         {/* little heart beside it */}
         <Stroke
           draw={draw}
-          delay={0.25}
+          delay={0.48}
           d="M44 372c-5-4-8-9-8-13 0-4 5-5 8-2l2 2 2-2c3-3 8-2 8 2 0 4-3 9-8 13-1 1-3 2-4 0"
         />
         {/* swirl */}
-        <Stroke draw={draw} delay={0.4} d="M26 168c-8-6-6-18 4-20s18 6 16 16-14 12-18 4" />
+        <Stroke draw={draw} delay={0.71} d="M26 168c-8-6-6-18 4-20s18 6 16 16-14 12-18 4" />
         {/* star, sketchy */}
-        <Stroke draw={draw} delay={0.55} duration={1.1} d="M22 212l5 9 10 1-7 8 2 10-10-5-9 5 2-10-7-8 10-1z" />
+        <Stroke draw={draw} delay={0.83} duration={1.1} d="M22 212l5 9 10 1-7 8 2 10-10-5-9 5 2-10-7-8 10-1z" />
         {/* dotted guide tying the margin to the card */}
         <motion.path
           {...draw(0.8)}
@@ -120,30 +120,30 @@ export function HandDrawnOverlay({ className = "" }: { className?: string }): Re
 
         {/* ── above the head ──────────────────────────────────────────── */}
         {/* one sparkle, clear of the note and centred over the head */}
-        <Stroke draw={draw} delay={0.15} width={1.9} d="M176 30c0-9 2-14 5-18 3 4 5 9 5 18" />
-        <Stroke draw={draw} delay={0.3} width={1.9} d="M167 38c6 0 11 1 14 3 3-2 8-3 14-3" />
+        <Stroke draw={draw} delay={0.36} width={1.9} d="M176 30c0-9 2-14 5-18 3 4 5 9 5 18" />
+        <Stroke draw={draw} delay={0.59} width={1.9} d="M167 38c6 0 11 1 14 3 3-2 8-3 14-3" />
 
         {/* ── right margin ────────────────────────────────────────────── */}
         {/* arrow curving down toward him */}
-        <Stroke draw={draw} delay={0.6} duration={1} d="M392 96c12 26 15 58 9 84" />
-        <Stroke draw={draw} delay={0.84} d="M392 176l-10-11M392 176l9-12" />
+        <Stroke draw={draw} delay={0.94} duration={1} d="M392 96c12 26 15 58 9 84" />
+        <Stroke draw={draw} delay={1.17} d="M392 176l-10-11M392 176l9-12" />
         {/* planet with a ring */}
-        <Stroke draw={draw} delay={0.72} d="M382 250a15 15 0 1 0 30 0a15 15 0 1 0-30 0" />
-        <Stroke draw={draw} delay={0.84} width={1.7} d="M372 260c12 6 40 6 50-6" />
+        <Stroke draw={draw} delay={1.06} d="M382 250a15 15 0 1 0 30 0a15 15 0 1 0-30 0" />
+        <Stroke draw={draw} delay={1.17} width={1.7} d="M372 260c12 6 40 6 50-6" />
         {/* small star */}
-        <Stroke draw={draw} delay={0.94} width={1.8} d="M384 330l4 7 8 1-6 6 2 8-8-4-7 4 1-8-5-6 8-1z" />
+        <Stroke draw={draw} delay={1.4} width={1.8} d="M384 330l4 7 8 1-6 6 2 8-8-4-7 4 1-8-5-6 8-1z" />
         {/* squiggle under it */}
-        <Stroke draw={draw} delay={1.02} d="M376 372c8-5 16-5 24 0s16 5 24 0" />
+        <Stroke draw={draw} delay={1.63} d="M376 372c8-5 16-5 24 0s16 5 24 0" />
 
         {/* ── bottom, along the shirt ─────────────────────────────────── */}
         {/* paper plane */}
-        <Stroke draw={draw} delay={0.9} duration={1.1} d="M336 404l34-12-14 16-2 12-7-9z" />
-        <Stroke draw={draw} delay={1.1} width={1.6} d="M356 408l-8 12" />
+        <Stroke draw={draw} delay={1.29} duration={1.1} d="M336 404l34-12-14 16-2 12-7-9z" />
+        <Stroke draw={draw} delay={1.75} width={1.6} d="M356 408l-8 12" />
         {/* the one small content face, low left on the shirt */}
-        <Stroke draw={draw} delay={0.98} width={1.9} d="M300 470a13 13 0 1 0 26 0a13 13 0 1 0-26 0" />
-        <Stroke draw={draw} delay={1.1} width={1.9} d="M307 467v3M318 467v3M308 476c3 2 7 2 9 0" />
+        <Stroke draw={draw} delay={1.52} width={1.9} d="M300 470a13 13 0 1 0 26 0a13 13 0 1 0-26 0" />
+        <Stroke draw={draw} delay={1.75} width={1.9} d="M307 467v3M318 467v3M308 476c3 2 7 2 9 0" />
         {/* a soft underline trailing from the bottom note */}
-        <Stroke draw={draw} delay={1.18} d="M40 490c20-5 42-5 60 0" />
+        <Stroke draw={draw} delay={1.86} d="M40 490c20-5 42-5 60 0" />
       </svg>
 
       {/* handwritten notes, in the same accent ink */}

@@ -24,8 +24,8 @@ export const spring = {
 
 export const dur = {
   fast: 0.22,
-  base: 0.45,
-  slow: 0.85,
+  base: 0.75,
+  slow: 1.15,
   cinematic: 1.2,
 };
 
@@ -38,7 +38,7 @@ export const rise = (delay = 0, distance = 26) => ({
 });
 
 /** stagger helper for lists and grids */
-export const staggerParent = (delay = 0, each = 0.055) => ({
+export const staggerParent = (delay = 0, each = 0.09) => ({
   initial: "hidden",
   whileInView: "show",
   viewport: { once: true, margin: "0px 0px -8% 0px" },
@@ -57,10 +57,10 @@ export const staggerChild = {
 export const wordParent = (delay = 0) => ({
   initial: "hidden",
   animate: "show",
-  variants: { hidden: {}, show: { transition: { staggerChildren: 0.045, delayChildren: delay } } },
+  variants: { hidden: {}, show: { transition: { staggerChildren: 0.07, delayChildren: delay } } },
 });
 
 export const wordChild = {
   hidden: { opacity: 0, y: "0.35em", rotateZ: 1.5 },
-  show: { opacity: 1, y: 0, rotateZ: 0, transition: { duration: 0.7, ease: ease.out } },
+  show: { opacity: 1, y: 0, rotateZ: 0, transition: { duration: 1.0, ease: ease.out } },
 };

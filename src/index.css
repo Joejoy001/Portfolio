@@ -67,10 +67,13 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-block: 5rem;
+  padding-block: 4rem;
   @media (min-width: 1024px) {
-    min-height: calc(var(--h, 1) * 100svh);
-    padding-block: 4.5rem;
+    /* one screen is the ceiling, not a target: a section only grows to fill
+       the viewport when its content nearly does, otherwise the padding sets
+       the height and no dead space is left behind */
+    min-height: min(calc(var(--h, 1) * 100svh), calc(100svh * 0.86));
+    padding-block: 3.25rem;
   }
 }
 

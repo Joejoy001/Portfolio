@@ -77,7 +77,7 @@ export function Hero() {
           className="flex justify-center"
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: ease.out }}
+          transition={{ duration: 0.9, ease: ease.out }}
         >
           <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white/85 px-4 py-1.5 shadow-sm backdrop-blur">
             <span className="relative flex h-2 w-2">
@@ -95,7 +95,7 @@ export function Hero() {
               className="block"
               initial={{ opacity: 0, y: 30, filter: "blur(8px)" }}
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              transition={{ duration: 0.9, ease: ease.out, delay: 0.08 }}
+              transition={{ duration: 1.3, ease: ease.out, delay: 0.1 }}
             >
               {lead}
             </motion.span>
@@ -103,7 +103,7 @@ export function Hero() {
               className="relative inline-block"
               initial={{ opacity: 0, y: 34, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 1, ease: ease.out, delay: 0.24 }}
+              transition={{ duration: 1.4, ease: ease.out, delay: 0.3 }}
             >
               <span className="accent-word">{name}</span>
               <motion.svg
@@ -113,7 +113,7 @@ export function Hero() {
                 className="absolute -bottom-1 left-0 h-[9px] w-full text-[var(--accent)]/45"
                 initial={{ clipPath: "inset(0 100% 0 0)" }}
                 animate={{ clipPath: "inset(0 0% 0 0)" }}
-                transition={{ duration: 1, ease: ease.out, delay: 0.85 }}
+                transition={{ duration: 1.4, ease: ease.out, delay: 1.0 }}
               >
                 <path d="M2 9.5C51 3.5 105 2 152 5c30 2 60 3.5 86 1.5" fill="none" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" />
               </motion.svg>
@@ -123,7 +123,7 @@ export function Hero() {
                 className="block"
                 initial={{ opacity: 0, y: 30, filter: "blur(8px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                transition={{ duration: 0.9, ease: ease.out, delay: 0.4 }}
+                transition={{ duration: 1.3, ease: ease.out, delay: 0.5 }}
               >
                 {tail}
               </motion.span>
@@ -134,7 +134,7 @@ export function Hero() {
             className="eyebrow mt-5 text-ink/45"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, ease: ease.out, delay: 0.7 }}
+            transition={{ duration: 1.1, ease: ease.out, delay: 0.9 }}
           >
             {identity.role} <span className="mx-1.5 text-ink/35">/</span> {identity.role2}
           </motion.p>
@@ -148,7 +148,7 @@ export function Hero() {
             className="order-2 sm:order-3 lg:order-1 lg:self-center lg:pr-2"
             initial={{ opacity: 0, x: -30, rotate: -3 }}
             animate={{ opacity: 1, x: 0, rotate: -1.6 }}
-            transition={{ duration: 1, ease: ease.out, delay: 0.55 }}
+            transition={{ duration: 1.4, ease: ease.out, delay: 0.75 }}
           >
             <motion.figure
               whileHover={reduced || !canHover ? undefined : { rotate: 0, y: -4 }}
@@ -177,7 +177,7 @@ export function Hero() {
             className="order-3 sm:order-4 lg:self-center lg:pl-2"
             initial={{ opacity: 0, x: 30, rotate: 3 }}
             animate={{ opacity: 1, x: 0, rotate: 1.6 }}
-            transition={{ duration: 1, ease: ease.out, delay: 0.7 }}
+            transition={{ duration: 1.4, ease: ease.out, delay: 0.95 }}
           >
             <motion.div
               whileHover={reduced || !canHover ? undefined : { rotate: 0, y: -4 }}
@@ -210,7 +210,7 @@ export function Hero() {
           className="mt-10 flex flex-wrap items-center justify-center gap-3"
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: ease.out, delay: 0.95 }}
+          transition={{ duration: 1.1, ease: ease.out, delay: 1.25 }}
         >
           <Link
             to="/portfolio"
@@ -232,7 +232,7 @@ export function Hero() {
           className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, ease: ease.out, delay: 1.15 }}
+          transition={{ duration: 1.1, ease: ease.out, delay: 1.5 }}
         >
           <span className="eyebrow text-ink/45">Find me on</span>
           {c.contact.links.map((l) => (

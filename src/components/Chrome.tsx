@@ -59,7 +59,7 @@ export function PointerGlow({ className = "", radius = 340 }: { className?: stri
           background: "radial-gradient(circle, color-mix(in srgb, var(--accent) 20%, transparent), transparent 68%)",
         }}
         animate={{ opacity: p.on ? 1 : 0, scale: p.on ? 1 : 0.7 }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
       />
     </div>
   );

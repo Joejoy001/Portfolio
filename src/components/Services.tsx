@@ -15,7 +15,7 @@ export function Services() {
   const canHover = useCanHover();
 
   return (
-    <section id="services" style={{ "--h": 2 } as React.CSSProperties}
+    <section id="services" style={{ "--h": 1 } as React.CSSProperties}
       className="shell scroll-mt-28">
       <div className="container-x">
         <Rise>
@@ -79,7 +79,7 @@ export function Services() {
                   <motion.div
                     initial={false}
                     animate={{ height: active ? "auto" : 0, opacity: active ? 1 : 0 }}
-                    transition={{ duration: 0.45, ease: ease.out }}
+                    transition={{ duration: 0.8, ease: ease.out }}
                     className="relative overflow-hidden"
                   >
                     <div className="mt-5 grid gap-3 border-t border-white/12 pt-4">

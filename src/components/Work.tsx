@@ -87,7 +87,7 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
               className="h-full w-full"
               initial={{ scale: 1 }}
               whileHover={reduced || !canHover ? undefined : { scale: 1.06 }}
-              transition={{ duration: 0.7, ease: ease.out }}
+              transition={{ duration: 1.0, ease: ease.out }}
             >
               {src ? (
                 <img src={src} alt={project.title} loading="lazy" className="h-full w-full object-cover" />
@@ -155,7 +155,7 @@ export function WorkSection() {
   const visible = cat === "All" ? shown.slice(0, 3) : shown;
 
   return (
-    <section id="work" style={{ "--h": 2 } as React.CSSProperties}
+    <section id="work" style={{ "--h": 1 } as React.CSSProperties}
       className="shell scroll-mt-28 overflow-hidden bg-cream-deep/50">
       <div className="container-x">
         <Rise>
@@ -198,7 +198,7 @@ export function WorkSection() {
                 initial={{ opacity: 0, y: 22, scale: 0.97 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.24 } }}
-                transition={{ duration: 0.5, ease: ease.out, delay: i * 0.06 }}
+                transition={{ duration: 0.85, ease: ease.out, delay: i * 0.09 }}
               >
                 <ProjectCard project={p} index={i} />
               </motion.div>

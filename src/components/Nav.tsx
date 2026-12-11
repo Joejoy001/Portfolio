@@ -56,7 +56,7 @@ export function Nav() {
       className="fixed inset-x-0 top-0 z-50"
       initial={{ y: -70, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, ease: ease.out, delay: 0.15 }}
+      transition={{ duration: 1.1, ease: ease.out, delay: 0.2 }}
     >
       <div className="container-x pt-3 md:pt-5">
         <nav

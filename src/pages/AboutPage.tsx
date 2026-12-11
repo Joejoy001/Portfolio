@@ -72,7 +72,7 @@ export function AboutPage() {
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: ease.out }}
+              transition={{ duration: 0.9, ease: ease.out }}
             >
               <Eyebrow>{about.eyebrow}</Eyebrow>
               <h1 className="display mt-4 text-[clamp(2rem,4.4vw,3.3rem)] leading-[1.06] text-ink">
@@ -82,7 +82,7 @@ export function AboutPage() {
                     className={`mr-[0.26em] inline-block ${i >= accentFrom ? "accent-word" : ""}`}
                     initial={{ opacity: 0, y: 18 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, ease: ease.out, delay: 0.15 + i * 0.045 }}
+                    transition={{ duration: 0.9, ease: ease.out, delay: 0.15 + i * 0.07 }}
                   >
                     {w}
                   </motion.span>
@@ -109,7 +109,7 @@ export function AboutPage() {
                   key={m.label}
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, ease: ease.out, delay: 0.6 + i * 0.08 }}
+                  transition={{ duration: 0.9, ease: ease.out, delay: 0.6 + i * 0.1 }}
                   whileHover={reduced ? undefined : { y: -3 }}
                   className="rounded-2xl border border-line bg-white p-4 transition-colors hover:border-ink/25"
                 >
@@ -157,7 +157,7 @@ export function AboutPage() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5, ease: ease.out, delay: gi * 0.06 }}
+                transition={{ duration: 0.85, ease: ease.out, delay: gi * 0.09 }}
                 className="rounded-xl border border-line bg-white p-4"
               >
                 <p className="text-[0.8125rem] font-bold uppercase tracking-[0.13em] text-ink/40">{group.group}</p>
