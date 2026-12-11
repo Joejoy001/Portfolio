@@ -17,7 +17,7 @@ export function Testimonials() {
 
   return (
     <section id="testimonials" style={{ "--h": 1 } as React.CSSProperties}
-      className="shell scroll-mt-28 border-y border-line bg-cream-deep/40">
+      className="shell scroll-mt-28 border-y border-line">
       <div className="container-x">
         <Rise>
           <SectionHeading eyebrow={testimonials.eyebrow} title={testimonials.heading} align="center" />

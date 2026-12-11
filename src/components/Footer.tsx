@@ -1,7 +1,7 @@
 import { useContent } from "../lib/store";
 import { Link } from "../lib/router";
 import { ArrowUpRight, Lock } from "lucide-react";
-import { BrandMark, brandColor, type BrandKey } from "./BrandMark";
+import { BrandMark, type BrandKey } from "./BrandMark";
 
 const cols = [
   {
@@ -67,9 +67,7 @@ export function Footer() {
                     rel={l.href.startsWith("http") ? "noreferrer noopener" : undefined}
                     className="group inline-flex items-center gap-2 text-[0.88rem] font-semibold text-ink/70 transition-colors hover:text-ink"
                   >
-                    <span className="text-ink/35 transition-colors group-hover:text-[var(--brand)]"
-                      style={{ ["--brand" as string]: brandColor(l.kind as BrandKey) }}
-                    >
+                    <span className="text-ink/35 transition-colors group-hover:text-[var(--accent)]">
                       <BrandMark brand={l.kind as BrandKey} size={13} />
                     </span>
                     <span className="break-all">{l.kind === "email" ? identity.email : l.label}</span>
