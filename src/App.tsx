@@ -11,7 +11,19 @@ import { lazy, Suspense } from "react";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { Grain, PageFade, ScrollProgress } from "./components/Chrome";
 
-const Admin = lazy(() => import("./admin/Admin").then((m) => ({ default: m.Admin })));
+/* A lazy chunk can fail to load when a deploy has replaced the hashed asset
+   that this page's HTML points at (a stale tab, or a flaky network). Without
+   this, the dynamic import rejects, the Suspense fallback spins forever, and
+   the screen shows nothing but a spinner. Reloading once picks up the current
+   HTML and its matching hashes, so we retry that way instead of hanging. */
+const Admin = lazy(() =>
+  import("./admin/Admin")
+    .then((m) => ({ default: m.Admin }))
+    .catch(() => {
+      window.location.reload();
+      return new Promise<never>(() => {});
+    }),
+);
 
 function Shell() {
   const { pathname } = useLocation();
@@ -20,8 +32,19 @@ function Shell() {
     return (
       <Suspense
         fallback={
-          <div className="grid min-h-screen place-items-center bg-cream">
-            <span className="h-8 w-8 animate-spin rounded-full border-2 border-ink/15 border-t-[var(--accent)]" />
+          <div className="grid min-h-screen place-items-center bg-cream px-6 text-center">
+            <div>
+              <span className="mx-auto block h-8 w-8 animate-spin rounded-full border-2 border-ink/15 border-t-[var(--accent)]" />
+              <p className="mt-4 text-[0.82rem] text-muted">
+                Loading the admin…
+              </p>
+              <a
+                href="/#/"
+                className="mt-3 inline-block text-[0.82rem] font-bold text-[var(--accent)] underline underline-offset-4"
+              >
+                Stuck? Back to the site
+              </a>
+            </div>
           </div>
         }
       >

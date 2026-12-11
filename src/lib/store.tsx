@@ -37,7 +37,9 @@ function applyTheme(c: SiteContent) {
   root.style.setProperty("--accent-soft", c.theme.accentSoft);
   root.style.setProperty("--radius-card", c.theme.radius);
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", "#0F1115");
+  // keep the browser chrome on the same cream the page actually opens on;
+  // this used to force #0F1115, darkening mobile UI above a light page
+  if (meta) meta.setAttribute("content", "#f7f4ed");
 }
 
 export function SiteProvider({ children }: { children: ReactNode }) {
