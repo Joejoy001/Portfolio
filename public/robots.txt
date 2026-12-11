@@ -4,4 +4,4 @@ Allow: /
 # Admin panel is private tooling, keep it out of search results
 Disallow: /#/admin
 
-Sitemap: https://josephayomide.base44.app/sitemap.xml
+Sitemap: https://josephayomide-portfolio.vercel.app/sitemap.xml

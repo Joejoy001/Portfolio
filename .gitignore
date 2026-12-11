@@ -14,3 +14,7 @@ preview-hero-overlay.png
 .claude/
 agent/
 skills-lock.json
+
+# build artefacts / stray skill state
+premium-stayfit.zip
+.taste-skill/

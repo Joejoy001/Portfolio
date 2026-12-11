@@ -48,7 +48,11 @@ function Shell() {
           </div>
         }
       >
-        <Admin />
+        {/* an error here used to leave the spinner up forever with no way
+            out; the boundary turns a broken admin into a readable message */}
+        <ErrorBoundary>
+          <Admin />
+        </ErrorBoundary>
       </Suspense>
     );
   }
