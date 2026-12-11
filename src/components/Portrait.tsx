@@ -79,9 +79,11 @@ export function Portrait({ content, className = "", size = "hero" }: Props) {
             <Placeholder content={content} />
           )}
 
-          {/* the sketch is drawn straight over the photo, at every width */}
-          <HandDrawnOverlay className="z-10" />
         </div>
+
+        {/* the sketch rides with the portrait but sits outside the clipped card,
+            so motifs in the margins are not cut off */}
+        <HandDrawnOverlay className="z-10 -inset-x-[7%] -inset-y-[4%]" />
 
         {/* currently card — inside the frame now, so it captions the photo
             instead of floating over a cut-out */}
