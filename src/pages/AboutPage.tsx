@@ -5,6 +5,7 @@ import { ArrowUpRight, BadgeCheck, Eye, MapPin, Target } from "lucide-react";
 import { Link } from "../lib/router";
 import { useImage } from "../lib/useImage";
 import { Rise } from "../components/motion/prim";
+import { ApproachProgression } from "../components/ApproachProgression";
 import { ease } from "../lib/motion";
 
 /**
@@ -135,28 +136,7 @@ export function AboutPage() {
             </h2>
           </Rise>
 
-          <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            {approach.map((step, i) => (
-              <motion.div
-                key={step.n}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.5, ease: ease.out, delay: i * 0.07 }}
-                whileHover={reduced ? undefined : { y: -4 }}
-                className="group relative flex flex-col rounded-xl border border-line bg-white p-4 transition-colors hover:border-ink/25"
-              >
-                <div className="flex items-start justify-between">
-                  <span className="grid h-7 w-7 place-items-center rounded-md bg-[var(--accent-soft)] text-[var(--accent)]">
-                    <ArrowUpRight size={13} strokeWidth={3} className="transition-transform group-hover:-rotate-45" />
-                  </span>
-                  <span className="font-mono text-[0.68rem] font-bold text-ink/25">{step.n}</span>
-                </div>
-                <h3 className="display mt-4 text-[0.95rem] leading-snug text-ink">{step.title}</h3>
-                <p className="mt-1.5 text-[0.76rem] leading-relaxed text-muted">{step.desc}</p>
-              </motion.div>
-            ))}
-          </div>
+          <ApproachProgression steps={approach} />
         </div>
       </section>
 

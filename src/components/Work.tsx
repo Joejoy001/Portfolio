@@ -40,7 +40,7 @@ export function WorkflowArt({ seed = 0, label = "workflow" }: { seed?: number; l
         <polyline
           points={nodes.slice(0, 8).map((n) => `${n.x},${n.y}`).join(" ")}
           fill="none"
-          stroke="#f4570d"
+          stroke="#2554e6"
           strokeOpacity="0.5"
           strokeWidth="0.5"
           strokeDasharray="2 2"
@@ -51,7 +51,7 @@ export function WorkflowArt({ seed = 0, label = "workflow" }: { seed?: number; l
             cx={n.x}
             cy={n.y}
             r={n.r / 3.2}
-            fill={i % 4 === 0 ? "#f4570d" : "rgba(255,255,255,.55)"}
+            fill={i % 4 === 0 ? "#4f77ff" : "rgba(255,255,255,.55)"}
             animate={reduced ? undefined : { opacity: [0.45, 1, 0.45] }}
             transition={{ duration: 3.2, repeat: Infinity, delay: i * 0.22, ease: "easeInOut" }}
           />

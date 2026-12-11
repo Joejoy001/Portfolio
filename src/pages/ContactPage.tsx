@@ -227,7 +227,7 @@ export function ContactPage() {
                         {contact.formHeading}
                       </h2>
                     </div>
-                    <span aria-hidden className="hidden shrink-0 font-mono text-[0.95rem] font-bold text-ink/20 sm:block">
+                    <span aria-hidden className="hidden shrink-0 font-mono text-[0.95rem] font-bold text-ink/35 sm:block">
                       {">_"}
                     </span>
                   </div>

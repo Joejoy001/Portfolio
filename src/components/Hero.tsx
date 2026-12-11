@@ -135,7 +135,7 @@ export function Hero() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, ease: ease.out, delay: 0.7 }}
           >
-            {identity.role} <span className="mx-1.5 text-ink/20">/</span> {identity.role2}
+            {identity.role} <span className="mx-1.5 text-ink/35">/</span> {identity.role2}
           </motion.p>
         </div>
 
@@ -233,7 +233,7 @@ export function Hero() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, ease: ease.out, delay: 1.15 }}
         >
-          <span className="eyebrow text-ink/25">Find me on</span>
+          <span className="eyebrow text-ink/45">Find me on</span>
           {c.contact.links.map((l) => (
             <a
               key={l.label}
