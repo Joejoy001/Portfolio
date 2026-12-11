@@ -1,0 +1,208 @@
+import { motion, useReducedMotion } from "motion/react";
+import { useContent } from "../lib/store";
+import { Eyebrow } from "../components/ui";
+import { ArrowUpRight, BadgeCheck, Eye, MapPin, Target } from "lucide-react";
+import { Link } from "../lib/router";
+import { useImage } from "../lib/useImage";
+import { Rise } from "../components/motion/prim";
+import { ApproachProgression } from "../components/ApproachProgression";
+import { ease } from "../lib/motion";
+
+/**
+ * About page.
+ *
+ * Organisation follows the reference layout:
+ *   eyebrow → heading + intro (beside the portrait) → Mission / Vision cards →
+ *   My Approach (numbered row) → My Skills & Tools (bordered columns) → close.
+ */
+export function AboutPage() {
+  const c = useContent();
+  const { identity, about, toolStack, approach } = c;
+  const portrait = useImage(identity.aboutImage);
+  const reduced = useReducedMotion();
+
+  const missionVision = [
+    { label: "Mission", text: about.mission, Icon: Target },
+    { label: "Vision", text: about.vision, Icon: Eye },
+  ];
+
+  // only the closing phrase carries the accent, as in the reference
+  const words = about.heading.split(" ");
+  const accentFrom = Math.max(0, words.length - 2);
+
+  return (
+    <>
+      {/* ── statement: portrait on the left, copy on the right ───── */}
+      <section className="relative overflow-hidden pb-14 pt-[6.5rem] sm:pt-28">
+        <div className="container-x grid gap-10 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:gap-14">
+          {/* portrait — contained, not floating, as in the reference */}
+          <motion.div
+            className="relative mx-auto w-full max-w-[22rem] lg:mx-0"
+            initial={{ opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, ease: ease.out, delay: 0.1 }}
+          >
+            <div className="overflow-hidden rounded-[1.4rem] bg-cream-deep ring-1 ring-line">
+              {portrait ? (
+                <img
+                  src={portrait}
+                  alt={`${identity.name}, ${identity.role}`}
+                  className="aspect-[4/5.6] w-full object-cover object-[50%_18%]"
+                />
+              ) : (
+                <div className="grid aspect-[4/5.6] w-full place-items-center">
+                  <span className="display text-[5rem] text-ink/15">{identity.monogram}</span>
+                </div>
+              )}
+            </div>
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5">
+              <span className="inline-flex items-center gap-1.5 text-[0.8125rem] font-bold text-ink/55">
+                <MapPin size={12} className="accent-text" />
+                {identity.location}
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-[0.8125rem] font-bold text-ink/55">
+                <BadgeCheck size={12} className="accent-text" />
+                {identity.availability}
+              </span>
+            </div>
+          </motion.div>
+
+          {/* copy */}
+          <div className="lg:pt-2">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, ease: ease.out }}
+            >
+              <Eyebrow>{about.eyebrow}</Eyebrow>
+              <h1 className="display mt-4 text-[clamp(2rem,4.4vw,3.3rem)] leading-[1.06] text-ink">
+                {words.map((w, i) => (
+                  <motion.span
+                    key={i}
+                    className={`mr-[0.26em] inline-block ${i >= accentFrom ? "accent-word" : ""}`}
+                    initial={{ opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.9, ease: ease.out, delay: 0.15 + i * 0.07 }}
+                  >
+                    {w}
+                  </motion.span>
+                ))}
+              </h1>
+            </motion.div>
+
+            {about.intro.map((para, i) => (
+              <motion.p
+                key={i}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, ease: ease.out, delay: 0.35 + i * 0.1 }}
+                className="mt-5 max-w-2xl text-[0.98rem] leading-relaxed text-ink/75"
+              >
+                {para}
+              </motion.p>
+            ))}
+
+            {/* Mission / Vision sit beside the copy, as in the reference */}
+            <div className="mt-8 grid gap-3 sm:grid-cols-2">
+              {missionVision.map((m, i) => (
+                <motion.div
+                  key={m.label}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.9, ease: ease.out, delay: 0.6 + i * 0.1 }}
+                  whileHover={reduced ? undefined : { y: -3 }}
+                  className="rounded-2xl border border-line bg-white p-4 transition-colors hover:border-ink/25"
+                >
+                  <span className="grid h-8 w-8 place-items-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
+                    <m.Icon size={15} strokeWidth={2.4} />
+                  </span>
+                  <p className="mt-3 text-[0.8rem] font-bold tracking-tight text-ink">{m.label}</p>
+                  <p className="mt-1 text-[0.8125rem] leading-snug text-muted">{m.text}</p>
+                </motion.div>
+              ))}
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* ── My Approach ──────────────────────────────────────────── */}
+      {/* deliberately tall: five cards dealt one per ~60% of a screen of scroll.
+          The sticky panel holds the approach in view while the runway passes. */}
+      <section className="relative pb-16">
+        <div className="container-x">
+          <Rise>
+            <Eyebrow>My Approach</Eyebrow>
+            <h2 className="display mt-2.5 text-[clamp(1.6rem,3.2vw,2.25rem)] text-ink">
+              Five steps, <span className="accent-word">repeated with care.</span>
+            </h2>
+          </Rise>
+
+          <ApproachProgression steps={approach} />
+        </div>
+      </section>
+
+      {/* ── My Skills & Tools ────────────────────────────────────── */}
+      <section className="pb-16">
+        <div className="container-x">
+          <Rise>
+            <Eyebrow>{about.skillsEyebrow}</Eyebrow>
+            <h2 className="display mt-2.5 text-[clamp(1.6rem,3.2vw,2.25rem)] text-ink">
+              The <span className="accent-word">arsenal.</span>
+            </h2>
+          </Rise>
+
+          <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {toolStack.map((group, gi) => (
+              <motion.div
+                key={group.group}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.85, ease: ease.out, delay: gi * 0.09 }}
+                className="rounded-xl border border-line bg-white p-4"
+              >
+                <p className="text-[0.8125rem] font-bold uppercase tracking-[0.13em] text-ink/40">{group.group}</p>
+                <ul className="mt-3 space-y-1.5">
+                  {group.items.map((t, i) => (
+                    <motion.li
+                      key={t}
+                      initial={{ opacity: 0, x: -6 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.35, delay: gi * 0.05 + i * 0.03 }}
+                      className="flex items-center gap-2 text-[0.8rem] font-semibold text-ink/70"
+                    >
+                      <span className="h-1 w-1 shrink-0 rounded-full bg-[var(--accent)]" />
+                      {t}
+                    </motion.li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── close: open, left-aligned, as in the reference ────────── */}
+      <section className="pb-20 md:pb-28">
+        <div className="container-x">
+          <Rise>
+            <h2 className="display max-w-3xl text-[clamp(1.6rem,3.4vw,2.4rem)] leading-tight text-ink">
+              Curious how this could work for <span className="accent-word">your business?</span>
+            </h2>
+            <div className="mt-6 flex flex-wrap items-center gap-2.5">
+              <Link
+                to="/contact"
+                className="group inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-[0.88rem] font-bold text-white transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
+              >
+                Let's talk
+                <ArrowUpRight size={15} strokeWidth={3} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </Link>
+            </div>
+          </Rise>
+        </div>
+      </section>
+    </>
+  );
+}

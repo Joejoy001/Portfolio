@@ -1,0 +1,20 @@
+node_modules
+dist
+.env
+.env.local
+*.local
+.DS_Store
+tsconfig.tsbuildinfo
+
+# preview renders, not shipped
+preview-hero-overlay.png
+
+# agent skills (local tooling, not site code)
+.agents/
+.claude/
+agent/
+skills-lock.json
+
+# build artefacts / stray skill state
+premium-stayfit.zip
+.taste-skill/
