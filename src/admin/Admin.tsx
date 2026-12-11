@@ -1430,7 +1430,7 @@ function SeoEditor() {
 
 const PALETTES = [
   { name: "Ember", accent: "#f4570d", soft: "#ffe9db" },
-  { name: "Cobalt", accent: "#2554e6", soft: "#e2e9ff" },
+  { name: "Cobalt", accent: "#2f5ceb", soft: "#e4ebfd" },
   { name: "Forest", accent: "#0f8a63", soft: "#dcf3ea" },
   { name: "Plum", accent: "#8b2fd6", soft: "#f1e3ff" },
   { name: "Crimson", accent: "#e0263c", soft: "#ffe2e5" },

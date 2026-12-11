@@ -22,7 +22,9 @@ import type { ReactNode } from "react";
  *  - all `aria-hidden`: a drawing, not content
  */
 
-const INK = "#2554e6";
+/* the ink follows the live accent token, so a theme change reaches the
+   doodles too instead of leaving them on a frozen hex */
+const INK = "var(--accent)";
 
 /* the card sits inset from the canvas so motifs can live in the margins */
 const CARD = { w: 368, h: 515, x: 26, y: 21 };
