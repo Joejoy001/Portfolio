@@ -56,8 +56,6 @@ export function Portrait({ content, className = "", size = "hero" }: Props) {
 
   return (
     <figure ref={figRef} className={`relative mx-auto w-full max-w-[23rem] ${className}`}>
-      {/* sketched marginalia sits outside the frame so it never fights the photo */}
-      <HandDrawnOverlay className="-inset-x-[18%] -inset-y-[9%] z-0 hidden lg:block" />
 
       <motion.div
         className="relative"
@@ -65,7 +63,7 @@ export function Portrait({ content, className = "", size = "hero" }: Props) {
       >
         {/* framed like the About portrait: contained card, hairline ring, no
             floating cut-out — the two pages now treat the photo the same way */}
-        <div className="overflow-hidden rounded-[1.4rem] bg-cream-deep ring-1 ring-line shadow-[0_30px_70px_-52px_rgba(17,19,23,.55)]">
+        <div className="relative overflow-hidden rounded-[1.4rem] bg-cream-deep ring-1 ring-line shadow-[0_30px_70px_-52px_rgba(17,19,23,.55)]">
           {hasImage ? (
             <motion.img
               src={imgSrc}
@@ -74,12 +72,15 @@ export function Portrait({ content, className = "", size = "hero" }: Props) {
               initial={{ opacity: 0, y: 26 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-              className="aspect-[4/4.6] w-full object-cover object-top"
+              className="aspect-[4/5.6] w-full object-cover object-[50%_18%]"
               draggable={false}
             />
           ) : (
             <Placeholder content={content} />
           )}
+
+          {/* the sketch is drawn straight over the photo, at every width */}
+          <HandDrawnOverlay className="z-10" />
         </div>
 
         {/* currently card — inside the frame now, so it captions the photo

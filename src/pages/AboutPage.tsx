@@ -46,10 +46,10 @@ export function AboutPage() {
                 <img
                   src={portrait}
                   alt={`${identity.name}, ${identity.role}`}
-                  className="aspect-[4/4.6] w-full object-cover object-top"
+                  className="aspect-[4/5.6] w-full object-cover object-[50%_18%]"
                 />
               ) : (
-                <div className="grid aspect-[4/4.6] w-full place-items-center">
+                <div className="grid aspect-[4/5.6] w-full place-items-center">
                   <span className="display text-[5rem] font-extrabold text-ink/15">{identity.monogram}</span>
                 </div>
               )}
