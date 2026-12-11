@@ -120,7 +120,7 @@ function Placeholder({ content }: { content: SiteContent }) {
   return (
     <div className="relative grid aspect-[3/4] w-full place-items-center rounded-t-[999px] rounded-b-[1.75rem] bg-[#0b0c0e] text-center text-white">
       <div className="px-6 pb-14">
-        <span className="display block text-[6rem] font-bold leading-none tracking-tight text-white/95">
+        <span className="display block text-[6rem] leading-none tracking-tight text-white/95">
           {identity.monogram}
         </span>
         <p className="mt-2 text-[0.8rem] font-semibold leading-snug text-white/85">{hero.titleName}</p>

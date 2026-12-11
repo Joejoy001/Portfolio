@@ -49,7 +49,7 @@ function Slider({
     <div>
       <div className="flex items-baseline justify-between gap-3">
         <label className="label mb-0">{label}</label>
-        <span className="rounded-lg bg-cream-deep px-2.5 py-1 font-mono text-[0.8125rem] font-bold text-ink">
+        <span className="rounded-lg bg-cream-deep px-2.5 py-1 font-sans tabular-nums text-[0.8125rem] font-bold text-ink">
           {format(value)}
         </span>
       </div>

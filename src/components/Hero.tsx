@@ -90,7 +90,7 @@ export function Hero() {
 
         {/* headline — each line rises on its own beat */}
         <div className="mt-6 text-center">
-          <h1 className="display mx-auto max-w-[42rem] text-[clamp(2.35rem,7.2vw,5.3rem)] text-ink">
+          <h1 className="display display-xl mx-auto max-w-[42rem] text-[clamp(2.35rem,7.2vw,5.3rem)] text-ink">
             <motion.span
               className="block"
               initial={{ opacity: 0, y: 30, filter: "blur(8px)" }}

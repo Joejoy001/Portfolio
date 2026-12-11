@@ -34,7 +34,7 @@ export function Footer() {
               <span className="grid h-9 w-9 place-items-center rounded-full bg-[var(--accent)] text-white">
                 <span className="display text-[0.8rem] font-bold">{identity.monogram}</span>
               </span>
-              <span className="display text-[1rem] font-bold uppercase tracking-[0.14em] text-ink">
+              <span className="display text-[1rem] font-semibold uppercase tracking-[0.14em] text-ink">
                 {identity.firstName}
               </span>
             </Link>

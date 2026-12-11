@@ -152,7 +152,7 @@ export function Nav() {
                 className="flex items-center justify-between rounded-xl px-3.5 py-3 text-[1.02rem] font-bold text-ink transition-colors hover:bg-cream-deep"
               >
                 <span>{l.label}</span>
-                <span className="font-mono text-[0.8125rem] text-ink/35">0{i + 1}</span>
+                <span className="font-sans tabular-nums text-[0.8125rem] text-ink/35">0{i + 1}</span>
               </Link>
             ))}
           </div>

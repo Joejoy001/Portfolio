@@ -88,7 +88,7 @@ export function ApproachProgression({ steps }: { steps: ApproachStep[] }) {
                     >
                       <ArrowUpRight size={13} strokeWidth={3} className="transition-transform duration-300 group-hover:-rotate-45" />
                     </span>
-                    <span className="font-mono text-[0.8125rem] font-bold text-ink/35">{step.n}</span>
+                    <span className="font-sans tabular-nums text-[0.8125rem] font-bold text-ink/35">{step.n}</span>
                   </div>
                   <h3 className="display mt-4 text-[0.98rem] leading-snug text-ink">{step.title}</h3>
                   <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-muted">{step.desc}</p>
@@ -114,7 +114,7 @@ export function ApproachProgression({ steps }: { steps: ApproachStep[] }) {
           <div className="relative">
             <div className="flex items-center justify-between">
               <span className="eyebrow text-ink/40">Stage</span>
-              <span className="font-mono text-[0.8125rem] font-bold text-[var(--accent)]">
+              <span className="font-sans tabular-nums text-[0.8125rem] font-bold text-[var(--accent)]">
                 {steps[Math.max(0, Math.min(steps.length - 1, dealt - 1))].n} / {steps[steps.length - 1].n}
               </span>
             </div>

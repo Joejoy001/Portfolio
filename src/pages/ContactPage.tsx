@@ -219,7 +219,7 @@ export function ContactPage() {
                   {/* panel head: dot marker left, terminal motif right — as in the reference */}
                   <div className="flex items-start justify-between gap-4 border-b border-line pb-4">
                     <div className="min-w-0">
-                      <p className="flex items-center gap-2 font-mono text-[0.8125rem] uppercase tracking-[0.18em] text-ink/45">
+                      <p className="flex items-center gap-2 font-sans tabular-nums text-[0.8125rem] uppercase tracking-[0.18em] text-ink/45">
                         <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
                         Project brief
                       </p>
@@ -227,7 +227,7 @@ export function ContactPage() {
                         {contact.formHeading}
                       </h2>
                     </div>
-                    <span aria-hidden className="hidden shrink-0 font-mono text-[0.95rem] font-bold text-ink/35 sm:block">
+                    <span aria-hidden className="hidden shrink-0 font-sans tabular-nums text-[0.95rem] font-bold text-ink/35 sm:block">
                       {">_"}
                     </span>
                   </div>
@@ -320,7 +320,7 @@ export function ContactPage() {
                     />
                     <div className="mt-1 flex items-center justify-between">
                       <p className="text-[0.8125rem] text-muted">A few sentences is plenty to start.</p>
-                      <p className="font-mono text-[0.8125rem] text-ink/30">{form.details.length} characters</p>
+                      <p className="font-sans tabular-nums text-[0.8125rem] text-ink/30">{form.details.length} characters</p>
                     </div>
                   </div>
 
@@ -373,7 +373,7 @@ export function ContactPage() {
                     <span className="mx-auto grid h-12 w-12 place-items-center rounded-xl border border-line bg-white text-ink/40">
                       <CalendarDays size={20} />
                     </span>
-                    <p className="mt-4 font-mono text-[0.8125rem] uppercase tracking-[0.18em] text-ink/35">Calendly</p>
+                    <p className="mt-4 font-sans tabular-nums text-[0.8125rem] uppercase tracking-[0.18em] text-ink/35">Calendly</p>
                     <p className="mt-2 text-[0.92rem] font-bold text-ink">Booking link not connected yet</p>
                     <p className="mt-1.5 text-[0.82rem] leading-relaxed text-muted">
                       Add it in Admin → Contact and this panel becomes a live scheduler, synced to your calendar.

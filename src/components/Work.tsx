@@ -58,7 +58,7 @@ export function WorkflowArt({ seed = 0, label = "workflow" }: { seed?: number; l
         ))}
       </svg>
       <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(15,17,21,.85),transparent_55%)]" />
-      <div className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 font-mono text-[0.8125rem] font-bold uppercase tracking-[0.14em] text-white/70 backdrop-blur">
+      <div className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 font-sans tabular-nums text-[0.8125rem] font-bold uppercase tracking-[0.14em] text-white/70 backdrop-blur">
         <Sparkles size={9} className="text-[var(--accent)]" />
         {label}
       </div>

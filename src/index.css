@@ -1,14 +1,12 @@
 @import "tailwindcss";
 @import "@fontsource-variable/bricolage-grotesque";
 @import "@fontsource-variable/manrope";
-@import "@fontsource-variable/jetbrains-mono";
 @import "@fontsource-variable/caveat";
 @import "@fontsource/instrument-serif/400-italic.css";
 
 @theme {
   --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
   --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
   --font-hand: "Caveat Variable", "Caveat", ui-rounded, cursive;
 
@@ -24,6 +22,11 @@
   --color-accent-2: #4f77ff;
   --color-accent-soft: #e2e9ff;
   --color-mint: #0f8a63;
+
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --display-stretch: 96%;
 
   --radius-card: 1.75rem;
   --radius-xl2: 2.5rem;
@@ -101,11 +104,17 @@ body {
 
 @utility display {
   font-family: var(--font-display);
-  font-weight: 500;
-  letter-spacing: -0.038em;
-  line-height: 0.96;
+  font-weight: var(--display-weight, 400);
+  letter-spacing: var(--display-tracking, -0.03em);
+  line-height: 1.02;
   text-wrap: balance;
-  font-variation-settings: "opsz" 96;
+  font-variation-settings: "opsz" 96, "wdth" 96;
+}
+
+/* hero-size display text takes the extra tracking and the last of the squeeze */
+@utility display-xl {
+  letter-spacing: var(--display-tracking-xl, -0.04em);
+  line-height: 0.94;
 }
 
 @utility accent-word {

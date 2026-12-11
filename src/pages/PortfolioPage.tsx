@@ -47,7 +47,7 @@ export function PortfolioPage() {
                   </button>
                 ))}
               </div>
-              <span className="font-mono text-[0.8125rem] uppercase tracking-[0.14em] text-ink/40">
+              <span className="font-sans tabular-nums text-[0.8125rem] uppercase tracking-[0.14em] text-ink/40">
                 {shown.length} {shown.length === 1 ? "project" : "projects"}
               </span>
             </div>

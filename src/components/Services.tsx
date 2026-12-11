@@ -63,7 +63,7 @@ export function Services() {
                     >
                       <Icon name={s.icon} size={21} />
                     </motion.span>
-                    <span className={`font-mono text-[0.8125rem] font-bold tracking-[0.18em] ${active ? "text-[var(--accent-2)]" : "text-ink/30"}`}>
+                    <span className={`font-sans tabular-nums text-[0.8125rem] font-bold tracking-[0.18em] ${active ? "text-[var(--accent-2)]" : "text-ink/30"}`}>
                       {s.n}
                     </span>
                   </div>

@@ -51,7 +51,7 @@ export function AboutPage() {
                 />
               ) : (
                 <div className="grid aspect-[4/5.6] w-full place-items-center">
-                  <span className="display text-[5rem] font-bold text-ink/15">{identity.monogram}</span>
+                  <span className="display text-[5rem] text-ink/15">{identity.monogram}</span>
                 </div>
               )}
             </div>
