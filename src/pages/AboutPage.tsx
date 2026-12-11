@@ -127,7 +127,9 @@ export function AboutPage() {
       </section>
 
       {/* ── My Approach ──────────────────────────────────────────── */}
-      <section className="pb-16">
+      {/* deliberately tall: five cards dealt one per ~60% of a screen of scroll.
+          The sticky panel holds the approach in view while the runway passes. */}
+      <section className="relative pb-16">
         <div className="container-x">
           <Rise>
             <Eyebrow>My Approach</Eyebrow>
