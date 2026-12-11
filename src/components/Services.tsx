@@ -6,11 +6,13 @@ import { ArrowRight, Check, Clock, Target } from "lucide-react";
 import { Link } from "../lib/router";
 import { Counter, Rise, Stagger, StaggerItem, Tilt } from "./motion/prim";
 import { ease } from "../lib/motion";
+import { useCanHover } from "../lib/useCanHover";
 
 export function Services() {
   const { services, deliverables } = useContent();
   const [open, setOpen] = useState(0);
   const reduced = useReducedMotion();
+  const canHover = useCanHover();
 
   return (
     <section id="services" className="relative scroll-mt-28 py-20 md:py-28">
@@ -30,7 +32,7 @@ export function Services() {
                   onClick={() => setOpen(i)}
                   onMouseEnter={() => setOpen(i)}
                   aria-expanded={active}
-                  whileHover={reduced ? undefined : { y: -8 }}
+                  whileHover={reduced || !canHover ? undefined : { y: -8 }}
                   transition={{ type: "spring", stiffness: 260, damping: 22 }}
                   className={`group relative flex h-full w-full flex-col overflow-hidden rounded-[1.5rem] border p-6 text-left transition-colors duration-300 ${
                     active
@@ -124,7 +126,7 @@ export function Services() {
                   <article className="group h-full rounded-[1.4rem] border border-line bg-white p-6 transition-colors hover:border-ink/20">
                     <div className="flex items-center justify-between">
                       <motion.span
-                        whileHover={reduced ? undefined : { rotate: -8, scale: 1.08 }}
+                        whileHover={reduced || !canHover ? undefined : { rotate: -8, scale: 1.08 }}
                         transition={{ type: "spring", stiffness: 380, damping: 18 }}
                         className="grid h-11 w-11 place-items-center rounded-xl bg-cream-deep text-ink/75 transition-colors group-hover:bg-[var(--accent-soft)] group-hover:text-[var(--accent)]"
                       >

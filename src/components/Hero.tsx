@@ -7,6 +7,7 @@ import { Counter } from "./motion/prim";
 import { PointerGlow } from "./Chrome";
 import { BrandMark, brandColor, type BrandKey } from "./BrandMark";
 import { ease, rise } from "../lib/motion";
+import { useCanHover } from "../lib/useCanHover";
 import { useRef } from "react";
 
 /**
@@ -20,6 +21,7 @@ export function Hero() {
   const c = useContent();
   const { hero, identity, stats } = c;
   const reduced = useReducedMotion();
+  const canHover = useCanHover();
 
   /* the two side cards drift slower than the portrait, so the hero has depth */
   const heroRef = useRef<HTMLElement>(null);
@@ -131,7 +133,7 @@ export function Hero() {
             className="eyebrow mt-5 text-ink/45"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.7 }}
+            transition={{ duration: 0.8, ease: ease.out, delay: 0.7 }}
           >
             {identity.role} <span className="mx-1.5 text-ink/20">/</span> {identity.role2}
           </motion.p>
@@ -148,7 +150,7 @@ export function Hero() {
             transition={{ duration: 1, ease: ease.out, delay: 0.55 }}
           >
             <motion.figure
-              whileHover={reduced ? undefined : { rotate: 0, y: -4 }}
+              whileHover={reduced || !canHover ? undefined : { rotate: 0, y: -4 }}
               transition={{ type: "spring", stiffness: 220, damping: 20 }}
               className="relative mx-auto h-full max-w-[19.5rem] rounded-[1.4rem] border border-line bg-white/90 p-5 shadow-[0_28px_60px_-46px_rgba(17,19,23,.8)] backdrop-blur-sm sm:mx-0"
             >
@@ -177,7 +179,7 @@ export function Hero() {
             transition={{ duration: 1, ease: ease.out, delay: 0.7 }}
           >
             <motion.div
-              whileHover={reduced ? undefined : { rotate: 0, y: -4 }}
+              whileHover={reduced || !canHover ? undefined : { rotate: 0, y: -4 }}
               transition={{ type: "spring", stiffness: 220, damping: 20 }}
               className="relative mx-auto h-full max-w-[17rem] rounded-[1.4rem] border border-line bg-white/90 p-5 text-right shadow-[0_28px_60px_-46px_rgba(17,19,23,.8)] backdrop-blur-sm sm:ml-auto"
             >
@@ -229,7 +231,7 @@ export function Hero() {
           className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 1.15 }}
+          transition={{ duration: 0.8, ease: ease.out, delay: 1.15 }}
         >
           <span className="eyebrow text-ink/25">Find me on</span>
           {c.contact.links.map((l) => (

@@ -8,3 +8,9 @@ tsconfig.tsbuildinfo
 
 # preview renders, not shipped
 preview-hero-overlay.png
+
+# agent skills (local tooling, not site code)
+.agents/
+.claude/
+agent/
+skills-lock.json

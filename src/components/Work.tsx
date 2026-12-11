@@ -8,6 +8,7 @@ import type { Project } from "../lib/types";
 import { useImage } from "../lib/useImage";
 import { Rise, Stagger, StaggerItem } from "./motion/prim";
 import { ease } from "../lib/motion";
+import { useCanHover } from "../lib/useCanHover";
 
 /** Workflow-style illustration used until a real screenshot is uploaded. */
 export function WorkflowArt({ seed = 0, label = "workflow" }: { seed?: number; label?: string }) {
@@ -68,11 +69,12 @@ export function WorkflowArt({ seed = 0, label = "workflow" }: { seed?: number; l
 export function ProjectCard({ project, index = 0 }: { project: Project; index?: number }) {
   const src = useImage(project.image);
   const reduced = useReducedMotion();
+  const canHover = useCanHover();
 
   return (
     <StaggerItem className="h-full">
       <motion.div
-        whileHover={reduced ? undefined : { y: -10 }}
+        whileHover={reduced || !canHover ? undefined : { y: -10 }}
         transition={{ type: "spring", stiffness: 260, damping: 22 }}
         className="h-full"
       >
@@ -84,7 +86,7 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
             <motion.div
               className="h-full w-full"
               initial={{ scale: 1 }}
-              whileHover={reduced ? undefined : { scale: 1.06 }}
+              whileHover={reduced || !canHover ? undefined : { scale: 1.06 }}
               transition={{ duration: 0.7, ease: ease.out }}
             >
               {src ? (
@@ -102,7 +104,7 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
             <motion.span
               className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-[var(--accent)] text-white shadow-lg"
               initial={false}
-              whileHover={{ rotate: 45 }}
+              whileHover={reduced || !canHover ? undefined : { rotate: 45 }}
             >
               <motion.span
                 initial={{ x: -4, y: 4, opacity: 0 }}
