@@ -72,7 +72,10 @@ Open `#/admin` and sign in:
 | Mode | Login |
 | --- | --- |
 | This project (Supabase connected) | `josephayomide013@gmail.com` + owner password |
-| No Supabase keys yet | password `stayfit2026` (demo, browser-only, shows a warning banner) |
+| No Supabase keys yet | password `stayfit2026` (local preview only) |
+
+> With Supabase configured, the demo password is **never** accepted. A failed
+> Supabase sign-in stops there, so the demo path cannot be used to get around it.
 
 ### Admin access
 

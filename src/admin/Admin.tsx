@@ -63,6 +63,7 @@ import {
   sendPasswordReset,
   signInAdmin,
   signOutAdmin,
+  supabaseConfigured,
   type Enquiry,
 } from "../lib/remote";
 
@@ -104,7 +105,12 @@ const AUTH_KEY = "ayomide.admin.auth";
 
 export function Admin() {
   const { content, update, publish, lastSaved, reset } = useSite();
-  const [authed, setAuthed] = useState(() => sessionStorage.getItem(AUTH_KEY) === "1");
+  /* The demo flag only counts while no Supabase project is configured. With
+     one configured, the session has to come from Supabase, so a stale
+     demo flag left in this browser can never open the real admin. */
+  const [authed, setAuthed] = useState(
+    () => !supabaseConfigured() && sessionStorage.getItem(AUTH_KEY) === "1",
+  );
   const [tab, setTab] = useState<Tab>("overview");
   const [navOpen, setNavOpen] = useState(false);
   const [toast, setToast] = useState<{ msg: string; ok: boolean } | null>(null);
@@ -170,6 +176,10 @@ export function Admin() {
               onSubmit={async (e) => {
                 e.preventDefault();
                 if (supabaseMode) {
+                  /* When Supabase is wired up it is the only way in. This
+                     must return on failure: previously a failed sign-in fell
+                     through to the demo password and opened the panel, which
+                     made the shipped demo password a universal back door. */
                   const res = await signInAdmin(email, pw);
                   if (!res.ok) {
                     setPwErr(res.message);
@@ -180,6 +190,8 @@ export function Admin() {
                   setAuthed(true);
                   return;
                 }
+                /* no Supabase configured: this is a throwaway local preview,
+                   nothing is published and the banner says so */
                 if (pw === DEMO_PASSWORD) {
                   sessionStorage.setItem(AUTH_KEY, "1");
                   setAuthed(true);
