@@ -56,6 +56,24 @@ body {
 }
 
 /* ---------- shared bits ---------- */
+/* ---------------------------------------------------------------------------
+   SECTION SHELL — one section per screen, per the design guide.
+   `--h` is the height in screens (1 or 2). The old content-flow padding is
+   kept as the floor on phones, where a fixed screen height would cut content
+   off; from 1024px up the section becomes exactly `--h` screens tall.
+--------------------------------------------------------------------------- */
+@utility shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 5rem;
+  @media (min-width: 1024px) {
+    min-height: calc(var(--h, 1) * 100svh);
+    padding-block: 4.5rem;
+  }
+}
+
 @utility container-x {
   width: 100%;
   margin-inline: auto;

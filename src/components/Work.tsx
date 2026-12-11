@@ -155,7 +155,8 @@ export function WorkSection() {
   const visible = cat === "All" ? shown.slice(0, 3) : shown;
 
   return (
-    <section id="work" className="relative scroll-mt-28 overflow-hidden bg-cream-deep/50 py-20 md:py-28">
+    <section id="work" style={{ "--h": 2 } as React.CSSProperties}
+      className="shell scroll-mt-28 overflow-hidden bg-cream-deep/50">
       <div className="container-x">
         <Rise>
           <SectionHeading

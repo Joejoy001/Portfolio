@@ -16,7 +16,8 @@ export function Testimonials() {
   if (items.length === 0) return null;
 
   return (
-    <section id="testimonials" className="scroll-mt-28 border-y border-line bg-cream-deep/40 py-20 md:py-28">
+    <section id="testimonials" style={{ "--h": 1 } as React.CSSProperties}
+      className="shell scroll-mt-28 border-y border-line bg-cream-deep/40">
       <div className="container-x">
         <Rise>
           <SectionHeading eyebrow={testimonials.eyebrow} title={testimonials.heading} align="center" />

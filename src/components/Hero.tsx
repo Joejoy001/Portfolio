@@ -41,7 +41,8 @@ export function Hero() {
   const tail = hero.titleTail.trim();
 
   return (
-    <section ref={heroRef} className="relative overflow-hidden pb-12 pt-[5.75rem] sm:pt-24 md:pb-16">
+    <section ref={heroRef} style={{ "--h": 1 } as React.CSSProperties}
+      className="shell relative overflow-hidden pt-[5.75rem] sm:pt-24">
       {/* drifting mesh + grid, the same five-layer idea as the motion reference */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-20 overflow-hidden">
         <motion.div

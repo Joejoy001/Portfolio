@@ -7,7 +7,8 @@ export function FinalCta() {
   const { finalCta, contact } = useContent();
 
   return (
-    <section className="py-20 md:py-28">
+    <section style={{ "--h": 1 } as React.CSSProperties}
+      className="shell">
       <div className="container-x">
         <Rise>
           <div className="relative overflow-hidden rounded-[2rem] bg-ink px-6 py-14 text-center text-cream sm:px-12 md:py-20">

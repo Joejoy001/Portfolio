@@ -15,7 +15,8 @@ export function Services() {
   const canHover = useCanHover();
 
   return (
-    <section id="services" className="relative scroll-mt-28 py-20 md:py-28">
+    <section id="services" style={{ "--h": 2 } as React.CSSProperties}
+      className="shell scroll-mt-28">
       <div className="container-x">
         <Rise>
           <SectionHeading eyebrow={services.eyebrow} title={services.heading} intro={services.intro} />

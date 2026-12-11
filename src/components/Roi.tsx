@@ -80,7 +80,8 @@ export function Roi() {
   const costYear = costMonth * 12;
 
   return (
-    <section id="roi" className="scroll-mt-28 py-20 md:py-28">
+    <section id="roi" style={{ "--h": 2 } as React.CSSProperties}
+      className="shell scroll-mt-28">
       <div className="container-x">
         <Rise>
           <SectionHeading eyebrow={roi.eyebrow} title={roi.heading} intro={roi.intro} />
