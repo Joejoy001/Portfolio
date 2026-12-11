@@ -29,12 +29,12 @@ export function Testimonials() {
                 <Stars className="text-[var(--accent)]" />
                 <blockquote className="mt-4 flex-1 text-[0.96rem] leading-relaxed text-ink/80">“{t.quote}”</blockquote>
                 <figcaption className="mt-5 flex items-center gap-3 border-t border-line pt-4">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full bg-cream-deep text-[0.8rem] font-extrabold text-ink/60">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full bg-cream-deep text-[0.8rem] font-bold text-ink/60">
                     {t.avatar ? <Avatar src={t.avatar} name={t.name} /> : t.name.slice(0, 1)}
                   </span>
                   <span>
-                    <span className="block text-[0.86rem] font-extrabold text-ink">{t.name}</span>
-                    <span className="block text-[0.74rem] text-muted">{t.role}</span>
+                    <span className="block text-[0.86rem] font-bold text-ink">{t.name}</span>
+                    <span className="block text-[0.8125rem] text-muted">{t.role}</span>
                   </span>
                 </figcaption>
               </figure>

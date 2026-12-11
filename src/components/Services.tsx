@@ -62,7 +62,7 @@ export function Services() {
                     >
                       <Icon name={s.icon} size={21} />
                     </motion.span>
-                    <span className={`font-mono text-[0.72rem] font-bold tracking-[0.18em] ${active ? "text-[var(--accent-2)]" : "text-ink/30"}`}>
+                    <span className={`font-mono text-[0.8125rem] font-bold tracking-[0.18em] ${active ? "text-[var(--accent-2)]" : "text-ink/30"}`}>
                       {s.n}
                     </span>
                   </div>
@@ -83,13 +83,13 @@ export function Services() {
                   >
                     <div className="mt-5 grid gap-3 border-t border-white/12 pt-4">
                       <div>
-                        <p className="eyebrow flex items-center gap-1.5 text-[0.56rem] text-cream/40">
+                        <p className="eyebrow flex items-center gap-1.5 text-[0.8125rem] text-cream/40">
                           <Target size={10} /> Who it's for
                         </p>
                         <p className="mt-1 text-[0.8rem] font-semibold leading-snug text-cream/85">{s.who}</p>
                       </div>
                       <div>
-                        <p className="eyebrow flex items-center gap-1.5 text-[0.56rem] text-cream/40">
+                        <p className="eyebrow flex items-center gap-1.5 text-[0.8125rem] text-cream/40">
                           <Clock size={10} /> Scope
                         </p>
                         <p className="mt-1 text-[0.8rem] font-semibold leading-snug text-cream/85">{s.scope}</p>
@@ -99,7 +99,7 @@ export function Services() {
 
                   <div className="relative mt-auto pt-6">
                     <span
-                      className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[0.78rem] font-extrabold transition-colors ${
+                      className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[0.8125rem] font-bold transition-colors ${
                         active
                           ? "bg-[var(--accent)] text-white"
                           : "bg-cream-deep text-ink/55 group-hover:bg-[var(--accent-soft)] group-hover:text-[var(--accent)]"

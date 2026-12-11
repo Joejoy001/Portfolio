@@ -210,7 +210,7 @@ export function Chip({
   }[tone];
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.72rem] font-bold tracking-wide ${tones} ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.8125rem] font-bold tracking-wide ${tones} ${className}`}
     >
       {children}
     </span>

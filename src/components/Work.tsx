@@ -58,7 +58,7 @@ export function WorkflowArt({ seed = 0, label = "workflow" }: { seed?: number; l
         ))}
       </svg>
       <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(15,17,21,.85),transparent_55%)]" />
-      <div className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 font-mono text-[0.56rem] font-bold uppercase tracking-[0.14em] text-white/70 backdrop-blur">
+      <div className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 font-mono text-[0.8125rem] font-bold uppercase tracking-[0.14em] text-white/70 backdrop-blur">
         <Sparkles size={9} className="text-[var(--accent)]" />
         {label}
       </div>
@@ -96,7 +96,7 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
               )}
             </motion.div>
 
-            <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-[0.62rem] font-extrabold uppercase tracking-[0.1em] text-ink backdrop-blur">
+            <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-[0.8125rem] font-bold uppercase tracking-[0.1em] text-ink backdrop-blur">
               {project.category}
             </span>
 
@@ -116,7 +116,7 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
 
             {/* result ribbon slides up */}
             <div className="absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-ink/95 to-ink/60 p-3 transition-transform duration-300 group-hover:translate-y-0">
-              <p className="text-[0.72rem] font-bold text-cream/90">
+              <p className="text-[0.8125rem] font-bold text-cream/90">
                 <span className="text-[var(--accent-2)]">Result · </span>
                 {project.result}
               </p>
@@ -135,7 +135,7 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
               {project.tools.length > 4 && <Chip>+{project.tools.length - 4}</Chip>}
             </div>
             <div className="mt-4 flex items-center justify-between border-t border-line pt-3.5">
-              <p className="text-[0.74rem] font-bold text-ink/60">
+              <p className="text-[0.8125rem] font-bold text-ink/60">
                 <span className="accent-text">Result · </span>
                 {project.result}
               </p>
@@ -169,7 +169,7 @@ export function WorkSection() {
                     key={c}
                     type="button"
                     onClick={() => setCat(c)}
-                    className={`relative rounded-full px-4 py-2 text-[0.78rem] font-bold transition-colors ${
+                    className={`relative rounded-full px-4 py-2 text-[0.8125rem] font-bold transition-colors ${
                       cat === c ? "text-cream" : "text-ink/55 hover:text-ink"
                     }`}
                   >

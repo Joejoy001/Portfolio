@@ -51,16 +51,16 @@ export function AboutPage() {
                 />
               ) : (
                 <div className="grid aspect-[4/5.6] w-full place-items-center">
-                  <span className="display text-[5rem] font-extrabold text-ink/15">{identity.monogram}</span>
+                  <span className="display text-[5rem] font-bold text-ink/15">{identity.monogram}</span>
                 </div>
               )}
             </div>
             <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5">
-              <span className="inline-flex items-center gap-1.5 text-[0.76rem] font-bold text-ink/55">
+              <span className="inline-flex items-center gap-1.5 text-[0.8125rem] font-bold text-ink/55">
                 <MapPin size={12} className="accent-text" />
                 {identity.location}
               </span>
-              <span className="inline-flex items-center gap-1.5 text-[0.76rem] font-bold text-ink/55">
+              <span className="inline-flex items-center gap-1.5 text-[0.8125rem] font-bold text-ink/55">
                 <BadgeCheck size={12} className="accent-text" />
                 {identity.availability}
               </span>
@@ -116,8 +116,8 @@ export function AboutPage() {
                   <span className="grid h-8 w-8 place-items-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
                     <m.Icon size={15} strokeWidth={2.4} />
                   </span>
-                  <p className="mt-3 text-[0.8rem] font-extrabold tracking-tight text-ink">{m.label}</p>
-                  <p className="mt-1 text-[0.76rem] leading-snug text-muted">{m.text}</p>
+                  <p className="mt-3 text-[0.8rem] font-bold tracking-tight text-ink">{m.label}</p>
+                  <p className="mt-1 text-[0.8125rem] leading-snug text-muted">{m.text}</p>
                 </motion.div>
               ))}
             </div>
@@ -160,7 +160,7 @@ export function AboutPage() {
                 transition={{ duration: 0.5, ease: ease.out, delay: gi * 0.06 }}
                 className="rounded-xl border border-line bg-white p-4"
               >
-                <p className="text-[0.62rem] font-extrabold uppercase tracking-[0.13em] text-ink/40">{group.group}</p>
+                <p className="text-[0.8125rem] font-bold uppercase tracking-[0.13em] text-ink/40">{group.group}</p>
                 <ul className="mt-3 space-y-1.5">
                   {group.items.map((t, i) => (
                     <motion.li
@@ -192,7 +192,7 @@ export function AboutPage() {
             <div className="mt-6 flex flex-wrap items-center gap-2.5">
               <Link
                 to="/contact"
-                className="group inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-[0.88rem] font-extrabold text-white transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
+                className="group inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-[0.88rem] font-bold text-white transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
               >
                 Let's talk
                 <ArrowUpRight size={15} strokeWidth={3} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

@@ -82,7 +82,7 @@ export function Hero() {
             <span className="relative flex h-2 w-2">
               <span className="pulse-dot absolute inset-0 rounded-full bg-[var(--accent)]" />
             </span>
-            <span className="text-[0.76rem] font-extrabold tracking-tight text-ink">{hero.kicker}</span>
+            <span className="text-[0.8125rem] font-bold tracking-tight text-ink">{hero.kicker}</span>
             <span className="wave-hand inline-block text-[0.85rem]">👋</span>
           </span>
         </motion.div>
@@ -158,7 +158,7 @@ export function Hero() {
               <Quote size={22} className="accent-text" strokeWidth={2.6} />
               <blockquote className="mt-3 text-[0.845rem] leading-relaxed text-ink/75">{hero.quote}</blockquote>
               <figcaption className="mt-4 flex items-center gap-2 border-t border-line pt-3">
-                <span className="text-[0.66rem] font-extrabold uppercase tracking-[0.12em] text-ink/45">{identity.name}</span>
+                <span className="text-[0.8125rem] font-bold uppercase tracking-[0.12em] text-ink/45">{identity.name}</span>
                 <span className="h-px flex-1 bg-line" />
                 <span className="h-1.5 w-1.5 rounded-full bg-mint" />
               </figcaption>
@@ -198,7 +198,7 @@ export function Hero() {
               <p className="display mt-2.5 text-[2.35rem] leading-none text-ink">
                 <Counter to={headline.to ?? 32} suffix={headline.suffix ?? "+"} decimals={headline.decimals ?? 0} />
               </p>
-              <p className="mt-1.5 text-[0.66rem] font-extrabold uppercase tracking-[0.14em] text-ink/45">{headline.label}</p>
+              <p className="mt-1.5 text-[0.8125rem] font-bold uppercase tracking-[0.14em] text-ink/45">{headline.label}</p>
               <p className="mt-3.5 border-t border-line pt-3.5 text-[0.8rem] leading-relaxed text-muted">{hero.subhead}</p>
             </motion.div>
           </motion.div>
@@ -213,7 +213,7 @@ export function Hero() {
         >
           <Link
             to="/portfolio"
-            className="group inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3.5 text-[0.95rem] font-extrabold text-white shadow-[0_18px_40px_-24px_var(--accent)] transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-2)] active:scale-[0.98]"
+            className="group inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3.5 text-[0.95rem] font-bold text-white shadow-[0_18px_40px_-24px_var(--accent)] transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-2)] active:scale-[0.98]"
           >
             {hero.ctaPrimary}
             <ArrowUpRight size={16} strokeWidth={2.8} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -241,7 +241,7 @@ export function Hero() {
               target={l.href.startsWith("http") ? "_blank" : undefined}
               rel={l.href.startsWith("http") ? "noreferrer noopener" : undefined}
               title={l.kind === "email" ? identity.email : l.label}
-              className="group inline-flex items-center gap-1.5 text-[0.78rem] font-bold text-ink/45 transition-colors hover:text-ink"
+              className="group inline-flex items-center gap-1.5 text-[0.8125rem] font-bold text-ink/45 transition-colors hover:text-ink"
             >
               <span className="text-ink/30 transition-colors group-hover:text-[var(--brand)]"
                 style={{ ["--brand" as string]: brandColor(l.kind as BrandKey) }}

@@ -75,13 +75,13 @@ export function ProjectPage({ slug }: { slug: string }) {
 
               <div className="mt-7 grid max-w-lg gap-3 sm:grid-cols-2">
                 <div className="rounded-2xl border border-line bg-white p-4">
-                  <p className="eyebrow text-[0.58rem] text-ink/40">Category</p>
+                  <p className="eyebrow text-[0.8125rem] text-ink/40">Category</p>
                   <p className="mt-1.5 text-[0.82rem] font-semibold leading-snug text-ink/80">
                     {project.category} · {project.tools.length} tools
                   </p>
                 </div>
                 <div className="rounded-2xl bg-ink p-4 text-cream">
-                  <p className="eyebrow text-[0.58rem] text-cream/40">The result</p>
+                  <p className="eyebrow text-[0.8125rem] text-cream/40">The result</p>
                   <p className="mt-1.5 text-[0.82rem] font-semibold leading-snug">{project.result}</p>
                 </div>
               </div>
@@ -152,7 +152,7 @@ export function ProjectPage({ slug }: { slug: string }) {
               </div>
               <Link
                 to="/contact"
-                className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-3 text-[0.9rem] font-extrabold text-white transition-transform hover:-translate-y-0.5"
+                className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-3 text-[0.9rem] font-bold text-white transition-transform hover:-translate-y-0.5"
               >
                 Let's talk
                 <ArrowUpRight size={15} strokeWidth={2.8} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -173,7 +173,7 @@ export function ProjectPage({ slug }: { slug: string }) {
             </span>
           </Link>
 
-          <p className="mt-6 text-center text-[0.74rem] text-muted">{work.eyebrow} · {work.intro}</p>
+          <p className="mt-6 text-center text-[0.8125rem] text-muted">{work.eyebrow} · {work.intro}</p>
         </div>
       </section>
     </article>

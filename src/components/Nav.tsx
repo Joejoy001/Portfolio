@@ -91,7 +91,7 @@ export function Nav() {
 
           {/* center monogram */}
           <Link to="/" className="group flex items-center gap-2.5" aria-label={`${content.identity.name} — home`}>
-            <span className="display text-[1.05rem] font-extrabold tracking-[-0.02em] text-cream transition-opacity group-hover:opacity-70">
+            <span className="display text-[1.05rem] font-bold tracking-[-0.02em] text-cream transition-opacity group-hover:opacity-70">
               {content.identity.monogram}
               <span className="text-[var(--accent)]">{"//"}</span>
             </span>
@@ -152,7 +152,7 @@ export function Nav() {
                 className="flex items-center justify-between rounded-xl px-3.5 py-3 text-[1.02rem] font-bold text-ink transition-colors hover:bg-cream-deep"
               >
                 <span>{l.label}</span>
-                <span className="font-mono text-[0.68rem] text-ink/35">0{i + 1}</span>
+                <span className="font-mono text-[0.8125rem] text-ink/35">0{i + 1}</span>
               </Link>
             ))}
           </div>

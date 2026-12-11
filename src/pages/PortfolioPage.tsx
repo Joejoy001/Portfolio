@@ -47,7 +47,7 @@ export function PortfolioPage() {
                   </button>
                 ))}
               </div>
-              <span className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-ink/40">
+              <span className="font-mono text-[0.8125rem] uppercase tracking-[0.14em] text-ink/40">
                 {shown.length} {shown.length === 1 ? "project" : "projects"}
               </span>
             </div>
@@ -74,7 +74,7 @@ export function PortfolioPage() {
             </div>
             <Link
               to="/contact"
-              className="group inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-3 text-[0.9rem] font-extrabold text-white transition-transform hover:-translate-y-0.5"
+              className="group inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-3 text-[0.9rem] font-bold text-white transition-transform hover:-translate-y-0.5"
             >
               {finalCta.primary}
               <ArrowUpRight size={15} strokeWidth={2.8} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

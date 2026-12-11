@@ -49,7 +49,7 @@ function Slider({
     <div>
       <div className="flex items-baseline justify-between gap-3">
         <label className="label mb-0">{label}</label>
-        <span className="rounded-lg bg-cream-deep px-2.5 py-1 font-mono text-[0.78rem] font-bold text-ink">
+        <span className="rounded-lg bg-cream-deep px-2.5 py-1 font-mono text-[0.8125rem] font-bold text-ink">
           {format(value)}
         </span>
       </div>
@@ -140,7 +140,7 @@ export function Roi() {
 
               <div className="mt-6 grid gap-4">
                 <div className="rounded-2xl bg-white/6 p-5 ring-1 ring-white/10">
-                  <p className="flex items-center gap-1.5 eyebrow text-[0.6rem] text-cream/45">
+                  <p className="flex items-center gap-1.5 eyebrow text-[0.8125rem] text-cream/45">
                     <Clock3 size={11} /> Hours lost per year
                   </p>
                   <p className="display mt-2 text-[2.6rem] leading-none text-cream">
@@ -150,11 +150,11 @@ export function Roi() {
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="rounded-2xl bg-white/6 p-5 ring-1 ring-white/10">
-                    <p className="eyebrow text-[0.58rem] text-cream/45">Cost per month</p>
+                    <p className="eyebrow text-[0.8125rem] text-cream/45">Cost per month</p>
                     <p className="display mt-2 text-[1.6rem] leading-none text-cream"><AnimatedMoney value={costMonth} prefix="$" /></p>
                   </div>
                   <div className="rounded-2xl bg-[var(--accent)] p-5">
-                    <p className="flex items-center gap-1 eyebrow text-[0.58rem] text-white/70">
+                    <p className="flex items-center gap-1 eyebrow text-[0.8125rem] text-white/70">
                       <TrendingUp size={11} /> Cost per year
                     </p>
                     <p className="display mt-2 text-[1.6rem] leading-none text-white"><AnimatedMoney value={costYear} prefix="$" /></p>

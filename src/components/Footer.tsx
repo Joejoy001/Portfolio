@@ -32,9 +32,9 @@ export function Footer() {
           <div>
             <Link to="/" className="inline-flex items-center gap-2.5">
               <span className="grid h-9 w-9 place-items-center rounded-full bg-[var(--accent)] text-white">
-                <span className="display text-[0.8rem] font-extrabold">{identity.monogram}</span>
+                <span className="display text-[0.8rem] font-bold">{identity.monogram}</span>
               </span>
-              <span className="display text-[1rem] font-extrabold uppercase tracking-[0.14em] text-ink">
+              <span className="display text-[1rem] font-bold uppercase tracking-[0.14em] text-ink">
                 {identity.firstName}
               </span>
             </Link>
@@ -85,18 +85,18 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-line pt-6 sm:flex-row sm:items-center">
-          <p className="text-[0.78rem] text-muted">
+          <p className="text-[0.8125rem] text-muted">
             © {new Date().getFullYear()} {identity.name}. {identity.role}.
           </p>
           <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1.5 text-[0.78rem] text-muted">
+            <span className="flex items-center gap-1.5 text-[0.8125rem] text-muted">
               <span className="h-1.5 w-1.5 rounded-full bg-mint" />
               {identity.availability}
             </span>
             <Link
               to="/admin"
               aria-label="Admin panel"
-              className="flex items-center gap-1 text-[0.74rem] font-semibold text-ink/30 transition-colors hover:text-ink/60"
+              className="flex items-center gap-1 text-[0.8125rem] font-semibold text-ink/30 transition-colors hover:text-ink/60"
             >
               <Lock size={11} />
               Admin

@@ -47,7 +47,7 @@ export function Portrait({ content, className = "", size = "hero" }: Props) {
           />
         ) : (
           <div className="grid h-full w-full place-items-center bg-[var(--accent)] text-white">
-            <span className="display text-sm font-extrabold">{identity.monogram}</span>
+            <span className="display text-sm font-bold">{identity.monogram}</span>
           </div>
         )}
       </div>
@@ -94,19 +94,19 @@ export function Portrait({ content, className = "", size = "hero" }: Props) {
           className="absolute inset-x-3 bottom-3 flex justify-center"
         >
           <div className="w-full rounded-xl bg-ink/92 px-4 py-2.5 text-center text-cream ring-1 ring-white/15 backdrop-blur-md">
-            <p className="eyebrow text-[0.56rem] text-cream/45">Currently</p>
-            <p className="mt-0.5 text-[0.78rem] font-bold leading-snug">{content.hero.currently}</p>
+            <p className="eyebrow text-[0.8125rem] text-cream/45">Currently</p>
+            <p className="mt-0.5 text-[0.8125rem] font-bold leading-snug">{content.hero.currently}</p>
           </div>
         </motion.div>
       </motion.div>
 
       {/* same detail row the About portrait carries, so the pages agree */}
       <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5">
-        <span className="inline-flex items-center gap-1.5 text-[0.74rem] font-bold text-ink/55">
+        <span className="inline-flex items-center gap-1.5 text-[0.8125rem] font-bold text-ink/55">
           <MapPin size={12} className="accent-text" />
           {identity.location}
         </span>
-        <span className="inline-flex items-center gap-1.5 text-[0.74rem] font-bold text-ink/55">
+        <span className="inline-flex items-center gap-1.5 text-[0.8125rem] font-bold text-ink/55">
           <BadgeCheck size={12} className="accent-text" />
           {identity.availability}
         </span>
@@ -120,12 +120,12 @@ function Placeholder({ content }: { content: SiteContent }) {
   return (
     <div className="relative grid aspect-[3/4] w-full place-items-center rounded-t-[999px] rounded-b-[1.75rem] bg-[#0b0c0e] text-center text-white">
       <div className="px-6 pb-14">
-        <span className="display block text-[6rem] font-extrabold leading-none tracking-tight text-white/95">
+        <span className="display block text-[6rem] font-bold leading-none tracking-tight text-white/95">
           {identity.monogram}
         </span>
         <p className="mt-2 text-[0.8rem] font-semibold leading-snug text-white/85">{hero.titleName}</p>
-        <p className="mt-1 text-[0.64rem] font-bold uppercase tracking-[0.16em] text-white/55">{identity.role}</p>
-        <span className="mt-4 inline-block rounded-full bg-white/20 px-3 py-1 text-[0.58rem] font-bold uppercase tracking-[0.14em] text-white/90 ring-1 ring-white/30">
+        <p className="mt-1 text-[0.8125rem] font-bold uppercase tracking-[0.16em] text-white/55">{identity.role}</p>
+        <span className="mt-4 inline-block rounded-full bg-white/20 px-3 py-1 text-[0.8125rem] font-bold uppercase tracking-[0.14em] text-white/90 ring-1 ring-white/30">
           Your photo goes here
         </span>
       </div>

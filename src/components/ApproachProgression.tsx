@@ -45,10 +45,10 @@ export function ApproachProgression({ steps }: { steps: ApproachStep[] }) {
       <div className="mt-7 space-y-2">
         {steps.map((step) => (
           <div key={step.n} className="flex gap-4 rounded-xl border border-line bg-white p-4">
-            <span className="font-mono text-[0.68rem] font-bold text-[var(--accent)]">{step.n}</span>
+            <span className="font-mono text-[0.8125rem] font-bold text-[var(--accent)]">{step.n}</span>
             <div>
               <h3 className="display text-[0.98rem] leading-snug text-ink">{step.title}</h3>
-              <p className="mt-1 text-[0.78rem] leading-relaxed text-muted">{step.desc}</p>
+              <p className="mt-1 text-[0.8125rem] leading-relaxed text-muted">{step.desc}</p>
             </div>
           </div>
         ))}
@@ -107,11 +107,11 @@ export function ApproachProgression({ steps }: { steps: ApproachStep[] }) {
                       >
                         {step.title}
                       </h3>
-                      <span className="font-mono text-[0.62rem] font-bold text-ink/40">{step.n}</span>
+                      <span className="font-mono text-[0.8125rem] font-bold text-ink/40">{step.n}</span>
                     </div>
                     {/* the description opens for the step you are on, and stays open once passed */}
                     <motion.p
-                      className="text-[0.78rem] leading-relaxed text-muted"
+                      className="text-[0.8125rem] leading-relaxed text-muted"
                       initial={false}
                       animate={{ opacity: now || done ? 1 : 0.45 }}
                       transition={{ duration: 0.25, ease: ease.out }}
@@ -143,7 +143,7 @@ export function ApproachProgression({ steps }: { steps: ApproachStep[] }) {
             <div className="relative">
               <div className="flex items-center justify-between">
                 <span className="eyebrow text-ink/35">Stage</span>
-                <span className="font-mono text-[0.68rem] font-bold text-[var(--accent)]">
+                <span className="font-mono text-[0.8125rem] font-bold text-[var(--accent)]">
                   {current.n} / {steps[steps.length - 1].n}
                 </span>
               </div>
@@ -175,7 +175,7 @@ export function ApproachProgression({ steps }: { steps: ApproachStep[] }) {
                 </motion.div>
               </div>
 
-              <div className="mt-6 flex items-center gap-2 text-[0.66rem] font-bold uppercase tracking-[0.14em] text-ink/45">
+              <div className="mt-6 flex items-center gap-2 text-[0.8125rem] font-bold uppercase tracking-[0.14em] text-ink/45">
                 <span className="h-1 w-1 rounded-full bg-[var(--accent)]" />
                 Progressing
               </div>

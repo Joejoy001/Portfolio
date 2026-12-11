@@ -26,7 +26,7 @@ export function FinalCta() {
             </div>
 
             <div className="relative mx-auto max-w-2xl">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[0.7rem] font-bold text-cream/70">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[0.8125rem] font-bold text-cream/70">
                 <CalendarDays size={12} className="text-[var(--accent)]" />
                 Available for new projects
               </span>
@@ -36,7 +36,7 @@ export function FinalCta() {
                 <Magnetic>
                   <Link
                     to="/contact"
-                    className="group inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3.5 text-[0.95rem] font-extrabold text-white shadow-[0_20px_50px_-24px_rgba(244,87,13,.9)] transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
+                    className="group inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3.5 text-[0.95rem] font-bold text-white shadow-[0_20px_50px_-24px_rgba(244,87,13,.9)] transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
                   >
                     {finalCta.primary}
                     <ArrowUpRight size={16} strokeWidth={2.8} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

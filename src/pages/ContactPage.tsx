@@ -148,7 +148,7 @@ export function ContactPage() {
                     <BrandMark brand={l.kind as BrandKey} size={18} />
                   </span>
                   <span className="min-w-0">
-                    <span className="block break-all text-[0.9rem] font-extrabold leading-snug text-ink">
+                    <span className="block break-all text-[0.9rem] font-bold leading-snug text-ink">
                       {l.kind === "email" ? identity.email : l.label}
                     </span>
                     <span className="mt-0.5 block text-[0.8rem] leading-snug text-muted">{l.sub}</span>
@@ -219,7 +219,7 @@ export function ContactPage() {
                   {/* panel head: dot marker left, terminal motif right — as in the reference */}
                   <div className="flex items-start justify-between gap-4 border-b border-line pb-4">
                     <div className="min-w-0">
-                      <p className="flex items-center gap-2 font-mono text-[0.64rem] uppercase tracking-[0.18em] text-ink/45">
+                      <p className="flex items-center gap-2 font-mono text-[0.8125rem] uppercase tracking-[0.18em] text-ink/45">
                         <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
                         Project brief
                       </p>
@@ -319,8 +319,8 @@ export function ContactPage() {
                       onChange={(e) => setForm({ ...form, details: e.target.value })}
                     />
                     <div className="mt-1 flex items-center justify-between">
-                      <p className="text-[0.72rem] text-muted">A few sentences is plenty to start.</p>
-                      <p className="font-mono text-[0.68rem] text-ink/30">{form.details.length} characters</p>
+                      <p className="text-[0.8125rem] text-muted">A few sentences is plenty to start.</p>
+                      <p className="font-mono text-[0.8125rem] text-ink/30">{form.details.length} characters</p>
                     </div>
                   </div>
 
@@ -373,8 +373,8 @@ export function ContactPage() {
                     <span className="mx-auto grid h-12 w-12 place-items-center rounded-xl border border-line bg-white text-ink/40">
                       <CalendarDays size={20} />
                     </span>
-                    <p className="mt-4 font-mono text-[0.66rem] uppercase tracking-[0.18em] text-ink/35">Calendly</p>
-                    <p className="mt-2 text-[0.92rem] font-extrabold text-ink">Booking link not connected yet</p>
+                    <p className="mt-4 font-mono text-[0.8125rem] uppercase tracking-[0.18em] text-ink/35">Calendly</p>
+                    <p className="mt-2 text-[0.92rem] font-bold text-ink">Booking link not connected yet</p>
                     <p className="mt-1.5 text-[0.82rem] leading-relaxed text-muted">
                       Add it in Admin → Contact and this panel becomes a live scheduler, synced to your calendar.
                     </p>
