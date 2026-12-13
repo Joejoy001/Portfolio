@@ -46,7 +46,7 @@ export function ContactPage() {
   const [copied, setCopied] = useState(false);
   const [ending, setEnding] = useState<string | null>(null);
   /** Set when delivery could not be confirmed. `null` means we never tried or it worked. */
-  const [deliveryError, setDeliveryError] = useState<{ code: string; error: string } | null>(null);
+  const [deliveryError, setDeliveryError] = useState<{ code: string; error: string; detail?: string } | null>(null);
   const [stored, setStored] = useState<"remote" | "local" | "none">("none");
   /** Which fields the browser refused. Shown inline, next to the button. */
   const [missing, setMissing] = useState<string[]>([]);
@@ -118,7 +118,7 @@ export function ContactPage() {
     // 2. Actually deliver it. The serverless function returns a specific code
     //    for every failure mode; we surface it instead of faking success.
     let delivered = false;
-    let failure: { code: string; error: string } | null = null;
+    let failure: { code: string; error: string; detail?: string } | null = null;
     try {
       const response = await fetch("/api/send-enquiry", {
         method: "POST",
@@ -138,12 +138,16 @@ export function ContactPage() {
         delivered?: boolean;
         code?: string;
         error?: string;
+        /** Raw text from the email provider — the only way to tell an invalid
+            key from an unverified sender from a quota block. */
+        detail?: string;
       };
       delivered = Boolean(response.ok && payload.ok && payload.delivered);
       if (!delivered) {
         failure = {
           code: payload.code ?? `http_${response.status}`,
           error: payload.error ?? "The message could not be delivered.",
+          detail: payload.detail,
         };
       }
     } catch (err) {
@@ -331,6 +335,16 @@ export function ContactPage() {
                         <p className="mt-1.5 text-[0.82rem] leading-relaxed text-ink/62">
                           Your message was still saved, so I will see it.
                         </p>
+                      )}
+                      {deliveryError.detail && (
+                        <details className="mt-2">
+                          <summary className="cursor-pointer text-[0.78rem] font-bold text-ink/62">
+                            Provider response (needed to fix this)
+                          </summary>
+                          <pre className="mt-1.5 max-h-40 overflow-auto rounded-lg bg-ink/5 p-2.5 text-[0.72rem] leading-relaxed text-ink/72">
+                            {deliveryError.detail}
+                          </pre>
+                        </details>
                       )}
                       <div className="mt-3 flex flex-wrap gap-2">
                         <a
