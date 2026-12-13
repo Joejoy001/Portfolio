@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Type specimen — the real faces, at real sizes</title>
+<style>
+  /* These are the SAME woff2 files the site ships. Nothing here is a
+     re-creation: the browser is rendering the actual fonts. */
+  @font-face { font-family:"Source Serif 4"; font-style:normal; font-weight:400 600; font-display:block; src:url("./assets/source-serif-4-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family:"Source Serif 4"; font-style:normal; font-weight:500; font-display:block; src:url("./assets/source-serif-4-latin-500-normal.woff2") format("woff2"); }
+  @font-face { font-family:"Source Serif 4"; font-style:normal; font-weight:600; font-display:block; src:url("./assets/source-serif-4-latin-600-normal.woff2") format("woff2"); }
+  @font-face { font-family:"Source Serif 4"; font-style:italic; font-weight:400; font-display:block; src:url("./assets/source-serif-4-latin-400-italic.woff2") format("woff2"); }
+  @font-face { font-family:"Figtree"; font-style:normal; font-weight:300 900; font-display:block; src:url("./assets/figtree-latin-wght-normal.woff2") format("woff2-variations"); }
+  @font-face { font-family:"JetBrains Mono"; font-style:normal; font-weight:100 800; font-display:block; src:url("./assets/jetbrains-mono-latin-wght-normal.woff2") format("woff2-variations"); }
+  @font-face { font-family:"Bodoni Moda"; font-style:italic; font-weight:400 900; font-display:block; src:url("./assets/bodoni-moda-latin-wght-italic.woff2") format("woff2-variations"); }
+  @font-face { font-family:"Bodoni Moda"; font-style:normal; font-weight:400 900; font-display:block; src:url("./assets/bodoni-moda-latin-wght-normal.woff2") format("woff2-variations"); }
+  @font-face { font-family:"Caveat"; font-style:normal; font-weight:400 700; font-display:block; src:url("./assets/caveat-latin-wght-normal.woff2") format("woff2-variations"); }
+
+  :root {
+    --bg:#eff1f4; --ink:#10131a; --accent:#c9183b; --line:#d8dce4; --paper:#fff;
+    --serif:"Source Serif 4", Georgia, serif;
+    --sans:"Figtree", ui-sans-serif, system-ui, sans-serif;
+    --mono:"JetBrains Mono", ui-monospace, monospace;
+    --signature:"Bodoni Moda", Georgia, serif;
+    --hand:"Caveat", cursive;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;padding:2rem 1.25rem 5rem}
+  .wrap{max-width:56rem;margin-inline:auto}
+  .tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#5e6166;margin:0 0 .4rem}
+  h2.sect{font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:.5rem;margin:3.5rem 0 1.5rem}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:1.1rem;padding:1.5rem;margin-bottom:1rem}
+  .note{font-size:.82rem;color:#53565b;margin:.5rem 0 0}
+  .hero{text-align:center;padding:1rem 0 0}
+  .pill{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--line);background:#fff;border-radius:999px;padding:.38rem .85rem;font-size:.78rem;font-weight:600}
+  .pill i{width:6px;height:6px;border-radius:999px;background:var(--accent);display:block}
+  .hi{font-family:var(--serif);font-size:2.9rem;line-height:1;margin:1.1rem 0 0}
+  .name{font-family:var(--signature);font-style:italic;font-size:clamp(2.6rem,9vw,5.6rem);line-height:.98;color:var(--accent);margin:.1rem 0 0;position:relative;display:inline-block}
+  .name svg{position:absolute;left:0;bottom:-6px;width:100%;height:7px;color:var(--accent);opacity:.55}
+  .role{font-family:var(--mono);font-size:.78rem;color:#53565b;margin:1.25rem 0 0}
+  .pair{display:grid;gap:1rem}
+  @media(min-width:720px){.pair{grid-template-columns:1fr 1fr}}
+  .label{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:#6e7076;margin:0}
+  .stack{font-size:1.05rem;line-height:1.55;margin:.4rem 0 0}
+  .stack.serif{font-family:var(--serif)} .stack.sans{font-family:var(--sans)}
+  .small{font-size:.8125rem;line-height:1.5;margin:.5rem 0 0;color:#53565b}
+  .small.serif{font-family:var(--serif)} .small.sans{font-family:var(--sans)}
+  .spec{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.15;margin:.3rem 0 0}
+  .s-display{font-family:var(--serif);font-weight:400;letter-spacing:-.03em}
+  .s-display-b{font-family:var(--serif);font-weight:600;letter-spacing:-.03em}
+  .s-sans{font-family:var(--sans);font-weight:700;letter-spacing:-.02em}
+  .s-mono{font-family:var(--mono);font-weight:500;letter-spacing:-.02em}
+  .s-sign{font-family:var(--signature);font-style:italic;color:var(--accent);font-size:clamp(2rem,6vw,3.6rem);line-height:1}
+  .s-hand{font-family:var(--hand);font-size:2rem;color:var(--accent);font-weight:600}
+  .weights{display:flex;flex-wrap:wrap;gap:1.25rem;font-size:1.5rem;font-family:var(--sans);margin-top:.8rem}
+  .glyphs{font-family:var(--sans);font-size:1.35rem;line-height:1.7;letter-spacing:.02em}
+  .num{font-variant-numeric:tabular-nums}
+  .swatch{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+  .sw{border-radius:.5rem;padding:.6rem .8rem;font-family:var(--mono);font-size:.68rem;border:1px solid var(--line)}
+  .phone{max-width:390px;margin:0 auto;border:1px solid var(--line);border-radius:1.4rem;background:#fff;padding:1.1rem}
+  .phone .name{font-size:2.6rem} .phone .hi{font-size:1.9rem} .phone .stack{font-size:.95rem}
+  .fallback{font-family:"Times New Roman",Georgia,serif;font-style:italic}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <span class="pill"><i></i>Open for new work</span>
+    <p class="hi">Hi, I'm</p>
+    <span class="name">Ayomide Joseph
+      <svg viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8C56 3 120 1.5 178 4c34 1.5 76 2.5 120 1" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
+    </span>
+    <p class="role">AI Automation Specialist / Workflow Strategist</p>
+  </div>
+
+  <h2 class="sect">1 — Why the body font changed</h2>
+  <div class="card">
+    <p class="tag">Same words · 16px, then a 13px caption</p>
+    <div class="pair">
+      <div>
+        <p class="label">Source Serif 4 (was body)</p>
+        <p class="stack serif">I help businesses remove repetitive work. Most teams lose a full day a week to tasks a system should own.</p>
+        <p class="small serif">Caption at 13px — this is where a serif starts to fall apart.</p>
+      </div>
+      <div>
+        <p class="label" style="color:var(--accent)">Figtree (now body)</p>
+        <p class="stack sans">I help businesses remove repetitive work. Most teams lose a full day a week to tasks a system should own.</p>
+        <p class="small sans">Caption at 13px — open apertures, holds its colour.</p>
+      </div>
+    </div>
+    <p class="note">Compare the 13px lines. The serif thins and greys off; the sans keeps its shape.</p>
+  </div>
+
+  <h2 class="sect">2 — Each face in its job</h2>
+  <div class="card"><p class="label">Source Serif 4 · 400 · headings</p><p class="spec s-display">Systems that remove the work.</p><p class="note">Editorial weight without shouting.</p></div>
+  <div class="card"><p class="label">Source Serif 4 · 600 · emphasis</p><p class="spec s-display-b">Twelve automations, running daily.</p><p class="note">Semibold holds at display size where 400 looks quiet.</p></div>
+  <div class="card"><p class="label">Figtree · body and UI</p><p class="spec s-sans">Every button, form and paragraph.</p>
+    <div class="weights"><span style="font-weight:300">300</span><span style="font-weight:400">400</span><span style="font-weight:500">500</span><span style="font-weight:600">600</span><span style="font-weight:700">700</span><span style="font-weight:800">800</span></div>
+    <p class="note">The weight range is why it serves 13px captions and 18px buttons.</p></div>
+  <div class="card"><p class="label">JetBrains Mono · labels and counts</p><p class="spec s-mono">AUTOMATIONS SHIPPED &nbsp;12+</p><p class="note">Tabular figures sit in columns, so counters read as data.</p></div>
+  <div class="card"><p class="label">Bodoni Moda italic · the signature</p><p class="s-sign">Ayomide Joseph</p><p class="note">Extreme thick-to-thin contrast. Two jobs only: your name, and heading emphasis.</p></div>
+  <div class="card"><p class="label">Caveat · the doodle notes</p><p class="s-hand">good day to build things</p><p class="note">Informal. Used three times site-wide, never for content.</p></div>
+
+  <h2 class="sect">3 — Why Bodoni, not Instrument Serif</h2>
+  <div class="card">
+    <p class="tag">The same name, the same size</p>
+    <div style="display:grid;gap:1.5rem">
+      <div>
+        <p class="label" style="color:#8c8f96">Instrument Serif — banned by unvibe rule 6 (now removed from the build)</p>
+        <p class="fallback" style="font-size:clamp(2rem,6vw,3.6rem);line-height:1;margin:.3rem 0 0;color:#8c8f96">Ayomide Joseph</p>
+        <p class="note">Drawn in the system serif because the real font is no longer loaded — this is a stand-in for its lighter, softer shape.</p>
+      </div>
+      <div>
+        <p class="label" style="color:var(--accent)">Bodoni Moda italic — shipped</p>
+        <p class="s-sign">Ayomide Joseph</p>
+        <p class="note">Heavier stems, far thinner hairlines, more authority. Reads like a masthead.</p>
+      </div>
+    </div>
+    <p class="note"><strong>Trade-off, stated plainly:</strong> Bodoni's hairlines are fragile below roughly 30px. It is used only for the name and heading emphasis — never body copy, never captions.</p>
+  </div>
+
+  <h2 class="sect">4 — Character check</h2>
+  <div class="card">
+    <p class="tag">Confusable glyphs at reading size</p>
+    <div class="glyphs">Il1 &nbsp; O0o &nbsp; rn m &nbsp; 5S &nbsp; B8 &nbsp; gq &nbsp; ae<br/>
+      <span class="num">0123456789</span> &nbsp; <span class="num">12+ &nbsp; 99.9% &nbsp; 38k</span><br/>
+      “Real quotes” — and an em dash. ’ ’ ‘ ‘</div>
+    <p class="note">If <strong>Il1</strong> and <strong>O0o</strong> stay apart, small text is safe.</p>
+  </div>
+
+  <h2 class="sect">5 — On a 390px phone</h2>
+  <div class="phone">
+    <span class="pill"><i></i>Open for new work</span>
+    <p class="hi">Hi, I'm</p>
+    <span class="name">Ayomide Joseph
+      <svg viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8C56 3 120 1.5 178 4c34 1.5 76 2.5 120 1" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
+    </span>
+    <p class="role">AI Automation Specialist / Workflow Strategist</p>
+    <p class="stack" style="margin-top:1rem">I help businesses remove repetitive work. Most teams lose a full day a week to tasks a system should own.</p>
+    <p class="small">Caption at 13px on the smallest screen you support.</p>
+  </div>
+
+  <h2 class="sect">6 — Tokens</h2>
+  <div class="card">
+    <p class="tag">Everything above is driven by these</p>
+    <div class="swatch">
+      <div class="sw" style="background:#eff1f4">ground #eff1f4</div>
+      <div class="sw" style="background:#fff">paper #ffffff</div>
+      <div class="sw" style="background:#10131a;color:#eff1f4">ink #10131a</div>
+      <div class="sw" style="background:#c9183b;color:#fff">accent #c9183b · 5.05:1</div>
+      <div class="sw" style="background:#d8dce4">line #d8dce4</div>
+      <div class="sw" style="background:#53565b;color:#fff">body ink/62 · 4.66:1</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

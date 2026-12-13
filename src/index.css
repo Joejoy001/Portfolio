@@ -1,0 +1,583 @@
+@import "tailwindcss";
+/* Fonts are picked for the subject, not by habit (unvibe rule 6).
+   Bricolage Grotesque and Manrope were both on the banned list, so they
+   are gone. What replaced them:
+   - Source Serif 4 carries the headings and the signature. A serif for an
+     automation specialist is the opposite of the safe template choice, and
+     it reads like a document of record rather than a startup landing page.
+   - JetBrains Mono is already in the tree and now does the small labels.
+     It is a typewriter face, so structure, counts and stages look indexed
+     instead of advertised.
+   - Instrument Serif italic is kept for one job only: the name in the hero,
+     which is the hand-written signature of the page. */
+/* Latin subset only. The full @fontsource stylesheet ships six language
+   subsets per weight, so four faces became 24 files and every visitor paid
+   for Cyrillic and Vietnamese they will never see. Two weights is the rule. */
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 600;
+  src: url("@fontsource/source-serif-4/files/source-serif-4-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url("@fontsource/source-serif-4/files/source-serif-4-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("@fontsource/source-serif-4/files/source-serif-4-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url("@fontsource/source-serif-4/files/source-serif-4-latin-400-italic.woff2") format("woff2");
+}
+/* unvibe rule 6 bans Instrument Serif outright — it names the overused
+   serif trio as Instrument Serif, Playfair Display and Fraunces. It was
+   replaced with Bodoni Moda: a Didone with a genuine italic, much higher
+   stroke contrast, and none of the "AI portfolio default" association. */
+@font-face {
+  font-family: "Bodoni Moda Variable";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400 900;
+  src: url("@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-wght-italic.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "Bodoni Moda Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 900;
+  src: url("@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-wght-normal.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "Caveat Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url("@fontsource-variable/caveat/files/caveat-latin-wght-normal.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "Figtree Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 900;
+  src: url("@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+@theme {
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "Figtree Variable", "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Bodoni Moda Variable", "Bodoni Moda", Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+  --font-hand: "Caveat Variable", "Caveat", ui-rounded, cursive;
+
+  /* named by job, not by hue (unvibe finish standard). The legacy names
+     below stay as aliases so the ~200 existing `bg-cream` / `text-ink`
+     usages keep working without a mechanical find-and-replace. */
+  --color-paper: #ffffff;
+  --color-bg: #eff1f4;
+  --color-bg-sunk: #e5e8ed;
+  --color-ink: #10131a;
+  --color-ink-2: #1a1e27;
+  --color-ink-3: #2a2f3a;
+  --color-muted: #5b6172;
+  --color-line: #d8dce4;
+  --color-accent: #c9183b;
+  --color-accent-deep: #a8122f;
+  --color-accent-soft: #fbe3e8;
+  --color-mint: #0f8a63;
+
+  /* aliases — same values, older names */
+  --color-cream: var(--color-bg);
+  --color-cream-deep: var(--color-bg-sunk);
+  --color-accent-2: var(--color-accent);
+
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --display-stretch: 96%;
+
+  --radius-card: 1.75rem;
+  --radius-xl2: 2.5rem;
+}
+
+:root {
+  --accent: #c9183b;
+  --accent-2: #c9183b;
+  --accent-ink: #ffffff;
+  --accent-soft: #fbe3e8;
+  /* every "hairline" uses this; it used to be a warm sand tone */
+  --hairline: #d8dce4;
+  /* TEXT RAMP — see note further down: corrected at the call sites,
+     because `text-ink/55` means "ink at 55% opacity", not a token name. */
+  color-scheme: light;
+}
+
+html {
+  /* no sideways scroll at 390px even if a doodle overflows its canvas */
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  /* body copy is the humanist sans; the serif is reserved for `display`,
+     so headings and prose have different texture instead of one flat voice */
+  /* notch / home-indicator breathing room on phones */
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 26%, white);
+  color: var(--color-ink);
+}
+
+/* ---------- shared bits ---------- */
+/* ---------------------------------------------------------------------------
+   SECTION SHELL — one section per screen, per the design guide.
+   `--h` is the height in screens (1 or 2). The old content-flow padding is
+   kept as the floor on phones, where a fixed screen height would cut content
+   off; from 1024px up the section becomes exactly `--h` screens tall.
+--------------------------------------------------------------------------- */
+@utility shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 4rem;
+  @media (min-width: 1024px) {
+    /* one screen is the ceiling, not a target: a section only grows to fill
+       the viewport when its content nearly does, otherwise the padding sets
+       the height and no dead space is left behind */
+    min-height: min(calc(var(--h, 1) * 100svh), calc(100svh * 0.86));
+    padding-block: 3.25rem;
+  }
+}
+
+@utility container-x {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 82rem;
+  padding-inline: 1.25rem;
+  @media (min-width: 768px) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility accent-bg {
+  background-color: var(--accent);
+}
+
+@utility accent-text {
+  color: var(--accent);
+}
+
+@utility accent-ring {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight, 400);
+  letter-spacing: var(--display-tracking, -0.03em);
+  line-height: 1.02;
+  text-wrap: balance;
+  font-variation-settings: "opsz" 96, "wdth" 96;
+}
+
+/* hero-size display text takes the extra tracking and the last of the squeeze */
+@utility display-xl {
+  letter-spacing: var(--display-tracking-xl, -0.04em);
+  line-height: 0.94;
+}
+
+@utility accent-word {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+}
+
+@utility soft-card {
+  background: color-mix(in srgb, white 82%, var(--color-cream));
+  border: 1px solid color-mix(in srgb, var(--color-line) 80%, white);
+  backdrop-filter: blur(8px);
+}
+
+@utility eyebrow {
+  /* unvibe rule 2: no small uppercase letter-spaced label above a heading.
+     The utility stays (it is referenced in ~15 places) but now renders as a
+     quiet sentence-case caption at a readable size, so no call site had to
+     be hunted down individually. */
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+@utility card {
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+}
+
+@utility grain {
+  position: relative;
+  isolation: isolate;
+}
+
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E");
+  border-radius: inherit;
+  z-index: 0;
+}
+
+/* ---------- motion ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes wave {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0deg);
+  }
+  10%,
+  30% {
+    transform: rotate(14deg);
+  }
+  20%,
+  40% {
+    transform: rotate(-8deg);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+  60% {
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 0%, transparent);
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* heavy blurs are expensive on low-end phones — trim them */
+@media (max-width: 640px) {
+  .blur-3xl,
+  .blur-2xl {
+    --tw-blur: blur(28px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  /* the logo ticker keeps its scroll for people who want it; for everyone
+     else it stops still rather than sliding forever */
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* ---------- form controls ---------- */
+.field {
+  width: 100%;
+  border-radius: 0.9rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-paper);
+  padding: 0.8rem 1rem;
+  font-size: 0.95rem;
+  color: var(--color-ink);
+  outline: none;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.field::placeholder {
+  color: #6b7180;
+}
+
+.field:focus {
+  border-color: color-mix(in srgb, var(--accent) 60%, white);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--color-ink);
+  margin-bottom: 0.4rem;
+}
+
+.hint {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  margin-top: 0.35rem;
+}
+
+/* range slider */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 26px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--accent) 0%,
+    var(--accent) var(--fill, 40%),
+    #dfe3ea var(--fill, 40%),
+    #dfe3ea 100%
+  );
+}
+
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #dfe3ea;
+}
+
+input[type="range"]::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 20px;
+  width: 20px;
+  margin-top: -7px;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid var(--accent);
+  box-shadow: 0 2px 6px rgb(17 19 23 / 0.18);
+}
+
+input[type="range"]::-moz-range-thumb {
+  height: 18px;
+  width: 18px;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid var(--accent);
+}
+
+/* scrollbar */
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+::-webkit-scrollbar-track {
+  background: #e5e8ed;
+}
+::-webkit-scrollbar-thumb {
+  background: #c3c9d4;
+  border-radius: 999px;
+  border: 3px solid #e5e8ed;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a7aeba;
+}
+
+/* ---------- fine polish ---------- */
+h1.display,
+h2.display {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+img {
+  -webkit-user-drag: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (max-width: 400px) {
+  .container-x {
+    padding-inline: 1rem;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   MOBILE PASS
+   The hero compresses hard on a phone: the portrait, two cards, a status row,
+   two CTAs and four social links all compete for one screen. These rules make
+   the phone version behave rather than just shrink.
+--------------------------------------------------------------------------- */
+
+/* anything you can tap clears 44px on a touch device, without inflating the
+   desktop layout where a 34px control is fine next to a mouse */
+@media (pointer: coarse) {
+  a[href],
+  button,
+  [role="button"],
+  summary,
+  input[type="submit"] {
+    min-height: 44px;
+  }
+  /* inline links inside a sentence are exempt — a 44px line would break the
+     paragraph rhythm, and they are not the primary way to act */
+  p a[href],
+  li a[href] {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  /* the hero's social row is a full-width list on a phone, not a wrapped
+     cluster: two columns, each an easy thumb target */
+  .mobile-link-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    width: 100%;
+    max-width: 22rem;
+    margin-inline: auto;
+  }
+  .mobile-link-grid > a {
+    min-height: 44px;
+    padding-inline: 0.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    background: var(--color-paper);
+    justify-content: flex-start;
+  }
+
+  /* primary CTAs go full width so they are unmissable and easy to hit */
+  .mobile-cta {
+    width: 100%;
+    max-width: 22rem;
+    justify-content: center;
+  }
+}
+
+/* stop iOS bouncing the whole page when an inner panel scrolls */
+html,
+body {
+  overscroll-behavior-y: none;
+}
+
+/* 200% zoom must not introduce sideways scroll */
+@media (max-width: 420px) {
+  .container-x {
+    padding-inline: 1rem;
+  }
+}
