@@ -45,6 +45,9 @@ export function ContactPage() {
   const [sending, setSending] = useState(false);
   const [copied, setCopied] = useState(false);
   const [ending, setEnding] = useState<string | null>(null);
+  /** Set when delivery could not be confirmed. `null` means we never tried or it worked. */
+  const [deliveryError, setDeliveryError] = useState<{ code: string; error: string } | null>(null);
+  const [stored, setStored] = useState<"remote" | "local" | "none">("none");
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -63,10 +66,14 @@ export function ContactPage() {
     }
     track("contact_submit", { need: form.need });
     setSending(true);
-    // the real inbox: Supabase writes, so no enquiry is ever lost in a
-    // single browser
+    setDeliveryError(null);
+
+    // 1. Archive in Supabase so the enquiry survives even if email fails. This
+    //    is a backup, not the notification path — the previous code treated it
+    //    as both, so a successful save looked like a received message.
+    let storedAs: "remote" | "local" | "none" = "none";
     if (hasBackend()) {
-      await submitEnquiry({
+      const result = await submitEnquiry({
         name: form.name,
         email: form.email,
         budget: form.budget,
@@ -74,20 +81,58 @@ export function ContactPage() {
         message: form.details || "(no details provided)",
         source: "contact-page",
       });
+      storedAs = result.stored;
     }
-    setSending(false);
-    if (contact.formEndpoint) {
-      try {
-        await fetch(contact.formEndpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(form),
-        });
-      } catch {
-        /* message still stored locally */
+    setStored(storedAs);
+
+    // 2. Actually deliver it. The serverless function returns a specific code
+    //    for every failure mode; we surface it instead of faking success.
+    let delivered = false;
+    let failure: { code: string; error: string } | null = null;
+    try {
+      const response = await fetch("/api/send-enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          service: form.need,
+          budget: form.budget,
+          message: form.details || "(no details provided)",
+          source: "contact-page",
+          botTrap: (document.getElementById("bot-trap") as HTMLInputElement | null)?.value ?? "",
+        }),
+      });
+      const payload = (await response.json().catch(() => ({}))) as {
+        ok?: boolean;
+        delivered?: boolean;
+        code?: string;
+        error?: string;
+      };
+      delivered = Boolean(response.ok && payload.ok && payload.delivered);
+      if (!delivered) {
+        failure = {
+          code: payload.code ?? `http_${response.status}`,
+          error: payload.error ?? "The message could not be delivered.",
+        };
       }
+    } catch (err) {
+      failure = {
+        code: "network",
+        error: err instanceof Error ? err.message : "Could not reach the server.",
+      };
     }
-    setSent(true);
+
+    setSending(false);
+
+    if (delivered) {
+      setSent(true);
+      return;
+    }
+
+    // Not delivered. Keep the visitor on the form with their text intact and
+    // point them at the direct routes — never pretend it went through.
+    setDeliveryError(failure);
   };
 
   const copyEmail = async () => {
@@ -170,10 +215,10 @@ export function ContactPage() {
                   <span className="grid h-14 w-14 place-items-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
                     <Check size={26} strokeWidth={3} />
                   </span>
-                  <h2 className="display mt-5 text-[1.7rem] text-ink">Message ready.</h2>
+                  <h2 className="display mt-5 text-[1.7rem] text-ink">Message sent.</h2>
                   <p className="mt-2 max-w-sm text-[0.92rem] leading-relaxed text-muted">
-                    Thanks, {form.name.split(" ")[0] || "friend"}. Your details are saved. To reach me directly,
-                    send the same brief by email or WhatsApp.
+                    Thanks, {form.name.split(" ")[0] || "friend"} — I have it in my inbox and I reply personally,
+                    usually within a day. Want to talk sooner? Reach me directly.
                   </p>
                   <div className="mt-6 flex flex-wrap justify-center gap-2.5">
                     <a
@@ -215,7 +260,14 @@ export function ContactPage() {
                   </div>
                 </div>
               ) : (
-                <form onSubmit={onSubmit} className="grid gap-4">
+                <form onSubmit={onSubmit} className="relative grid gap-4">
+                  {/* Honeypot — hidden from people, filled by bots. Kept off-screen
+                      rather than display:none, which naive bots skip. */}
+                  <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                    <label htmlFor="bot-trap">Leave this empty</label>
+                    <input id="bot-trap" name="botTrap" type="text" tabIndex={-1} autoComplete="off" />
+                  </div>
+
                   {/* panel head: dot marker left, terminal motif right — as in the reference */}
                   <div className="flex items-start justify-between gap-4 border-b border-line pb-4">
                     <div className="min-w-0">
@@ -233,6 +285,53 @@ export function ContactPage() {
                   </div>
 
                   <p className="max-w-3xl text-[0.9rem] leading-relaxed text-muted">{contact.formIntro}</p>
+
+                  {deliveryError && (
+                    <div
+                      role="alert"
+                      className="rounded-xl border border-[var(--accent)]/35 bg-[var(--accent-soft)]/70 p-4"
+                    >
+                      <p className="display text-[1.05rem] text-ink">That didn't send.</p>
+                      <p className="mt-1.5 text-[0.88rem] leading-relaxed text-ink/75">
+                        {deliveryError.code === "not_configured"
+                          ? "Email delivery isn't set up on this site yet, so nothing has reached me. Please use one of the direct links below — this is on my side, not yours."
+                          : deliveryError.error}
+                      </p>
+                      {stored === "remote" && deliveryError.code === "not_configured" && (
+                        <p className="mt-1.5 text-[0.82rem] leading-relaxed text-ink/62">
+                          Your message was still saved, so I will see it.
+                        </p>
+                      )}
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        <a
+                          href={mailtoFor(identity.email, {
+                            service: form.need,
+                            details: form.details,
+                            budget: form.budget,
+                            name: form.name,
+                            email: form.email,
+                          })}
+                          className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-[0.8rem] font-bold text-cream"
+                        >
+                          <Mail size={13} /> Open in email
+                        </a>
+                        <a
+                          href={gmailComposeFor(identity.email, {
+                            service: form.need,
+                            details: form.details,
+                            budget: form.budget,
+                            name: form.name,
+                            email: form.email,
+                          })}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-[0.8rem] font-bold text-ink"
+                        >
+                          Open in Gmail
+                        </a>
+                      </div>
+                    </div>
+                  )}
 
                   <button
                     type="button"

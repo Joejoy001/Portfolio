@@ -39,6 +39,41 @@ site: intro statement + portrait → Mission / Vision → My Approach (five numb
 steps) → Skills & Tools in four groups (Automation, AI, Web, Data) → a closing proof
 block with the stats and a CTA.
 
+## Contact-form delivery (Resend)
+
+A static site cannot email anyone on its own. The form posts to
+`POST /api/send-enquiry` (a Vercel serverless function), which relays the
+enquiry through Resend and archives a copy in `site_messages`.
+
+```
+#/contact form  →  /api/send-enquiry  →  Resend  →  your inbox
+                          ↓
+                    site_messages (backup)
+```
+
+Set three environment variables in Vercel (Project → Settings → Environment
+Variables), for **Production**:
+
+| Variable | Value |
+|---|---|
+| `RESEND_API_KEY` | from https://resend.com/api-keys |
+| `ENQUIRY_TO` | `Josephayomide013@gmail.com` (comma-separate for more) |
+| `ENQUIRY_FROM` | `onboarding@resend.dev` until a domain is verified |
+
+**Without these the form does not silently pretend to work.** It keeps the
+visitor on the page with their text intact and shows "That didn't send", plus
+direct email and Gmail links. The endpoint returns `503 not_configured` so the
+failure is visible.
+
+> Sandbox limitation: on `onboarding@resend.dev`, Resend only delivers to the
+> address that owns the Resend account. Verify a domain in Resend to send
+> anywhere else, then update `ENQUIRY_FROM`.
+
+Every failure mode has its own code — `validation`, `rate_limited`,
+`not_configured`, `provider_error`, `network` — so a silent drop is not
+possible. There is also a honeypot field and a best-effort per-IP throttle
+(5 submissions/minute) to blunt form spam.
+
 ## Database (Supabase)
 
 The site is wired to a real Supabase project, not just local storage.
