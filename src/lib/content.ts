@@ -193,7 +193,11 @@ export const defaultContent: SiteContent = {
     heroShape: "arch",
   },
   hero: {
-    kicker: "Available for new projects",
+    /* This pill is the ONE place the availability line belongs in the hero.
+       `identity.availability` also renders under the portrait and in the
+       footer; when both held the identical sentence the page said it three
+       times. The kicker now reads as a status verb instead of repeating it. */
+    kicker: "Open for new work",
     titleLead: "Hi, I'm",
     titleName: "Ayomide Joseph",
     titleTail: "",

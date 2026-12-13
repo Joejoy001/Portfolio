@@ -1,6 +1,6 @@
 import { useContent } from "../lib/store";
 import { Rise, Magnetic, motion, useReducedMotion } from "./motion/prim";
-import { ArrowUpRight, CalendarDays } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Link } from "../lib/router";
 
 export function FinalCta() {
@@ -26,10 +26,9 @@ export function FinalCta() {
             </div>
 
             <div className="relative mx-auto max-w-2xl">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[0.8125rem] font-bold text-cream/70">
-                <CalendarDays size={12} className="text-[var(--accent)]" />
-                Available for new projects
-              </span>
+              {/* no badge here: the hero already announces availability, and
+                  the footer repeats it. A third copy on the closing panel was
+                  the same sentence in three places on one page. */}
               <h2 className="display mt-6 text-[clamp(2rem,4.6vw,3.6rem)] text-cream">{finalCta.heading}</h2>
               <p className="mx-auto mt-4 max-w-xl text-[1rem] leading-relaxed text-cream/65">{finalCta.body}</p>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">

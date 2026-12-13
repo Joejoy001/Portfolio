@@ -2,7 +2,7 @@ import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "mo
 import { Portrait } from "./Portrait";
 import { useContent } from "../lib/store";
 import { Link } from "../lib/router";
-import { ArrowUpRight, Quote, Star, MapPin, BadgeCheck } from "lucide-react";
+import { ArrowUpRight, Quote, Star } from "lucide-react";
 import { Counter } from "./motion/prim";
 import { BrandMark, type BrandKey } from "./BrandMark";
 import { ease } from "../lib/motion";
@@ -205,23 +205,6 @@ export function Hero() {
             </motion.div>
           </motion.div>
         </div>
-
-        {/* availability row — the dotted markers from the art */}
-        <motion.div
-          className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, ease: ease.out, delay: 1 }}
-        >
-          <span className="inline-flex items-center gap-1.5 text-[0.78rem] font-semibold text-ink/70">
-            <MapPin size={12} className="text-[var(--accent)]" />
-            {identity.location}
-          </span>
-          <span className="inline-flex items-center gap-1.5 text-[0.78rem] font-semibold text-ink/70">
-            <BadgeCheck size={12} className="text-[var(--accent)]" />
-            {identity.availability}
-          </span>
-        </motion.div>
 
         {/* CTAs */}
         <motion.div
