@@ -62,7 +62,7 @@ export function Nav() {
         <nav
           className={`flex items-center justify-between gap-3 rounded-full pl-4 pr-2 py-2 transition-all duration-300 md:pl-5 ${
             scrolled || open
-              ? "bg-ink/95 text-cream shadow-[0_18px_40px_-24px_rgba(17,19,23,0.85)] backdrop-blur-md"
+              ? "bg-ink/95 text-cream shadow-[0_18px_40px_-24px_rgba(16,19,26,0.85)] backdrop-blur-md"
               : "bg-ink text-cream"
           }`}
         >
@@ -152,7 +152,7 @@ export function Nav() {
                 className="flex items-center justify-between rounded-xl px-3.5 py-3 text-[1.02rem] font-bold text-ink transition-colors hover:bg-cream-deep"
               >
                 <span>{l.label}</span>
-                <span className="font-sans tabular-nums text-[0.8125rem] text-ink/35">0{i + 1}</span>
+                <span className="font-sans tabular-nums text-[0.8125rem] text-ink/62">0{i + 1}</span>
               </Link>
             ))}
           </div>

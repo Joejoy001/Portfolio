@@ -43,25 +43,17 @@ export function Hero() {
   return (
     <section ref={heroRef} style={{ "--h": 1 } as React.CSSProperties}
       className="shell relative overflow-hidden pt-[5.75rem] sm:pt-24">
-      {/* drifting mesh + grid, the same five-layer idea as the motion reference */}
+      {/* unvibe rule 8: no gradient backgrounds, text, borders or glowing
+          blobs. The two drifting accent-orbs and their radial fills are gone;
+          the measurement grid stays because it draws 1px lines and a mask,
+          not a colour wash — it carries the "systems" idea rather than
+          decorating. No infinite motion is left in this layer. */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-20 overflow-hidden">
-        <motion.div
-          className="absolute left-1/2 top-[15rem] h-[38rem] w-[72rem] -translate-x-1/2 rounded-[50%] blur-[70px]"
-          style={{ background: "radial-gradient(closest-side, color-mix(in srgb, var(--accent-soft) 95%, white), transparent)" }}
-          animate={reduced ? undefined : { x: [-18, 18, -18], y: [0, -14, 0] }}
-          transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          className="absolute right-[6%] top-[6rem] h-[22rem] w-[22rem] rounded-full blur-[80px]"
-          style={{ background: "radial-gradient(closest-side, color-mix(in srgb, var(--accent) 22%, transparent), transparent)" }}
-          animate={reduced ? undefined : { x: [0, -26, 0], y: [0, 20, 0] }}
-          transition={{ duration: 28, repeat: Infinity, ease: "easeInOut" }}
-        />
         <div
           className="absolute inset-0"
           style={{
             backgroundImage:
-              "linear-gradient(to right, rgba(17,19,23,.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(17,19,23,.05) 1px, transparent 1px)",
+              "linear-gradient(to right, rgba(16,19,26,.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(16,19,26,.055) 1px, transparent 1px)",
             backgroundSize: "76px 76px",
             maskImage: "radial-gradient(66% 52% at 50% 30%, black, transparent 78%)",
             WebkitMaskImage: "radial-gradient(66% 52% at 50% 30%, black, transparent 78%)",
@@ -79,12 +71,14 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: ease.out }}
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white/85 px-4 py-1.5 shadow-sm backdrop-blur">
-            <span className="relative flex h-2 w-2">
-              <span className="pulse-dot absolute inset-0 rounded-full bg-[var(--accent)]" />
+          {/* unvibe rule 9: the endlessly pulsing "available" dot and the
+              waving hand are gone. A flat dot says the same thing and stays
+              still; the line itself already carries the status. */}
+          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white/85 px-4 py-1.5 shadow-sm">
+            <span className="flex h-2 w-2">
+              <span className="rounded-full bg-[var(--accent)]" />
             </span>
             <span className="text-[0.8125rem] font-bold tracking-tight text-ink">{hero.kicker}</span>
-            <span className="wave-hand inline-block text-[0.85rem]">👋</span>
           </span>
         </motion.div>
 
@@ -131,12 +125,12 @@ export function Hero() {
           </h1>
 
           <motion.p
-            className="eyebrow mt-5 text-ink/45"
+            className="eyebrow mt-5 text-ink/67"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1.1, ease: ease.out, delay: 0.9 }}
           >
-            {identity.role} <span className="mx-1.5 text-ink/35">/</span> {identity.role2}
+            {identity.role} <span className="mx-1.5 text-ink/62">/</span> {identity.role2}
           </motion.p>
         </div>
 
@@ -153,13 +147,13 @@ export function Hero() {
             <motion.figure
               whileHover={reduced || !canHover ? undefined : { rotate: 0, y: -4 }}
               transition={{ type: "spring", stiffness: 220, damping: 20 }}
-              className="relative mx-auto h-full max-w-[19.5rem] rounded-[1.4rem] border border-line bg-white/90 p-5 shadow-[0_28px_60px_-46px_rgba(17,19,23,.8)] backdrop-blur-sm sm:mx-0"
+              className="relative mx-auto h-full max-w-[19.5rem] rounded-[1.4rem] border border-line bg-white/90 p-5 shadow-[0_28px_60px_-46px_rgba(16,19,26,.8)] backdrop-blur-sm sm:mx-0"
             >
               <span className="absolute -left-[3px] top-6 h-9 w-[3px] rounded-full bg-[var(--accent)]" />
               <Quote size={22} className="accent-text" strokeWidth={2.6} />
               <blockquote className="mt-3 text-[0.845rem] leading-relaxed text-ink/75">{hero.quote}</blockquote>
               <figcaption className="mt-4 flex items-center gap-2 border-t border-line pt-3">
-                <span className="text-[0.8125rem] font-bold uppercase tracking-[0.12em] text-ink/45">{identity.name}</span>
+                <span className="text-[0.8125rem] font-bold uppercase tracking-[0.12em] text-ink/67">{identity.name}</span>
                 <span className="h-px flex-1 bg-line" />
                 <span className="h-1.5 w-1.5 rounded-full bg-mint" />
               </figcaption>
@@ -182,7 +176,7 @@ export function Hero() {
             <motion.div
               whileHover={reduced || !canHover ? undefined : { rotate: 0, y: -4 }}
               transition={{ type: "spring", stiffness: 220, damping: 20 }}
-              className="relative mx-auto h-full max-w-[17rem] rounded-[1.4rem] border border-line bg-white/90 p-5 text-right shadow-[0_28px_60px_-46px_rgba(17,19,23,.8)] backdrop-blur-sm sm:ml-auto"
+              className="relative mx-auto h-full max-w-[17rem] rounded-[1.4rem] border border-line bg-white/90 p-5 text-right shadow-[0_28px_60px_-46px_rgba(16,19,26,.8)] backdrop-blur-sm sm:ml-auto"
             >
               <div className="flex justify-end gap-1 text-[var(--accent)]">
                 {Array.from({ length: 5 }).map((_, i) => (
@@ -199,7 +193,7 @@ export function Hero() {
               <p className="display mt-2.5 text-[2.35rem] leading-none text-ink">
                 <Counter to={headline.to ?? 32} suffix={headline.suffix ?? "+"} decimals={headline.decimals ?? 0} />
               </p>
-              <p className="mt-1.5 text-[0.8125rem] font-bold uppercase tracking-[0.14em] text-ink/45">{headline.label}</p>
+              <p className="mt-1.5 text-[0.8125rem] font-bold uppercase tracking-[0.14em] text-ink/67">{headline.label}</p>
               <p className="mt-3.5 border-t border-line pt-3.5 text-[0.8rem] leading-relaxed text-muted">{hero.subhead}</p>
             </motion.div>
           </motion.div>
@@ -234,7 +228,7 @@ export function Hero() {
           animate={{ opacity: 1 }}
           transition={{ duration: 1.1, ease: ease.out, delay: 1.5 }}
         >
-          <span className="eyebrow text-ink/45">Find me on</span>
+          <span className="eyebrow text-ink/67">Find me on</span>
           {c.contact.links.map((l) => (
             <a
               key={l.label}
@@ -242,9 +236,9 @@ export function Hero() {
               target={l.href.startsWith("http") ? "_blank" : undefined}
               rel={l.href.startsWith("http") ? "noreferrer noopener" : undefined}
               title={l.kind === "email" ? identity.email : l.label}
-              className="group inline-flex items-center gap-1.5 text-[0.8125rem] font-bold text-ink/45 transition-colors hover:text-ink"
+              className="group inline-flex items-center gap-1.5 text-[0.8125rem] font-bold text-ink/67 transition-colors hover:text-ink"
             >
-              <span className="text-ink/35 transition-colors group-hover:text-[var(--accent)]">
+              <span className="text-ink/62 transition-colors group-hover:text-[var(--accent)]">
                 <BrandMark brand={l.kind as BrandKey} size={13} />
               </span>
               <span className="relative">

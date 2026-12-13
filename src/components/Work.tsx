@@ -24,10 +24,8 @@ export function WorkflowArt({ seed = 0, label = "workflow" }: { seed?: number; l
     }));
   }, [seed]);
 
-  const reduced = useReducedMotion();
-
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[radial-gradient(120%_100%_at_20%_0%,#1d2128,#0f1115)]">
+    <div className="relative h-full w-full overflow-hidden bg-ink-2">
       <div
         aria-hidden
         className="absolute inset-0 opacity-[0.55]"
@@ -52,12 +50,15 @@ export function WorkflowArt({ seed = 0, label = "workflow" }: { seed?: number; l
             cy={n.y}
             r={n.r / 3.2}
             fill={i % 4 === 0 ? "var(--accent-2)" : "rgba(255,255,255,.55)"}
-            animate={reduced ? undefined : { opacity: [0.45, 1, 0.45] }}
-            transition={{ duration: 3.2, repeat: Infinity, delay: i * 0.22, ease: "easeInOut" }}
+            /* rule 9: these pulsed forever. A constant opacity keeps the
+               diagram legible and stops the endless blinking. */
+            opacity={i % 4 === 0 ? 0.95 : 0.6}
           />
         ))}
       </svg>
-      <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(15,17,21,.85),transparent_55%)]" />
+      {/* rule 8 allows a flat scrim for text over an image, not a fade —
+          this is a solid band that only covers the label area */}
+      <div className="absolute inset-x-0 bottom-0 h-16 bg-ink/85" />
       <div className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 font-sans tabular-nums text-[0.8125rem] font-bold uppercase tracking-[0.14em] text-white/70 backdrop-blur">
         <Sparkles size={9} className="text-[var(--accent)]" />
         {label}
@@ -80,7 +81,7 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
       >
         <Link
           to={`/portfolio/${project.slug}`}
-          className="group flex h-full flex-col overflow-hidden rounded-[1.6rem] border border-line bg-white transition-colors duration-300 hover:border-ink/20 hover:shadow-[0_44px_80px_-56px_rgba(17,19,23,.8)]"
+          className="group flex h-full flex-col overflow-hidden rounded-[1.6rem] border border-line bg-white transition-colors duration-300 hover:border-ink/20 hover:shadow-[0_44px_80px_-56px_rgba(16,19,26,.8)]"
         >
           <div className="relative aspect-[16/10] overflow-hidden">
             <motion.div
@@ -90,7 +91,8 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
               transition={{ duration: 1.0, ease: ease.out }}
             >
               {src ? (
-                <img src={src} alt={project.title} loading="lazy" className="h-full w-full object-cover" />
+                /* width/height reserve the box so the card never jumps (rule: no CLS) */
+                <img src={src} alt={project.title} width={800} height={600} loading="lazy" decoding="async" className="h-full w-full object-cover" />
               ) : (
                 <WorkflowArt seed={index + 3} label={project.category} />
               )}
@@ -117,7 +119,7 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
             {/* result ribbon slides up */}
             <div className="absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-ink/95 to-ink/60 p-3 transition-transform duration-300 group-hover:translate-y-0">
               <p className="text-[0.8125rem] font-bold text-cream/90">
-                <span className="text-[var(--accent-2)]">Result · </span>
+                <span className="text-[var(--accent-2)]">Result: </span>
                 {project.result}
               </p>
             </div>
@@ -136,7 +138,7 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
             </div>
             <div className="mt-4 flex items-center justify-between border-t border-line pt-3.5">
               <p className="text-[0.8125rem] font-bold text-ink/60">
-                <span className="accent-text">Result · </span>
+                <span className="accent-text">Result: </span>
                 {project.result}
               </p>
             </div>
@@ -171,7 +173,7 @@ export function WorkSection() {
                     type="button"
                     onClick={() => setCat(c)}
                     className={`relative rounded-full px-4 py-2 text-[0.8125rem] font-bold transition-colors ${
-                      cat === c ? "text-cream" : "text-ink/55 hover:text-ink"
+                      cat === c ? "text-cream" : "text-ink/72 hover:text-ink"
                     }`}
                   >
                     {cat === c && (

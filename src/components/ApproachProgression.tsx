@@ -88,7 +88,7 @@ export function ApproachProgression({ steps }: { steps: ApproachStep[] }) {
                     >
                       <ArrowUpRight size={13} strokeWidth={3} className="transition-transform duration-300 group-hover:-rotate-45" />
                     </span>
-                    <span className="font-sans tabular-nums text-[0.8125rem] font-bold text-ink/35">{step.n}</span>
+                    <span className="font-sans tabular-nums text-[0.8125rem] font-bold text-ink/62">{step.n}</span>
                   </div>
                   <h3 className="display mt-4 text-[0.98rem] leading-snug text-ink">{step.title}</h3>
                   <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-muted">{step.desc}</p>
@@ -101,19 +101,19 @@ export function ApproachProgression({ steps }: { steps: ApproachStep[] }) {
 
       {/* ── the stage: follows whichever card has been dealt ───────────── */}
       <div className="mt-5">
-        <div className="relative overflow-hidden rounded-[1.4rem] border border-line bg-white p-6 shadow-[0_30px_70px_-60px_rgba(17,19,23,.6)] sm:p-7">
+        <div className="relative overflow-hidden rounded-[1.4rem] border border-line bg-white p-6 shadow-[0_30px_70px_-60px_rgba(16,19,26,.6)] sm:p-7">
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0 opacity-[0.5]"
             style={{
               backgroundImage:
-                "linear-gradient(to right, rgba(17,19,23,.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(17,19,23,.05) 1px, transparent 1px)",
+                "linear-gradient(to right, rgba(16,19,26,.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(16,19,26,.055) 1px, transparent 1px)",
               backgroundSize: "26px 26px",
             }}
           />
           <div className="relative">
             <div className="flex items-center justify-between">
-              <span className="eyebrow text-ink/40">Stage</span>
+              <span className="eyebrow text-ink/65">Stage</span>
               <span className="font-sans tabular-nums text-[0.8125rem] font-bold text-[var(--accent)]">
                 {steps[Math.max(0, Math.min(steps.length - 1, dealt - 1))].n} / {steps[steps.length - 1].n}
               </span>
@@ -125,7 +125,7 @@ export function ApproachProgression({ steps }: { steps: ApproachStep[] }) {
                 <motion.span
                   key={s.n}
                   className="h-[3px] flex-1 rounded-full"
-                  animate={{ backgroundColor: i < dealt ? "var(--accent)" : "rgba(17,19,23,.10)" }}
+                  animate={{ backgroundColor: i < dealt ? "var(--accent)" : "rgba(16,19,26,.10)" }}
                   transition={{ duration: 0.5, ease: ease.out }}
                 />
               ))}

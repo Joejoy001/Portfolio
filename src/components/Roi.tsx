@@ -94,7 +94,7 @@ export function Roi() {
                 <span className="grid h-9 w-9 place-items-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
                   <Calculator size={17} />
                 </span>
-                <p className="eyebrow text-ink/45">Your numbers</p>
+                <p className="eyebrow text-ink/67">Your numbers</p>
               </div>
               <div className="mt-6 grid gap-6">
                 <Slider
@@ -137,21 +137,21 @@ export function Roi() {
                 aria-hidden
                 className="absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[var(--accent)]/25 blur-3xl"
               />
-              <Eyebrow className="[&_.eyebrow]:text-cream/45">Your result</Eyebrow>
+              <Eyebrow className="[&_.eyebrow]:text-cream/55">Your result</Eyebrow>
 
               <div className="mt-6 grid gap-4">
                 <div className="rounded-2xl bg-white/6 p-5 ring-1 ring-white/10">
-                  <p className="flex items-center gap-1.5 eyebrow text-[0.8125rem] text-cream/45">
+                  <p className="flex items-center gap-1.5 eyebrow text-[0.8125rem] text-cream/55">
                     <Clock3 size={11} /> Hours lost per year
                   </p>
                   <p className="display mt-2 text-[2.6rem] leading-none text-cream">
                     <AnimatedMoney value={hoursYear} />
-                    <span className="ml-1 text-[1.2rem] text-cream/40">h</span>
+                    <span className="ml-1 text-[1.2rem] text-cream/65">h</span>
                   </p>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="rounded-2xl bg-white/6 p-5 ring-1 ring-white/10">
-                    <p className="eyebrow text-[0.8125rem] text-cream/45">Cost per month</p>
+                    <p className="eyebrow text-[0.8125rem] text-cream/55">Cost per month</p>
                     <p className="display mt-2 text-[1.6rem] leading-none text-cream"><AnimatedMoney value={costMonth} prefix="$" /></p>
                   </div>
                   <div className="rounded-2xl bg-[var(--accent)] p-5">

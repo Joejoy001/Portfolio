@@ -25,7 +25,7 @@ export function Ticker() {
         <motion.div
           className="flex w-max items-center"
           animate={reduced ? undefined : { x: ["0%", "-50%"] }}
-          transition={{ duration: Math.max(34, items.length * 2.6), ease: "linear", repeat: Infinity }}
+          transition={reduced ? { duration: 0 } : { duration: Math.max(34, items.length * 2.6), ease: "linear", repeat: Infinity }}
         >
           {row.map((t, i) => (
             <span key={`${t}-${i}`} className="flex items-center whitespace-nowrap">

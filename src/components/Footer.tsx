@@ -43,7 +43,7 @@ export function Footer() {
 
           {cols.map((col) => (
             <div key={col.title}>
-              <p className="eyebrow text-ink/40">{col.title}</p>
+              <p className="eyebrow text-ink/65">{col.title}</p>
               <ul className="mt-4 grid gap-2.5">
                 {col.links.map((l) => (
                   <li key={l.label}>
@@ -57,7 +57,7 @@ export function Footer() {
           ))}
 
           <div>
-            <p className="eyebrow text-ink/40">Get in touch</p>
+            <p className="eyebrow text-ink/65">Get in touch</p>
             <ul className="mt-4 grid gap-2.5">
               {contact.links.map((l) => (
                 <li key={l.label}>
@@ -67,13 +67,13 @@ export function Footer() {
                     rel={l.href.startsWith("http") ? "noreferrer noopener" : undefined}
                     className="group inline-flex items-center gap-2 text-[0.88rem] font-semibold text-ink/70 transition-colors hover:text-ink"
                   >
-                    <span className="text-ink/35 transition-colors group-hover:text-[var(--accent)]">
+                    <span className="text-ink/62 transition-colors group-hover:text-[var(--accent)]">
                       <BrandMark brand={l.kind as BrandKey} size={13} />
                     </span>
                     <span className="break-all">{l.kind === "email" ? identity.email : l.label}</span>
                     <ArrowUpRight
                       size={12}
-                      className="shrink-0 text-ink/25 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      className="shrink-0 text-ink/65 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                     />
                   </a>
                 </li>
@@ -94,7 +94,7 @@ export function Footer() {
             <Link
               to="/admin"
               aria-label="Admin panel"
-              className="flex items-center gap-1 text-[0.8125rem] font-semibold text-ink/30 transition-colors hover:text-ink/60"
+              className="flex items-center gap-1 text-[0.8125rem] font-semibold text-ink/60 transition-colors hover:text-ink/60"
             >
               <Lock size={11} />
               Admin

@@ -134,7 +134,7 @@ export function Admin() {
   }, []);
 
   useEffect(() => {
-    document.body.style.background = "#f7f4ed";
+    document.body.style.background = "var(--color-bg)";
     // a token from an earlier visit can be expired or point at a deleted
     // user, which makes every request fail with "invalid credentials".
     // Drop it once on mount and let the fresh session decide.
@@ -163,7 +163,7 @@ export function Admin() {
     return (
       <div className="grid min-h-screen place-items-center bg-cream px-4">
         <div className="w-full max-w-sm">
-          <div className="rounded-[1.75rem] border border-line bg-white p-7 shadow-[0_40px_80px_-60px_rgba(17,19,23,.7)]">
+          <div className="rounded-[1.75rem] border border-line bg-white p-7 shadow-[0_40px_80px_-60px_rgba(16,19,26,.7)]">
             <span className="grid h-11 w-11 place-items-center rounded-xl bg-ink text-cream">
               <Lock size={18} />
             </span>
@@ -247,7 +247,7 @@ export function Admin() {
             {supabaseMode ? (
               <div className="mt-5 rounded-xl bg-cream-deep/70 p-3">
                 <p className="text-[0.72rem] font-bold text-ink/60">Owner sign-in</p>
-                <p className="mt-1 text-[0.68rem] leading-relaxed text-ink/40">
+                <p className="mt-1 text-[0.68rem] leading-relaxed text-ink/65">
                   Use the email and password for the site owner account. Forgot it? Send yourself a reset link.
                 </p>
                 <button
@@ -267,13 +267,13 @@ export function Admin() {
                 <p className="text-[0.72rem] font-bold text-ink/60">
                   Demo password: <span className="font-mono text-ink">{DEMO_PASSWORD}</span>
                 </p>
-                <p className="mt-1 text-[0.68rem] leading-relaxed text-ink/40">
+                <p className="mt-1 text-[0.68rem] leading-relaxed text-ink/65">
                   Add Supabase keys to switch this to a real, secure admin login.
                 </p>
               </div>
             )}
           </div>
-          <Link to="/" className="mt-4 flex items-center justify-center gap-1.5 text-[0.8rem] font-bold text-ink/50 hover:text-ink">
+          <Link to="/" className="mt-4 flex items-center justify-center gap-1.5 text-[0.8rem] font-bold text-ink/70 hover:text-ink">
             ← Back to site
           </Link>
         </div>
@@ -318,7 +318,7 @@ export function Admin() {
             </span>
             <div className="leading-tight">
               <p className="text-[0.86rem] font-extrabold text-ink">Site Studio</p>
-              <p className="text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-ink/35">
+              <p className="text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-ink/62">
                 {content.identity.name}
               </p>
             </div>
@@ -326,7 +326,7 @@ export function Admin() {
 
           <div className="ml-auto flex items-center gap-2">
             {adminEmail && (
-              <span className="hidden max-w-[10rem] truncate rounded-full bg-white px-2.5 py-1 font-mono text-[0.62rem] text-ink/45 md:inline-block">
+              <span className="hidden max-w-[10rem] truncate rounded-full bg-white px-2.5 py-1 font-mono text-[0.62rem] text-ink/67 md:inline-block">
                 {adminEmail}
               </span>
             )}
@@ -353,7 +353,7 @@ export function Admin() {
                 if (supabaseMode) await signOutAdmin();
                 setAuthed(false);
               }}
-              className="grid h-8 w-8 place-items-center rounded-full text-ink/35 hover:bg-white hover:text-ink"
+              className="grid h-8 w-8 place-items-center rounded-full text-ink/62 hover:bg-white hover:text-ink"
               aria-label="Sign out"
             >
               <LogOut size={15} />
@@ -399,14 +399,14 @@ export function Admin() {
                     : "text-ink/60 hover:bg-white hover:text-ink"
                 }`}
               >
-                <span className={tab === t.id ? "text-[var(--accent-2)]" : "text-ink/30"}>{t.icon}</span>
+                <span className={tab === t.id ? "text-[var(--accent-2)]" : "text-ink/60"}>{t.icon}</span>
                 {t.label}
               </button>
             ))}
             <div className="mt-3 border-t border-line pt-3">
               <Link
                 to="/"
-                className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[0.84rem] font-bold text-ink/50 hover:bg-white hover:text-ink"
+                className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[0.84rem] font-bold text-ink/70 hover:bg-white hover:text-ink"
               >
                 <ExternalLink size={16} /> Open live site
               </Link>
@@ -506,7 +506,7 @@ function Overview({
         <div aria-hidden className="absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[var(--accent)]/30 blur-3xl" />
         <div className="relative flex flex-wrap items-start justify-between gap-6">
           <div>
-            <p className="eyebrow text-cream/45">Welcome back</p>
+            <p className="eyebrow text-cream/55">Welcome back</p>
             <h1 className="display mt-2 text-[1.9rem] text-cream sm:text-[2.4rem]">Your site, under control.</h1>
             <p className="mt-2 max-w-md text-[0.9rem] leading-relaxed text-cream/60">
               Edit copy, swap photos, add projects and publish — every change previews instantly on the live site.
@@ -529,10 +529,10 @@ function Overview({
             </div>
           </div>
           <div className="rounded-2xl bg-white/8 p-4 ring-1 ring-white/10">
-            <p className="eyebrow text-[0.58rem] text-cream/45">Site readiness</p>
+            <p className="eyebrow text-[0.58rem] text-cream/55">Site readiness</p>
             <p className="display mt-1 text-[2.4rem] leading-none text-cream">
               {score}
-              <span className="text-[1.2rem] text-cream/40">%</span>
+              <span className="text-[1.2rem] text-cream/65">%</span>
             </p>
             <div className="mt-2 h-1.5 w-36 overflow-hidden rounded-full bg-white/15">
               <div className="h-full rounded-full bg-[var(--accent)]" style={{ width: `${score}%` }} />
@@ -550,7 +550,7 @@ function Overview({
           { icon: <ImageIcon size={16} />, label: "Images uploaded", value: imageCount },
         ].map((m) => (
           <div key={m.label} className="rounded-2xl border border-line bg-white p-4">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-cream-deep text-ink/50">{m.icon}</span>
+            <span className="grid h-8 w-8 place-items-center rounded-lg bg-cream-deep text-ink/70">{m.icon}</span>
             <p className="display mt-3 text-[1.7rem] leading-none text-ink">{m.value}</p>
             <p className="mt-1 text-[0.74rem] font-bold text-muted">{m.label}</p>
           </div>
@@ -575,10 +575,10 @@ function Overview({
                 >
                   {c.done && <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4"><path d="M20 6L9 17l-5-5" strokeLinecap="round" strokeLinejoin="round" /></svg>}
                 </span>
-                <span className={`flex-1 text-[0.84rem] font-bold ${c.done ? "text-ink/40 line-through" : "text-ink"}`}>
+                <span className={`flex-1 text-[0.84rem] font-bold ${c.done ? "text-ink/65 line-through" : "text-ink"}`}>
                   {c.label}
                 </span>
-                <Plus size={13} className="text-ink/20" />
+                <Plus size={13} className="text-ink/60" />
               </button>
             ))}
           </div>
@@ -596,7 +596,7 @@ function Overview({
                       title={`${d.n} events`}
                     />
                   </div>
-                  <span className="font-mono text-[0.58rem] text-ink/35">
+                  <span className="font-mono text-[0.58rem] text-ink/62">
                     {new Date(d.key).toLocaleDateString("en", { weekday: "short" }).slice(0, 2)}
                   </span>
                 </div>
@@ -615,7 +615,7 @@ function Overview({
                   <div key={i} className="rounded-xl border border-line p-3">
                     <div className="flex items-center justify-between gap-2">
                       <p className="text-[0.82rem] font-extrabold text-ink">{l.name}</p>
-                      <span className="font-mono text-[0.62rem] text-ink/35">
+                      <span className="font-mono text-[0.62rem] text-ink/62">
                         {new Date(l.at).toLocaleDateString()}
                       </span>
                     </div>
@@ -813,7 +813,7 @@ function AboutEditor() {
               <button
                 type="button"
                 onClick={() => update((d) => void d.approach.splice(i, 1))}
-                className="mb-1 grid h-8 w-8 place-items-center rounded-lg text-ink/30 hover:bg-red-50 hover:text-red-600"
+                className="mb-1 grid h-8 w-8 place-items-center rounded-lg text-ink/60 hover:bg-red-50 hover:text-red-600"
                 aria-label="Remove step"
               >
                 <Trash2 size={14} />
@@ -846,7 +846,7 @@ function AboutEditor() {
                 <button
                   type="button"
                   onClick={() => update((d) => void d.toolStack.splice(gi, 1))}
-                  className="mb-1 grid h-8 w-8 place-items-center rounded-lg text-ink/30 hover:bg-red-50 hover:text-red-600"
+                  className="mb-1 grid h-8 w-8 place-items-center rounded-lg text-ink/60 hover:bg-red-50 hover:text-red-600"
                   aria-label="Remove group"
                 >
                   <Trash2 size={14} />
@@ -865,7 +865,7 @@ function AboutEditor() {
                   }
                 />
               </Field>
-              <p className="mt-1.5 font-mono text-[0.64rem] text-ink/30">{group.items.length} tools</p>
+              <p className="mt-1.5 font-mono text-[0.64rem] text-ink/60">{group.items.length} tools</p>
             </div>
           ))}
         </div>
@@ -896,7 +896,7 @@ function AboutEditor() {
               <button
                 type="button"
                 onClick={() => update((d) => void d.stats.splice(i, 1))}
-                className="mb-1 grid h-8 w-8 place-items-center rounded-lg text-ink/30 hover:bg-red-50 hover:text-red-600"
+                className="mb-1 grid h-8 w-8 place-items-center rounded-lg text-ink/60 hover:bg-red-50 hover:text-red-600"
                 aria-label="Remove stat"
               >
                 <Trash2 size={14} />
@@ -915,7 +915,7 @@ function AboutEditor() {
                 type="button"
                 onClick={() => update((d) => void d.ticker.splice(i, 1))}
                 aria-label={`Remove ${t}`}
-                className="text-ink/30 hover:text-red-600"
+                className="text-ink/60 hover:text-red-600"
               >
                 <X size={12} />
               </button>
@@ -1049,7 +1049,7 @@ function ServicesEditor() {
             } satisfies Service),
           )
         }
-        className="inline-flex items-center justify-center gap-2 rounded-2xl border border-dashed border-ink/20 py-4 text-[0.86rem] font-bold text-ink/50 hover:border-ink/40 hover:text-ink"
+        className="inline-flex items-center justify-center gap-2 rounded-2xl border border-dashed border-ink/20 py-4 text-[0.86rem] font-bold text-ink/70 hover:border-ink/40 hover:text-ink"
       >
         <Plus size={15} /> Add a service
       </button>
@@ -1065,7 +1065,7 @@ function ServicesEditor() {
                 <button
                   type="button"
                   onClick={() => update((c) => void c.deliverables.items.splice(i, 1))}
-                  className="mt-6 grid h-8 w-8 place-items-center rounded-lg text-ink/30 hover:bg-red-50 hover:text-red-600"
+                  className="mt-6 grid h-8 w-8 place-items-center rounded-lg text-ink/60 hover:bg-red-50 hover:text-red-600"
                   aria-label="Delete card"
                 >
                   <Trash2 size={14} />
@@ -1218,7 +1218,7 @@ function ProjectsEditor() {
             } satisfies Project),
           )
         }
-        className="inline-flex items-center justify-center gap-2 rounded-2xl border border-dashed border-ink/20 py-4 text-[0.86rem] font-bold text-ink/50 hover:border-ink/40 hover:text-ink"
+        className="inline-flex items-center justify-center gap-2 rounded-2xl border border-dashed border-ink/20 py-4 text-[0.86rem] font-bold text-ink/70 hover:border-ink/40 hover:text-ink"
       >
         <Plus size={15} /> Add a project
       </button>
@@ -1288,7 +1288,7 @@ function TestimonialsEditor() {
             }),
           )
         }
-        className="inline-flex items-center justify-center gap-2 rounded-2xl border border-dashed border-ink/20 py-4 text-[0.86rem] font-bold text-ink/50 hover:border-ink/40 hover:text-ink"
+        className="inline-flex items-center justify-center gap-2 rounded-2xl border border-dashed border-ink/20 py-4 text-[0.86rem] font-bold text-ink/70 hover:border-ink/40 hover:text-ink"
       >
         <Plus size={15} /> Add a testimonial
       </button>
@@ -1342,7 +1342,7 @@ function ContactEditor() {
               <button
                 type="button"
                 onClick={() => update((d) => void d.contact.links.splice(i, 1))}
-                className="mt-6 grid h-9 w-9 place-items-center rounded-lg text-ink/30 hover:bg-red-50 hover:text-red-600"
+                className="mt-6 grid h-9 w-9 place-items-center rounded-lg text-ink/60 hover:bg-red-50 hover:text-red-600"
                 aria-label="Remove link"
               >
                 <Trash2 size={14} />
@@ -1422,7 +1422,7 @@ function SeoEditor() {
       <Card title="Preview">
         <div className="rounded-xl border border-line p-4">
           <div className="flex items-center gap-2">
-            <span className="grid h-6 w-6 place-items-center rounded-full bg-cream-deep text-[0.6rem] font-black text-ink/50">
+            <span className="grid h-6 w-6 place-items-center rounded-full bg-cream-deep text-[0.6rem] font-black text-ink/70">
               {content.identity.monogram}
             </span>
             <div className="leading-tight">
@@ -1441,7 +1441,7 @@ function SeoEditor() {
 /* ================================== theme ================================= */
 
 const PALETTES = [
-  { name: "Ember", accent: "#f4570d", soft: "#ffe9db" },
+  { name: "Teal", accent: "#0e6f66", soft: "#dcefeb" },
   { name: "Cobalt", accent: "#2f5ceb", soft: "#e4ebfd" },
   { name: "Forest", accent: "#0f8a63", soft: "#dcf3ea" },
   { name: "Plum", accent: "#8b2fd6", soft: "#f1e3ff" },
@@ -1743,7 +1743,7 @@ function InboxPanel({ onJump }: { onJump: (t: Tab) => void }) {
                   type="button"
                   onClick={() => setFilter(f)}
                   className={`rounded-full px-3 py-1.5 text-[0.75rem] font-bold capitalize transition-colors ${
-                    filter === f ? "bg-ink text-cream" : "text-ink/50"
+                    filter === f ? "bg-ink text-cream" : "text-ink/70"
                   }`}
                 >
                   {f}
@@ -1770,7 +1770,7 @@ function InboxPanel({ onJump }: { onJump: (t: Tab) => void }) {
         <Card className="p-10 text-center text-[0.88rem] text-muted">Loading enquiries…</Card>
       ) : shown.length === 0 ? (
         <Card className="p-10 text-center">
-          <Mail size={22} className="mx-auto text-ink/25" />
+          <Mail size={22} className="mx-auto text-ink/65" />
           <p className="mt-3 text-[0.9rem] font-bold text-ink">{filter === "unread" ? "Nothing unread" : "No enquiries yet"}</p>
           <p className="mt-1 text-[0.82rem] text-muted">
             {filter === "unread" ? "You are all caught up." : "Submissions from the contact page will appear here."}
@@ -1782,13 +1782,13 @@ function InboxPanel({ onJump }: { onJump: (t: Tab) => void }) {
             <Card key={row.id} className={`p-4 transition-colors ${row.read ? "" : "border-[var(--accent)]/35 bg-[var(--accent-soft)]/25"}`}>
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  {row.read ? <MailOpen size={14} className="text-ink/30" /> : <Mail size={14} className="accent-text" />}
+                  {row.read ? <MailOpen size={14} className="text-ink/60" /> : <Mail size={14} className="accent-text" />}
                   <span className="text-[0.9rem] font-bold text-ink">{row.name}</span>
                   <a href={`mailto:${row.email}`} className="text-[0.8rem] text-muted hover:text-ink hover:underline">
                     {row.email}
                   </a>
                 </div>
-                <span className="font-mono text-[0.66rem] text-ink/35">
+                <span className="font-mono text-[0.66rem] text-ink/62">
                   {new Date(row.created_at).toLocaleString("en-GB", {
                     day: "2-digit",
                     month: "short",
@@ -1828,7 +1828,7 @@ function InboxPanel({ onJump }: { onJump: (t: Tab) => void }) {
                 <button
                   type="button"
                   onClick={() => void remove(row.id)}
-                  className="ml-auto grid h-7 w-7 place-items-center rounded-full text-ink/30 transition-colors hover:bg-red-50 hover:text-red-600"
+                  className="ml-auto grid h-7 w-7 place-items-center rounded-full text-ink/60 transition-colors hover:bg-red-50 hover:text-red-600"
                   aria-label="Delete enquiry"
                 >
                   <Trash2 size={13} />

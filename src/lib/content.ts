@@ -448,8 +448,8 @@ export const defaultContent: SiteContent = {
       "AI automation, n8n, workflow automation, AI agents, CRM automation, lead qualification, WhatsApp automation, Supabase",
   },
   theme: {
-    accent: "#2f5ceb",
-    accentSoft: "#e4ebfd",
+    accent: "#0e6f66",
+    accentSoft: "#dcefeb",
     radius: "1.75rem",
     grain: true,
     heroLayout: "centered",

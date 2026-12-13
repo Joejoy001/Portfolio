@@ -216,12 +216,12 @@ export function ImagePicker({
                 {busy ? (
                   <Loader2 size={20} className="mx-auto animate-spin text-[var(--accent)]" />
                 ) : (
-                  <ImagePlus size={20} className="mx-auto text-ink/25" />
+                  <ImagePlus size={20} className="mx-auto text-ink/65" />
                 )}
-                <span className="mt-2 block text-[0.78rem] font-bold text-ink/50">
+                <span className="mt-2 block text-[0.78rem] font-bold text-ink/70">
                   {busy ? "Optimising…" : placeholder}
                 </span>
-                <span className="mt-0.5 block text-[0.68rem] text-ink/35">Drop a file or click</span>
+                <span className="mt-0.5 block text-[0.68rem] text-ink/62">Drop a file or click</span>
               </span>
             </button>
           )}
@@ -257,7 +257,7 @@ export function ImagePicker({
             <button
               type="button"
               onClick={() => onChange("")}
-              className="text-[0.74rem] font-bold text-ink/40 hover:text-ink"
+              className="text-[0.74rem] font-bold text-ink/65 hover:text-ink"
             >
               Clear image
             </button>
@@ -318,7 +318,7 @@ export function SaveBadge({ at }: { at: number | null }) {
   const secs = Math.floor((Date.now() - at) / 1000) + tick * 0;
   const text = secs < 6 ? "Saved just now" : `Saved ${Math.floor(secs / 60) || 1} min ago`;
   return (
-    <span className="inline-flex items-center gap-1.5 text-[0.74rem] font-bold text-ink/45">
+    <span className="inline-flex items-center gap-1.5 text-[0.74rem] font-bold text-ink/67">
       <Check size={13} className="text-mint" /> {text}
     </span>
   );
@@ -357,7 +357,7 @@ export function Accordion({
         </span>
         <ChevronDown
           size={17}
-          className={`shrink-0 text-ink/35 transition-transform ${open ? "rotate-180" : ""}`}
+          className={`shrink-0 text-ink/62 transition-transform ${open ? "rotate-180" : ""}`}
         />
       </button>
       <div className={`grid transition-all duration-300 ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>

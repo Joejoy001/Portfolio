@@ -81,7 +81,7 @@ export function CopyEditor() {
       <Card
         title="Every word in one place"
         desc="The full copy deck. Use the sections on the left for images and lists."
-        action={<Type size={18} className="text-ink/25" />}
+        action={<Type size={18} className="text-ink/65" />}
       >
         <div className="grid gap-6">
           {GROUPS.map((g) => (

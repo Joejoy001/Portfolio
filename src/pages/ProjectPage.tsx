@@ -28,7 +28,7 @@ function Block({
           <span className="grid h-10 w-10 place-items-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
             {icon}
           </span>
-          <p className="eyebrow mt-3 text-ink/40">{kicker}</p>
+          <p className="eyebrow mt-3 text-ink/65">{kicker}</p>
           <h2 className="display mt-1 text-[1.15rem] text-ink">{title}</h2>
         </div>
         <div className="text-[0.98rem] leading-relaxed text-ink/75">{children}</div>
@@ -59,7 +59,7 @@ export function ProjectPage({ slug }: { slug: string }) {
         <div className="container-x py-10 md:py-14">
           <Link
             to="/portfolio"
-            className="inline-flex items-center gap-1.5 text-[0.8rem] font-bold text-ink/50 transition-colors hover:text-ink"
+            className="inline-flex items-center gap-1.5 text-[0.8rem] font-bold text-ink/70 transition-colors hover:text-ink"
           >
             <ArrowLeft size={14} strokeWidth={2.8} />
             All Projects
@@ -75,23 +75,23 @@ export function ProjectPage({ slug }: { slug: string }) {
 
               <div className="mt-7 grid max-w-lg gap-3 sm:grid-cols-2">
                 <div className="rounded-2xl border border-line bg-white p-4">
-                  <p className="eyebrow text-[0.8125rem] text-ink/40">Category</p>
+                  <p className="eyebrow text-[0.8125rem] text-ink/65">Category</p>
                   <p className="mt-1.5 text-[0.82rem] font-semibold leading-snug text-ink/80">
-                    {project.category} · {project.tools.length} tools
+                    {project.category}, {project.tools.length} tools
                   </p>
                 </div>
                 <div className="rounded-2xl bg-ink p-4 text-cream">
-                  <p className="eyebrow text-[0.8125rem] text-cream/40">The result</p>
+                  <p className="eyebrow text-[0.8125rem] text-cream/65">The result</p>
                   <p className="mt-1.5 text-[0.82rem] font-semibold leading-snug">{project.result}</p>
                 </div>
               </div>
             </Rise>
 
             <Rise delay={0.08}>
-              <div className="overflow-hidden rounded-[1.5rem] border border-line bg-ink shadow-[0_40px_80px_-50px_rgba(17,19,23,.9)]">
+              <div className="overflow-hidden rounded-[1.5rem] border border-line bg-ink shadow-[0_40px_80px_-50px_rgba(16,19,26,.9)]">
                 <div className="aspect-[16/11]">
                   {heroSrc ? (
-                    <img src={heroSrc} alt={project.title} className="h-full w-full object-cover" />
+                    <img src={heroSrc} alt={project.title} width={1200} height={800} loading="eager" decoding="async" className="h-full w-full object-cover" />
                   ) : (
                     <WorkflowArt seed={index + 5} label={project.category} />
                   )}
@@ -165,7 +165,7 @@ export function ProjectPage({ slug }: { slug: string }) {
             className="group mt-6 flex items-center justify-between gap-4 rounded-2xl border border-line bg-white p-5 transition-colors hover:border-ink/25"
           >
             <div>
-              <p className="eyebrow text-ink/35">Next project</p>
+              <p className="eyebrow text-ink/62">Next project</p>
               <p className="display mt-1 text-[1.1rem] text-ink">{next.title}</p>
             </div>
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-cream-deep text-ink transition-transform group-hover:translate-x-1">
@@ -173,7 +173,7 @@ export function ProjectPage({ slug }: { slug: string }) {
             </span>
           </Link>
 
-          <p className="mt-6 text-center text-[0.8125rem] text-muted">{work.eyebrow} · {work.intro}</p>
+          <p className="mt-6 text-center text-[0.8125rem] text-muted">{work.intro}</p>
         </div>
       </section>
     </article>

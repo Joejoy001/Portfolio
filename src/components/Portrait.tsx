@@ -42,6 +42,7 @@ export function Portrait({ content, className = "", size = "hero" }: Props) {
           <img
             src={imgSrc}
             alt={identity.name}
+            width={44} height={44} decoding="async"
             className="h-full w-full scale-[1.35] object-cover object-[50%_18%]"
             onError={() => setFailed(true)}
           />
@@ -63,7 +64,7 @@ export function Portrait({ content, className = "", size = "hero" }: Props) {
       >
         {/* framed like the About portrait: contained card, hairline ring, no
             floating cut-out — the two pages now treat the photo the same way */}
-        <div className="relative overflow-hidden rounded-[1.4rem] bg-cream-deep ring-1 ring-line shadow-[0_30px_70px_-52px_rgba(17,19,23,.55)]">
+        <div className="relative overflow-hidden rounded-[1.4rem] bg-cream-deep ring-1 ring-line shadow-[0_30px_70px_-52px_rgba(16,19,26,.55)]">
           {hasImage ? (
             <motion.img
               src={imgSrc}
@@ -94,7 +95,7 @@ export function Portrait({ content, className = "", size = "hero" }: Props) {
           className="absolute inset-x-3 bottom-3 flex justify-center"
         >
           <div className="w-full rounded-xl bg-ink/92 px-4 py-2.5 text-center text-cream ring-1 ring-white/15 backdrop-blur-md">
-            <p className="eyebrow text-[0.8125rem] text-cream/45">Currently</p>
+            <p className="eyebrow text-[0.8125rem] text-cream/55">Currently</p>
             <p className="mt-0.5 text-[0.8125rem] font-bold leading-snug">{content.hero.currently}</p>
           </div>
         </motion.div>
@@ -102,11 +103,11 @@ export function Portrait({ content, className = "", size = "hero" }: Props) {
 
       {/* same detail row the About portrait carries, so the pages agree */}
       <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5">
-        <span className="inline-flex items-center gap-1.5 text-[0.8125rem] font-bold text-ink/55">
+        <span className="inline-flex items-center gap-1.5 text-[0.8125rem] font-bold text-ink/72">
           <MapPin size={12} className="accent-text" />
           {identity.location}
         </span>
-        <span className="inline-flex items-center gap-1.5 text-[0.8125rem] font-bold text-ink/55">
+        <span className="inline-flex items-center gap-1.5 text-[0.8125rem] font-bold text-ink/72">
           <BadgeCheck size={12} className="accent-text" />
           {identity.availability}
         </span>

@@ -47,20 +47,21 @@ export function AboutPage() {
                 <img
                   src={portrait}
                   alt={`${identity.name}, ${identity.role}`}
+                  width={800} height={1120} decoding="async"
                   className="aspect-[4/5.6] w-full object-cover object-[50%_18%]"
                 />
               ) : (
                 <div className="grid aspect-[4/5.6] w-full place-items-center">
-                  <span className="display text-[5rem] text-ink/15">{identity.monogram}</span>
+                  <span aria-hidden className="display text-[5rem] text-ink/60">{identity.monogram}</span>
                 </div>
               )}
             </div>
             <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5">
-              <span className="inline-flex items-center gap-1.5 text-[0.8125rem] font-bold text-ink/55">
+              <span className="inline-flex items-center gap-1.5 text-[0.8125rem] font-bold text-ink/72">
                 <MapPin size={12} className="accent-text" />
                 {identity.location}
               </span>
-              <span className="inline-flex items-center gap-1.5 text-[0.8125rem] font-bold text-ink/55">
+              <span className="inline-flex items-center gap-1.5 text-[0.8125rem] font-bold text-ink/72">
                 <BadgeCheck size={12} className="accent-text" />
                 {identity.availability}
               </span>
@@ -162,7 +163,7 @@ export function AboutPage() {
                 transition={{ duration: 0.85, ease: ease.out, delay: gi * 0.09 }}
                 className="rounded-xl border border-line bg-white p-4"
               >
-                <p className="text-[0.8125rem] font-bold uppercase tracking-[0.13em] text-ink/40">{group.group}</p>
+                <p className="text-[0.8125rem] font-bold uppercase tracking-[0.13em] text-ink/65">{group.group}</p>
                 <ul className="mt-3 space-y-1.5">
                   {group.items.map((t, i) => (
                     <motion.li

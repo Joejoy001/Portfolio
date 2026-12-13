@@ -192,7 +192,7 @@ export function Tilt({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
-  const [style, setStyle] = useState({ rx: 0, ry: 0, gx: 50, gy: 50 });
+  const [style, setStyle] = useState({ rx: 0, ry: 0 });
 
   if (!reduced) {
     return (
@@ -209,11 +209,9 @@ export function Tilt({
           setStyle({
             rx: (0.5 - py) * max * 2,
             ry: (px - 0.5) * max * 2,
-            gx: px * 100,
-            gy: py * 100,
           });
         }}
-        onPointerLeave={() => setStyle({ rx: 0, ry: 0, gx: 50, gy: 50 })}
+        onPointerLeave={() => setStyle({ rx: 0, ry: 0 })}
       >
         <motion.div
           animate={{ rotateX: style.rx, rotateY: style.ry }}
@@ -222,11 +220,14 @@ export function Tilt({
           className="relative h-full"
         >
           {children}
+          {/* unvibe rule 8: was a radial "cursor spotlight" gradient. Now a
+              flat, barely-there wash that still answers the pointer without
+              a glow. Opacity stays low enough to keep text contrast intact. */}
           <motion.span
             aria-hidden
             className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 hover:opacity-100"
             style={{
-              background: `radial-gradient(220px circle at ${style.gx}% ${style.gy}%, rgba(255,255,255,.16), transparent 65%)`,
+              background: "rgba(255,255,255,.045)",
             }}
           />
         </motion.div>
@@ -311,30 +312,5 @@ export function Marquee({
 
 /* --------------------------- breathing / float ---------------------------- */
 
-export function Float({
-  children,
-  className = "",
-  amount = 8,
-  duration = 7,
-  delay = 0,
-}: {
-  children: ReactNode;
-  className?: string;
-  amount?: number;
-  duration?: number;
-  delay?: number;
-}) {
-  const reduced = useReducedMotion();
-  if (reduced) return <div className={className}>{children}</div>;
-  return (
-    <motion.div
-      className={className}
-      animate={{ y: [0, -amount, 0] }}
-      transition={{ duration, repeat: Infinity, ease: "easeInOut", delay }}
-    >
-      {children}
-    </motion.div>
-  );
-}
 
 export { motion, useReducedMotion, ease, dur };

@@ -34,8 +34,8 @@ export function MediaEditor() {
       >
         {rows.length === 0 ? (
           <div className="grid place-items-center rounded-xl border border-dashed border-line py-14 text-center">
-            <ImageOff size={22} className="text-ink/20" />
-            <p className="mt-2 text-[0.84rem] font-bold text-ink/45">No images uploaded yet</p>
+            <ImageOff size={22} className="text-ink/60" />
+            <p className="mt-2 text-[0.84rem] font-bold text-ink/67">No images uploaded yet</p>
             <p className="mt-1 max-w-xs text-[0.76rem] text-muted">
               Add photos from Home &amp; Hero, Projects or SEO &amp; Sharing.
             </p>
@@ -48,7 +48,7 @@ export function MediaEditor() {
                   <img src={r.dataUrl} alt="" className="h-full w-full object-cover" />
                 </div>
                 <figcaption className="p-3">
-                  <p className="truncate font-mono text-[0.62rem] text-ink/35">{r.ref}</p>
+                  <p className="truncate font-mono text-[0.62rem] text-ink/62">{r.ref}</p>
                   <p className="mt-1 text-[0.72rem] font-bold text-ink/60">
                     {r.used.length ? `Used in: ${r.used.join(", ")}` : "Not used yet"}
                   </p>
@@ -60,7 +60,7 @@ export function MediaEditor() {
                         setCopied(r.ref);
                         setTimeout(() => setCopied(""), 1500);
                       }}
-                      className="inline-flex items-center gap-1 text-[0.7rem] font-bold text-ink/45 hover:text-ink"
+                      className="inline-flex items-center gap-1 text-[0.7rem] font-bold text-ink/67 hover:text-ink"
                     >
                       <Copy size={11} /> {copied === r.ref ? "Copied" : "Copy ref"}
                     </button>

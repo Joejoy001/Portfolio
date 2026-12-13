@@ -49,6 +49,9 @@ export function PointerGlow({ className = "", radius = 340 }: { className?: stri
 
   return (
     <div ref={ref} aria-hidden className={`pointer-events-none absolute inset-0 -z-10 ${className}`}>
+      {/* unvibe rule 8: this was a soft accent glow-blob. It is now a flat
+          tinted disc at low opacity — same "the page notices the cursor"
+          cue, no gradient and no blur. */}
       <motion.div
         className="absolute rounded-full"
         style={{
@@ -56,7 +59,7 @@ export function PointerGlow({ className = "", radius = 340 }: { className?: stri
           height: radius,
           left: p.x - radius / 2,
           top: p.y - radius / 2,
-          background: "radial-gradient(circle, color-mix(in srgb, var(--accent) 20%, transparent), transparent 68%)",
+          background: "color-mix(in srgb, var(--accent) 7%, transparent)",
         }}
         animate={{ opacity: p.on ? 1 : 0, scale: p.on ? 1 : 0.7 }}
         transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}

@@ -95,7 +95,7 @@ export function Button({
   disabled,
 }: BtnProps) {
   const base =
-    "group inline-flex items-center justify-center gap-2 rounded-full font-bold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent disabled:opacity-50";
+    "group inline-flex items-center justify-center gap-2 rounded-full font-bold transition-[transform,background-color,border-color,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent disabled:opacity-50";
   const sizes = {
     md: "px-5 py-2.5 text-[0.92rem]",
     lg: "px-6 py-3.5 text-[0.98rem]",
@@ -141,8 +141,7 @@ export function Button({
 export function Eyebrow({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <div className={`flex items-center gap-2.5 ${className}`}>
-      <span className="h-[7px] w-[7px] rounded-full bg-[var(--accent)]" />
-      <span className="eyebrow text-ink/55">{children}</span>
+      <span className="eyebrow text-muted">{children}</span>
     </div>
   );
 }

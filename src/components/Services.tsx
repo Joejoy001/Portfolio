@@ -37,7 +37,7 @@ export function Services() {
                   transition={{ type: "spring", stiffness: 260, damping: 22 }}
                   className={`group relative flex h-full w-full flex-col overflow-hidden rounded-[1.5rem] border p-6 text-left transition-colors duration-300 ${
                     active
-                      ? "border-ink bg-ink text-cream shadow-[0_40px_80px_-56px_rgba(17,19,23,.9)]"
+                      ? "border-ink bg-ink text-cream shadow-[0_40px_80px_-56px_rgba(16,19,26,.9)]"
                       : "border-line bg-white hover:border-ink/25"
                   }`}
                 >
@@ -63,7 +63,7 @@ export function Services() {
                     >
                       <Icon name={s.icon} size={21} />
                     </motion.span>
-                    <span className={`font-sans tabular-nums text-[0.8125rem] font-bold tracking-[0.18em] ${active ? "text-[var(--accent-2)]" : "text-ink/30"}`}>
+                    <span className={`font-sans tabular-nums text-[0.8125rem] font-bold tracking-[0.18em] ${active ? "text-[var(--accent-2)]" : "text-ink/60"}`}>
                       {s.n}
                     </span>
                   </div>
@@ -84,13 +84,13 @@ export function Services() {
                   >
                     <div className="mt-5 grid gap-3 border-t border-white/12 pt-4">
                       <div>
-                        <p className="eyebrow flex items-center gap-1.5 text-[0.8125rem] text-cream/40">
+                        <p className="eyebrow flex items-center gap-1.5 text-[0.8125rem] text-cream/65">
                           <Target size={10} /> Who it's for
                         </p>
                         <p className="mt-1 text-[0.8rem] font-semibold leading-snug text-cream/85">{s.who}</p>
                       </div>
                       <div>
-                        <p className="eyebrow flex items-center gap-1.5 text-[0.8125rem] text-cream/40">
+                        <p className="eyebrow flex items-center gap-1.5 text-[0.8125rem] text-cream/65">
                           <Clock size={10} /> Scope
                         </p>
                         <p className="mt-1 text-[0.8rem] font-semibold leading-snug text-cream/85">{s.scope}</p>
@@ -103,7 +103,7 @@ export function Services() {
                       className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[0.8125rem] font-bold transition-colors ${
                         active
                           ? "bg-[var(--accent)] text-white"
-                          : "bg-cream-deep text-ink/55 group-hover:bg-[var(--accent-soft)] group-hover:text-[var(--accent)]"
+                          : "bg-cream-deep text-ink/72 group-hover:bg-[var(--accent-soft)] group-hover:text-[var(--accent)]"
                       }`}
                     >
                       {active ? "Read the scope above" : "Tap to expand"}
@@ -139,7 +139,7 @@ export function Services() {
                         viewport={{ once: true }}
                         transition={{ delay: 0.3, type: "spring", stiffness: 400, damping: 18 }}
                       >
-                        <Check size={16} className="text-ink/15 transition-colors group-hover:text-[var(--accent)]" strokeWidth={3} />
+                        <Check size={16} className="text-ink/60 transition-colors group-hover:text-[var(--accent)]" strokeWidth={3} />
                       </motion.span>
                     </div>
                     <h3 className="display mt-5 text-[1.06rem] leading-snug text-ink">{d.title}</h3>

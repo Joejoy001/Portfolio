@@ -109,7 +109,7 @@ export function ContactPage() {
         />
         <div className="container-x relative">
           <Rise>
-            <p className="eyebrow text-ink/45">{contact.kicker}</p>
+            <p className="eyebrow text-ink/67">{contact.kicker}</p>
             <h1 className="display mt-3 max-w-2xl text-[clamp(2.3rem,5.6vw,4rem)] text-ink">
               Let's build something <span className="accent-word">smarter.</span>
             </h1>
@@ -141,7 +141,7 @@ export function ContactPage() {
                   href={l.href}
                   target={l.href.startsWith("http") ? "_blank" : undefined}
                   rel={l.href.startsWith("http") ? "noreferrer noopener" : undefined}
-                  className="group flex h-full items-start gap-4 rounded-2xl border border-line bg-white px-5 py-4 transition-all hover:-translate-y-0.5 hover:border-ink/25 hover:shadow-[0_20px_44px_-38px_rgba(17,19,23,.7)]"
+                  className="group flex h-full items-start gap-4 rounded-2xl border border-line bg-white px-5 py-4 transition-all hover:-translate-y-0.5 hover:border-ink/25 hover:shadow-[0_20px_44px_-38px_rgba(16,19,26,.7)]"
                   style={{ ["--brand" as string]: brandColor(l.kind as BrandKey) }}
                 >
                   <span className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line bg-cream/60 text-ink/70 transition-colors group-hover:border-transparent group-hover:bg-[var(--brand)]/10 group-hover:text-[var(--brand)]">
@@ -219,7 +219,7 @@ export function ContactPage() {
                   {/* panel head: dot marker left, terminal motif right — as in the reference */}
                   <div className="flex items-start justify-between gap-4 border-b border-line pb-4">
                     <div className="min-w-0">
-                      <p className="flex items-center gap-2 font-sans tabular-nums text-[0.8125rem] uppercase tracking-[0.18em] text-ink/45">
+                      <p className="flex items-center gap-2 font-sans tabular-nums text-[0.8125rem] uppercase tracking-[0.18em] text-ink/67">
                         <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
                         Project brief
                       </p>
@@ -227,7 +227,7 @@ export function ContactPage() {
                         {contact.formHeading}
                       </h2>
                     </div>
-                    <span aria-hidden className="hidden shrink-0 font-sans tabular-nums text-[0.95rem] font-bold text-ink/35 sm:block">
+                    <span aria-hidden className="hidden shrink-0 font-sans tabular-nums text-[0.95rem] font-bold text-ink/62 sm:block">
                       {">_"}
                     </span>
                   </div>
@@ -320,7 +320,7 @@ export function ContactPage() {
                     />
                     <div className="mt-1 flex items-center justify-between">
                       <p className="text-[0.8125rem] text-muted">A few sentences is plenty to start.</p>
-                      <p className="font-sans tabular-nums text-[0.8125rem] text-ink/30">{form.details.length} characters</p>
+                      <p className="font-sans tabular-nums text-[0.8125rem] text-ink/60">{form.details.length} characters</p>
                     </div>
                   </div>
 
@@ -331,7 +331,7 @@ export function ContactPage() {
                     <button
                       type="button"
                       onClick={copyEmail}
-                      className="inline-flex items-center gap-1.5 text-[0.8rem] font-bold text-ink/50 transition-colors hover:text-ink"
+                      className="inline-flex items-center gap-1.5 text-[0.8rem] font-bold text-ink/70 transition-colors hover:text-ink"
                     >
                       {copied ? <Check size={13} /> : <Copy size={13} />}
                       {copied ? "Email copied" : "Copy my email"}
@@ -348,7 +348,7 @@ export function ContactPage() {
       <section id="book-call" className="scroll-mt-28 pb-20">
         <div className="container-x">
           <Rise>
-            <p className="eyebrow text-ink/45">Book a call</p>
+            <p className="eyebrow text-ink/67">Book a call</p>
             <h2 className="display mt-2.5 text-[clamp(1.7rem,3.4vw,2.4rem)] text-ink">
               Pick a time that <span className="accent-word">works for you.</span>
             </h2>
@@ -368,12 +368,12 @@ export function ContactPage() {
                   loading="lazy"
                 />
               ) : (
-                <div className="grid min-h-[24rem] place-items-center bg-[linear-gradient(135deg,#fbf9f4,#f2ece0)] p-8">
+                <div className="grid min-h-[24rem] place-items-center bg-bg-sunk p-8">
                   <div className="max-w-sm text-center">
-                    <span className="mx-auto grid h-12 w-12 place-items-center rounded-xl border border-line bg-white text-ink/40">
+                    <span className="mx-auto grid h-12 w-12 place-items-center rounded-xl border border-line bg-white text-ink/65">
                       <CalendarDays size={20} />
                     </span>
-                    <p className="mt-4 font-sans tabular-nums text-[0.8125rem] uppercase tracking-[0.18em] text-ink/35">Calendly</p>
+                    <p className="mt-4 font-sans tabular-nums text-[0.8125rem] uppercase tracking-[0.18em] text-ink/62">Calendly</p>
                     <p className="mt-2 text-[0.92rem] font-bold text-ink">Booking link not connected yet</p>
                     <p className="mt-1.5 text-[0.82rem] leading-relaxed text-muted">
                       Add it in Admin → Contact and this panel becomes a live scheduler, synced to your calendar.

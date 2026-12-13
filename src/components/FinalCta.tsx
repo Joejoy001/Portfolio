@@ -13,7 +13,6 @@ export function FinalCta() {
         <Rise>
           <div className="relative overflow-hidden rounded-[2rem] bg-ink px-6 py-14 text-center text-cream sm:px-12 md:py-20">
             <div aria-hidden className="pointer-events-none absolute inset-0">
-              <div className="absolute left-1/2 top-0 h-64 w-[46rem] -translate-x-1/2 rounded-full bg-[var(--accent)]/25 blur-3xl" />
               <div
                 className="absolute inset-0 opacity-[0.35]"
                 style={{
@@ -37,7 +36,7 @@ export function FinalCta() {
                 <Magnetic>
                   <Link
                     to="/contact"
-                    className="group inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3.5 text-[0.95rem] font-bold text-white shadow-[0_20px_50px_-24px_rgba(244,87,13,.9)] transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
+                    className="group inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3.5 text-[0.95rem] font-bold text-white shadow-[0_20px_50px_-24px_rgba(14,111,102,.9)] transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
                   >
                     {finalCta.primary}
                     <ArrowUpRight size={16} strokeWidth={2.8} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

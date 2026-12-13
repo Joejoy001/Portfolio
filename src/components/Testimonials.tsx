@@ -5,7 +5,7 @@ import { useImage } from "../lib/useImage";
 
 function Avatar({ src, name }: { src: string; name: string }) {
   const url = useImage(src);
-  return url ? <img src={url} alt={name} className="h-full w-full object-cover" /> : <>{name.slice(0, 1)}</>;
+  return url ? <img src={url} alt={name} width={80} height={80} loading="lazy" decoding="async" className="h-full w-full object-cover" /> : <>{name.slice(0, 1)}</>;
 }
 
 export function Testimonials() {

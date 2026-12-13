@@ -39,7 +39,7 @@ function applyTheme(c: SiteContent) {
   const meta = document.querySelector('meta[name="theme-color"]');
   // keep the browser chrome on the same cream the page actually opens on;
   // this used to force #0F1115, darkening mobile UI above a light page
-  if (meta) meta.setAttribute("content", "#f7f4ed");
+  if (meta) meta.setAttribute("content", "#eff1f4");
 }
 
 export function SiteProvider({ children }: { children: ReactNode }) {
