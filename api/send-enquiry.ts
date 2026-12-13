@@ -206,12 +206,15 @@ export default async function handler(
 
     if (!response.ok) {
       const detail = await response.text().catch(() => "");
-      // Most common causes: unverified sender domain, bad key, sandbox limits.
+      // The provider's status code is the fastest way to tell an invalid key
+      // (401) from an unverified sender or missing permission (403) from a
+      // malformed from/to (422). Include it rather than guessing.
       res.status(502).json({
         ok: false,
         code: "provider_error",
         error: "The email provider rejected the message.",
-        detail: detail.slice(0, 500),
+        providerStatus: response.status,
+        detail: `HTTP ${response.status} — ${detail.slice(0, 480)}`,
       });
       return;
     }
