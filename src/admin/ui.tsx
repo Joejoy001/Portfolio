@@ -218,7 +218,7 @@ export function ImagePicker({
                 ) : (
                   <ImagePlus size={20} className="mx-auto text-ink/65" />
                 )}
-                <span className="mt-2 block text-[0.78rem] font-bold text-ink/70">
+                <span className="mt-2 block text-[0.78rem] font-bold text-ink/62">
                   {busy ? "Optimising…" : placeholder}
                 </span>
                 <span className="mt-0.5 block text-[0.68rem] text-ink/62">Drop a file or click</span>
@@ -248,7 +248,7 @@ export function ImagePicker({
                 if (url.trim()) onChange(url.trim());
                 setUrl("");
               }}
-              className="shrink-0 rounded-xl border border-line px-3 text-[0.78rem] font-bold text-ink/70 hover:border-ink/30"
+              className="shrink-0 rounded-xl border border-line px-3 text-[0.78rem] font-bold text-ink/62 hover:border-ink/30"
             >
               Use
             </button>

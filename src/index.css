@@ -56,6 +56,13 @@
   src: url("@fontsource-variable/caveat/files/caveat-latin-wght-normal.woff2") format("woff2-variations");
 }
 @font-face {
+  font-family: "Figtree Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 900;
+  src: url("@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2") format("woff2-variations");
+}
+@font-face {
   font-family: "JetBrains Mono Variable";
   font-style: normal;
   font-display: swap;
@@ -65,7 +72,7 @@
 
 @theme {
   --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --font-sans: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "Figtree Variable", "Figtree", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
   --font-hand: "Caveat Variable", "Caveat", ui-rounded, cursive;
@@ -121,6 +128,8 @@ html {
 
 body {
   margin: 0;
+  /* body copy is the humanist sans; the serif is reserved for `display`,
+     so headings and prose have different texture instead of one flat voice */
   /* notch / home-indicator breathing room on phones */
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);

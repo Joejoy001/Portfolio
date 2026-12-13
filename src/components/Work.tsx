@@ -173,7 +173,7 @@ export function WorkSection() {
                     type="button"
                     onClick={() => setCat(c)}
                     className={`relative rounded-full px-4 py-2 text-[0.8125rem] font-bold transition-colors ${
-                      cat === c ? "text-cream" : "text-ink/72 hover:text-ink"
+                      cat === c ? "text-cream" : "text-ink/67 hover:text-ink"
                     }`}
                   >
                     {cat === c && (

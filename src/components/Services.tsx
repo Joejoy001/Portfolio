@@ -58,7 +58,7 @@ export function Services() {
                     <motion.span
                       animate={active ? { backgroundColor: "var(--accent)", color: "#fff" } : {}}
                       className={`grid h-12 w-12 place-items-center rounded-xl ${
-                        active ? "bg-[var(--accent)] text-white" : "bg-cream-deep text-ink/70"
+                        active ? "bg-[var(--accent)] text-white" : "bg-cream-deep text-ink/62"
                       }`}
                     >
                       <Icon name={s.icon} size={21} />
@@ -103,7 +103,7 @@ export function Services() {
                       className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[0.8125rem] font-bold transition-colors ${
                         active
                           ? "bg-[var(--accent)] text-white"
-                          : "bg-cream-deep text-ink/72 group-hover:bg-[var(--accent-soft)] group-hover:text-[var(--accent)]"
+                          : "bg-cream-deep text-ink/67 group-hover:bg-[var(--accent-soft)] group-hover:text-[var(--accent)]"
                       }`}
                     >
                       {active ? "Read the scope above" : "Tap to expand"}

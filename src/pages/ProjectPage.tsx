@@ -59,7 +59,7 @@ export function ProjectPage({ slug }: { slug: string }) {
         <div className="container-x py-10 md:py-14">
           <Link
             to="/portfolio"
-            className="inline-flex items-center gap-1.5 text-[0.8rem] font-bold text-ink/70 transition-colors hover:text-ink"
+            className="inline-flex items-center gap-1.5 text-[0.8rem] font-bold text-ink/62 transition-colors hover:text-ink"
           >
             <ArrowLeft size={14} strokeWidth={2.8} />
             All Projects
@@ -71,7 +71,7 @@ export function ProjectPage({ slug }: { slug: string }) {
               <h1 className="display mt-4 max-w-2xl text-[clamp(1.9rem,4.4vw,3.2rem)] text-ink">
                 Case Study: <span className="accent-word">{project.title}</span>
               </h1>
-              <p className="mt-5 max-w-xl text-[1rem] leading-relaxed text-ink/70">{project.problem}</p>
+              <p className="mt-5 max-w-xl text-[1rem] leading-relaxed text-ink/62">{project.problem}</p>
 
               <div className="mt-7 grid max-w-lg gap-3 sm:grid-cols-2">
                 <div className="rounded-2xl border border-line bg-white p-4">

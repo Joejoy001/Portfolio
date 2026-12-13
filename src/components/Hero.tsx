@@ -121,7 +121,7 @@ export function Hero() {
           </motion.div>
 
           <motion.p
-            className="mt-5 font-mono text-[0.78rem] tracking-[0.02em] text-ink/70"
+            className="mt-5 font-mono text-[0.78rem] tracking-[0.02em] text-ink/62"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.9, ease: ease.out, delay: 0.7 }}
@@ -199,7 +199,7 @@ export function Hero() {
               <p className="mt-1 font-mono text-[0.75rem] font-medium uppercase tracking-[0.14em] text-ink/65">
                 {headline.label}
               </p>
-              <p className="mt-3 border-t border-line pt-3 text-[0.78rem] leading-relaxed text-ink/70">
+              <p className="mt-3 border-t border-line pt-3 text-[0.78rem] leading-relaxed text-ink/62">
                 {hero.subhead}
               </p>
             </motion.div>
@@ -244,7 +244,7 @@ export function Hero() {
               target={l.href.startsWith("http") ? "_blank" : undefined}
               rel={l.href.startsWith("http") ? "noreferrer noopener" : undefined}
               title={l.kind === "email" ? identity.email : l.label}
-              className="group inline-flex min-h-[32px] min-w-0 items-center gap-1.5 text-[0.78rem] font-semibold text-ink/70 transition-colors hover:text-ink"
+              className="group inline-flex min-h-[32px] min-w-0 items-center gap-1.5 text-[0.78rem] font-semibold text-ink/62 transition-colors hover:text-ink"
             >
               <span className="text-ink/60 transition-colors group-hover:text-[var(--accent)]">
                 <BrandMark brand={l.kind as BrandKey} size={13} />

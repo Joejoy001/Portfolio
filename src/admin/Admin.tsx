@@ -273,7 +273,7 @@ export function Admin() {
               </div>
             )}
           </div>
-          <Link to="/" className="mt-4 flex items-center justify-center gap-1.5 text-[0.8rem] font-bold text-ink/70 hover:text-ink">
+          <Link to="/" className="mt-4 flex items-center justify-center gap-1.5 text-[0.8rem] font-bold text-ink/62 hover:text-ink">
             ← Back to site
           </Link>
         </div>
@@ -333,7 +333,7 @@ export function Admin() {
             <SaveBadge at={lastSaved} />
             <Link
               to="/"
-              className="hidden items-center gap-1.5 rounded-full border border-line bg-white px-3.5 py-2 text-[0.78rem] font-bold text-ink/70 transition-colors hover:text-ink sm:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full border border-line bg-white px-3.5 py-2 text-[0.78rem] font-bold text-ink/62 transition-colors hover:text-ink sm:inline-flex"
             >
               <Eye size={14} /> View site
             </Link>
@@ -406,7 +406,7 @@ export function Admin() {
             <div className="mt-3 border-t border-line pt-3">
               <Link
                 to="/"
-                className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[0.84rem] font-bold text-ink/70 hover:bg-white hover:text-ink"
+                className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[0.84rem] font-bold text-ink/62 hover:bg-white hover:text-ink"
               >
                 <ExternalLink size={16} /> Open live site
               </Link>
@@ -550,7 +550,7 @@ function Overview({
           { icon: <ImageIcon size={16} />, label: "Images uploaded", value: imageCount },
         ].map((m) => (
           <div key={m.label} className="rounded-2xl border border-line bg-white p-4">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-cream-deep text-ink/70">{m.icon}</span>
+            <span className="grid h-8 w-8 place-items-center rounded-lg bg-cream-deep text-ink/62">{m.icon}</span>
             <p className="display mt-3 text-[1.7rem] leading-none text-ink">{m.value}</p>
             <p className="mt-1 text-[0.74rem] font-bold text-muted">{m.label}</p>
           </div>
@@ -909,7 +909,7 @@ function AboutEditor() {
       <Card title="Tool ticker" desc="The marquee of tools on the black band.">
         <div className="flex flex-wrap gap-2">
           {content.ticker.map((t, i) => (
-            <span key={i} className="inline-flex items-center gap-1.5 rounded-full bg-cream-deep px-3 py-1.5 text-[0.78rem] font-bold text-ink/70">
+            <span key={i} className="inline-flex items-center gap-1.5 rounded-full bg-cream-deep px-3 py-1.5 text-[0.78rem] font-bold text-ink/62">
               {t}
               <button
                 type="button"
@@ -1049,7 +1049,7 @@ function ServicesEditor() {
             } satisfies Service),
           )
         }
-        className="inline-flex items-center justify-center gap-2 rounded-2xl border border-dashed border-ink/20 py-4 text-[0.86rem] font-bold text-ink/70 hover:border-ink/40 hover:text-ink"
+        className="inline-flex items-center justify-center gap-2 rounded-2xl border border-dashed border-ink/20 py-4 text-[0.86rem] font-bold text-ink/62 hover:border-ink/40 hover:text-ink"
       >
         <Plus size={15} /> Add a service
       </button>
@@ -1218,7 +1218,7 @@ function ProjectsEditor() {
             } satisfies Project),
           )
         }
-        className="inline-flex items-center justify-center gap-2 rounded-2xl border border-dashed border-ink/20 py-4 text-[0.86rem] font-bold text-ink/70 hover:border-ink/40 hover:text-ink"
+        className="inline-flex items-center justify-center gap-2 rounded-2xl border border-dashed border-ink/20 py-4 text-[0.86rem] font-bold text-ink/62 hover:border-ink/40 hover:text-ink"
       >
         <Plus size={15} /> Add a project
       </button>
@@ -1288,7 +1288,7 @@ function TestimonialsEditor() {
             }),
           )
         }
-        className="inline-flex items-center justify-center gap-2 rounded-2xl border border-dashed border-ink/20 py-4 text-[0.86rem] font-bold text-ink/70 hover:border-ink/40 hover:text-ink"
+        className="inline-flex items-center justify-center gap-2 rounded-2xl border border-dashed border-ink/20 py-4 text-[0.86rem] font-bold text-ink/62 hover:border-ink/40 hover:text-ink"
       >
         <Plus size={15} /> Add a testimonial
       </button>
@@ -1422,7 +1422,7 @@ function SeoEditor() {
       <Card title="Preview">
         <div className="rounded-xl border border-line p-4">
           <div className="flex items-center gap-2">
-            <span className="grid h-6 w-6 place-items-center rounded-full bg-cream-deep text-[0.6rem] font-black text-ink/70">
+            <span className="grid h-6 w-6 place-items-center rounded-full bg-cream-deep text-[0.6rem] font-black text-ink/62">
               {content.identity.monogram}
             </span>
             <div className="leading-tight">
@@ -1586,7 +1586,7 @@ function SettingsEditor({
                 setTesting(false);
                 onToast({ msg: res.message, ok: res.ok });
               }}
-              className="inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2 text-[0.8rem] font-bold text-ink/70 hover:border-ink/30 disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2 text-[0.8rem] font-bold text-ink/62 hover:border-ink/30 disabled:opacity-60"
             >
               <Link2 size={14} /> {testing ? "Testing…" : "Test connection"}
             </button>
@@ -1743,7 +1743,7 @@ function InboxPanel({ onJump }: { onJump: (t: Tab) => void }) {
                   type="button"
                   onClick={() => setFilter(f)}
                   className={`rounded-full px-3 py-1.5 text-[0.75rem] font-bold capitalize transition-colors ${
-                    filter === f ? "bg-ink text-cream" : "text-ink/70"
+                    filter === f ? "bg-ink text-cream" : "text-ink/62"
                   }`}
                 >
                   {f}
@@ -1889,7 +1889,7 @@ function SecurityPanel() {
       </Card>
 
       <Card title="Who can edit this site" desc="Access is locked to one owner account.">
-        <div className="grid gap-2 text-[0.85rem] text-ink/70">
+        <div className="grid gap-2 text-[0.85rem] text-ink/62">
           <p className="flex items-start gap-2">
             <Check size={15} className="mt-0.5 shrink-0 text-emerald-600" />
             Only <span className="font-bold text-ink">josephayomide013@gmail.com</span> can read enquiries, change copy or upload images.

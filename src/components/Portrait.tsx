@@ -103,11 +103,11 @@ export function Portrait({ content, className = "", size = "hero" }: Props) {
 
       {/* same detail row the About portrait carries, so the pages agree */}
       <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5">
-        <span className="inline-flex items-center gap-1.5 text-[0.8125rem] font-bold text-ink/72">
+        <span className="inline-flex items-center gap-1.5 text-[0.8125rem] font-bold text-ink/67">
           <MapPin size={12} className="accent-text" />
           {identity.location}
         </span>
-        <span className="inline-flex items-center gap-1.5 text-[0.8125rem] font-bold text-ink/72">
+        <span className="inline-flex items-center gap-1.5 text-[0.8125rem] font-bold text-ink/67">
           <BadgeCheck size={12} className="accent-text" />
           {identity.availability}
         </span>

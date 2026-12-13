@@ -47,7 +47,7 @@ export function Footer() {
               <ul className="mt-4 grid gap-2.5">
                 {col.links.map((l) => (
                   <li key={l.label}>
-                    <Link to={l.to} className="text-[0.88rem] font-semibold text-ink/70 transition-colors hover:text-ink">
+                    <Link to={l.to} className="text-[0.88rem] font-semibold text-ink/62 transition-colors hover:text-ink">
                       {l.label}
                     </Link>
                   </li>
@@ -65,7 +65,7 @@ export function Footer() {
                     href={l.href}
                     target={l.href.startsWith("http") ? "_blank" : undefined}
                     rel={l.href.startsWith("http") ? "noreferrer noopener" : undefined}
-                    className="group inline-flex items-center gap-2 text-[0.88rem] font-semibold text-ink/70 transition-colors hover:text-ink"
+                    className="group inline-flex items-center gap-2 text-[0.88rem] font-semibold text-ink/62 transition-colors hover:text-ink"
                   >
                     <span className="text-ink/62 transition-colors group-hover:text-[var(--accent)]">
                       <BrandMark brand={l.kind as BrandKey} size={13} />

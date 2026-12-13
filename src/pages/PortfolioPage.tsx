@@ -40,7 +40,7 @@ export function PortfolioPage() {
                     type="button"
                     onClick={() => setCat(c)}
                     className={`rounded-full px-4 py-2 text-[0.8rem] font-bold transition-colors ${
-                      cat === c ? "bg-ink text-cream" : "text-ink/72 hover:text-ink"
+                      cat === c ? "bg-ink text-cream" : "text-ink/67 hover:text-ink"
                     }`}
                   >
                     {c}

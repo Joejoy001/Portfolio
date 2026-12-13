@@ -144,7 +144,7 @@ export function ContactPage() {
                   className="group flex h-full items-start gap-4 rounded-2xl border border-line bg-white px-5 py-4 transition-all hover:-translate-y-0.5 hover:border-ink/25 hover:shadow-[0_20px_44px_-38px_rgba(16,19,26,.7)]"
                   style={{ ["--brand" as string]: brandColor(l.kind as BrandKey) }}
                 >
-                  <span className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line bg-cream/60 text-ink/70 transition-colors group-hover:border-transparent group-hover:bg-[var(--brand)]/10 group-hover:text-[var(--brand)]">
+                  <span className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line bg-cream/60 text-ink/62 transition-colors group-hover:border-transparent group-hover:bg-[var(--brand)]/10 group-hover:text-[var(--brand)]">
                     <BrandMark brand={l.kind as BrandKey} size={18} />
                   </span>
                   <span className="min-w-0">
@@ -208,7 +208,7 @@ export function ContactPage() {
                         setSent(false);
                         setForm({ name: "", email: "", need: needs[0], budget: budgets[0], details: "" });
                       }}
-                      className="rounded-full border border-line px-5 py-2.5 text-[0.84rem] font-bold text-ink/70"
+                      className="rounded-full border border-line px-5 py-2.5 text-[0.84rem] font-bold text-ink/62"
                     >
                       Send another
                     </button>
@@ -331,7 +331,7 @@ export function ContactPage() {
                     <button
                       type="button"
                       onClick={copyEmail}
-                      className="inline-flex items-center gap-1.5 text-[0.8rem] font-bold text-ink/70 transition-colors hover:text-ink"
+                      className="inline-flex items-center gap-1.5 text-[0.8rem] font-bold text-ink/62 transition-colors hover:text-ink"
                     >
                       {copied ? <Check size={13} /> : <Copy size={13} />}
                       {copied ? "Email copied" : "Copy my email"}
