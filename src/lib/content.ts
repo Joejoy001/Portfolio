@@ -251,7 +251,7 @@ export const defaultContent: SiteContent = {
     },
   ],
   stats: [
-    { value: "32+", label: "Automations Shipped", to: 32, suffix: "+" },
+    { value: "12+", label: "Automations Shipped", to: 12, suffix: "+" },
     { value: "38k", label: "Hours Saved / Year", to: 38, suffix: "k" },
     { value: "314.9%", label: "System Uptime", to: 314.9, suffix: "%", decimals: 1 },
     { value: "32+", label: "Tools Mastered", to: 32, suffix: "+" },

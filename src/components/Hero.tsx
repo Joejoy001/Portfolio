@@ -39,7 +39,7 @@ export function Hero() {
     damping: 24,
     mass: 0.5,
   });
-  const headline = stats[0] ?? { value: "32+", label: "Automations Shipped", to: 32, suffix: "+" };
+  const headline = stats[0] ?? { value: "12+", label: "Automations Shipped", to: 12, suffix: "+" };
 
   const lead = hero.titleLead.trim();
   const name = hero.titleName.trim();
@@ -194,7 +194,7 @@ export function Hero() {
                 ))}
               </div>
               <p className="display mt-2 text-[2.15rem] leading-none text-ink">
-                <Counter to={headline.to ?? 32} suffix={headline.suffix ?? "+"} decimals={headline.decimals ?? 0} />
+                <Counter to={headline.to ?? 12} suffix={headline.suffix ?? "+"} decimals={headline.decimals ?? 0} />
               </p>
               <p className="mt-1 font-mono text-[0.75rem] font-medium uppercase tracking-[0.14em] text-ink/65">
                 {headline.label}
