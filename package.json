@@ -10,12 +10,13 @@
     "brands": "node scripts/brands.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/bodoni-moda": "^5.3.1",
     "@fontsource-variable/bricolage-grotesque": "^5.3.1",
     "@fontsource-variable/caveat": "^5.3.1",
     "@fontsource-variable/figtree": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource-variable/manrope": "^5.3.2",
-    "@fontsource/instrument-serif": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
     "@fontsource/source-serif-4": "^5.3.2",
     "@supabase/supabase-js": "^2.120.0",
     "lucide-react": "^0.548.0",

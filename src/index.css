@@ -41,12 +41,23 @@
   font-weight: 400;
   src: url("@fontsource/source-serif-4/files/source-serif-4-latin-400-italic.woff2") format("woff2");
 }
+/* unvibe rule 6 bans Instrument Serif outright — it names the overused
+   serif trio as Instrument Serif, Playfair Display and Fraunces. It was
+   replaced with Bodoni Moda: a Didone with a genuine italic, much higher
+   stroke contrast, and none of the "AI portfolio default" association. */
 @font-face {
-  font-family: "Instrument Serif";
+  font-family: "Bodoni Moda Variable";
   font-style: italic;
   font-display: swap;
-  font-weight: 400;
-  src: url("@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2") format("woff2");
+  font-weight: 400 900;
+  src: url("@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-wght-italic.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "Bodoni Moda Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 900;
+  src: url("@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-wght-normal.woff2") format("woff2-variations");
 }
 @font-face {
   font-family: "Caveat Variable";
@@ -73,7 +84,7 @@
 @theme {
   --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
   --font-sans: "Figtree Variable", "Figtree", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-serif: "Bodoni Moda Variable", "Bodoni Moda", Georgia, serif;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
   --font-hand: "Caveat Variable", "Caveat", ui-rounded, cursive;
 
