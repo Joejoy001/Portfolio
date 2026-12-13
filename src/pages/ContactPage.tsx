@@ -48,9 +48,39 @@ export function ContactPage() {
   /** Set when delivery could not be confirmed. `null` means we never tried or it worked. */
   const [deliveryError, setDeliveryError] = useState<{ code: string; error: string } | null>(null);
   const [stored, setStored] = useState<"remote" | "local" | "none">("none");
+  /** Which fields the browser refused. Shown inline, next to the button. */
+  const [missing, setMissing] = useState<string[]>([]);
+
+  const FIELD_LABELS: Record<string, string> = {
+    name: "Your Name",
+    email: "Email Address",
+    details: "Project Details",
+  };
+
+  /** Browser validation happens before onSubmit runs, so a blocked submit used
+      to fail in total silence: the native bubble appears beside the field at
+      the TOP of a long form, while the Send button sits far below. Anyone who
+      had scrolled to the button saw nothing happen at all. This runs on every
+      submit attempt and names what is missing, right where the button is. */
+  const onInvalidCapture = (e: React.FormEvent) => {
+    const target = e.target as HTMLElement | null;
+    const id = target?.id;
+    if (!id || !(id in FIELD_LABELS)) return;
+    // Deliberately NOT calling checkValidity() here: it fires `invalid` again
+    // and recurses until the stack overflows. Read the live value instead, and
+    // let onChange clear the flag once the field has content.
+    setMissing((prev) => (prev.includes(id) ? prev : [...prev, id]));
+  };
+
+  /** Clear a field's "still needed" flag the moment it becomes valid. */
+  const clearMissing = (id: string) => {
+    setMissing((prev) => (prev.includes(id) ? prev.filter((m) => m !== id) : prev));
+  };
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    // native constraint validation has already passed by the time we get here
+    setMissing([]);
     const lead: Lead = {
       id: crypto.randomUUID(),
       ...form,
@@ -260,7 +290,7 @@ export function ContactPage() {
                   </div>
                 </div>
               ) : (
-                <form onSubmit={onSubmit} className="relative grid gap-4">
+                <form onSubmit={onSubmit} onInvalid={onInvalidCapture} noValidate={false} className="relative grid gap-4">
                   {/* Honeypot — hidden from people, filled by bots. Kept off-screen
                       rather than display:none, which naive bots skip. */}
                   <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
@@ -352,7 +382,11 @@ export function ContactPage() {
                         className="field"
                         placeholder="Ada Obi"
                         value={form.name}
-                        onChange={(e) => setForm({ ...form, name: e.target.value })}
+                        onChange={(e) => {
+                          setForm({ ...form, name: e.target.value });
+                          if (e.target.value.trim()) clearMissing("name");
+                        }}
+                        aria-invalid={missing.includes("name") || undefined}
                       />
                     </div>
                     <div>
@@ -366,7 +400,11 @@ export function ContactPage() {
                         className="field"
                         placeholder="you@company.com"
                         value={form.email}
-                        onChange={(e) => setForm({ ...form, email: e.target.value })}
+                        onChange={(e) => {
+                          setForm({ ...form, email: e.target.value });
+                          if (e.target.value.trim()) clearMissing("email");
+                        }}
+                        aria-invalid={missing.includes("email") || undefined}
                       />
                     </div>
                   </div>
@@ -415,13 +453,32 @@ export function ContactPage() {
                       className="field resize-y leading-relaxed"
                       placeholder="What is happening manually today, and what should happen on its own? Walk me through the workflow: who does it, how often, and how long it takes. Mention the tools involved, and anything that has to stay the same."
                       value={form.details}
-                      onChange={(e) => setForm({ ...form, details: e.target.value })}
+                      onChange={(e) => {
+                        setForm({ ...form, details: e.target.value });
+                        if (e.target.value.trim()) clearMissing("details");
+                      }}
+                      aria-invalid={missing.includes("details") || undefined}
                     />
                     <div className="mt-1 flex items-center justify-between">
                       <p className="text-[0.8125rem] text-muted">A few sentences is plenty to start.</p>
                       <p className="font-sans tabular-nums text-[0.8125rem] text-ink/60">{form.details.length} characters</p>
                     </div>
                   </div>
+
+                  {missing.length > 0 && (
+                    <div
+                      role="alert"
+                      aria-live="polite"
+                      className="rounded-xl border border-[var(--accent)]/35 bg-[var(--accent-soft)]/70 px-4 py-3"
+                    >
+                      <p className="text-[0.88rem] font-bold text-ink">
+                        Still needed: {missing.map((m) => FIELD_LABELS[m]).join(", ")}
+                      </p>
+                      <p className="mt-1 text-[0.84rem] leading-relaxed text-ink/72">
+                        Fill that in above and press Send again — nothing has been submitted yet.
+                      </p>
+                    </div>
+                  )}
 
                   <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                     <Button type="submit" size="lg" disabled={sending}>
