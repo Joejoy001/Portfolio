@@ -1441,7 +1441,7 @@ function SeoEditor() {
 /* ================================== theme ================================= */
 
 const PALETTES = [
-  { name: "Teal", accent: "#0e6f66", soft: "#dcefeb" },
+  { name: "Crimson", accent: "#c9183b", soft: "#fbe3e8" },
   { name: "Cobalt", accent: "#2f5ceb", soft: "#e4ebfd" },
   { name: "Forest", accent: "#0f8a63", soft: "#dcf3ea" },
   { name: "Plum", accent: "#8b2fd6", soft: "#f1e3ff" },
