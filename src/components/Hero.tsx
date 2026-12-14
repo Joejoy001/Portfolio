@@ -58,7 +58,7 @@ export function Hero() {
           className="absolute inset-0"
           style={{
             backgroundImage:
-              "linear-gradient(to right, rgba(16,19,26,.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(16,19,26,.05) 1px, transparent 1px)",
+              "linear-gradient(to right, color-mix(in srgb, var(--color-ink) 5%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--color-ink) 5%, transparent) 1px, transparent 1px)",
             backgroundSize: "76px 76px",
             maskImage: "radial-gradient(66% 52% at 50% 30%, black, transparent 78%)",
             WebkitMaskImage: "radial-gradient(66% 52% at 50% 30%, black, transparent 78%)",
@@ -74,7 +74,7 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: ease.out }}
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-1.5 shadow-sm">
+          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-1.5 shadow-sm">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
             <span className="text-[0.78rem] font-semibold tracking-tight text-ink">{hero.kicker}</span>
           </span>
@@ -147,7 +147,7 @@ export function Hero() {
             <motion.figure
               whileHover={reduced || !canHover ? undefined : { rotate: 0, y: -3 }}
               transition={{ type: "spring", stiffness: 220, damping: 20 }}
-              className="relative mx-auto w-full max-w-[21rem] rounded-2xl border border-line bg-white p-4 shadow-[0_24px_50px_-42px_rgba(16,19,26,.85)] sm:p-5"
+              className="relative mx-auto w-full max-w-[21rem] rounded-2xl border border-line bg-paper p-4 shadow-[0_24px_50px_-42px_rgba(16,19,26,.85)] sm:p-5"
             >
               <Quote size={18} className="accent-text" strokeWidth={2.8} />
               <blockquote className="mt-2.5 text-[0.8rem] leading-relaxed text-ink/75">
@@ -179,7 +179,7 @@ export function Hero() {
             <motion.div
               whileHover={reduced || !canHover ? undefined : { rotate: 0, y: -3 }}
               transition={{ type: "spring", stiffness: 220, damping: 20 }}
-              className="relative mx-auto w-full max-w-[20rem] rounded-2xl border border-line bg-white p-4 text-right shadow-[0_24px_50px_-42px_rgba(16,19,26,.85)] sm:ml-auto sm:p-5"
+              className="relative mx-auto w-full max-w-[20rem] rounded-2xl border border-line bg-paper p-4 text-right shadow-[0_24px_50px_-42px_rgba(16,19,26,.85)] sm:ml-auto sm:p-5"
             >
               <div className="flex justify-end gap-1 text-[var(--accent)]">
                 {Array.from({ length: 5 }).map((_, i) => (
@@ -222,7 +222,7 @@ export function Hero() {
           </Link>
           <Link
             to="/about"
-            className="mobile-cta inline-flex min-h-[46px] items-center gap-2 rounded-full border border-line bg-white px-6 py-3 text-[0.9rem] font-bold text-ink transition-[transform,background-color,border-color] hover:-translate-y-0.5 hover:border-ink/30 active:scale-[0.98]"
+            className="mobile-cta inline-flex min-h-[46px] items-center gap-2 rounded-full border border-line bg-paper px-6 py-3 text-[0.9rem] font-bold text-ink transition-[transform,background-color,border-color] hover:-translate-y-0.5 hover:border-ink/30 active:scale-[0.98]"
           >
             {hero.ctaSecondary}
           </Link>

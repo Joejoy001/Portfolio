@@ -226,7 +226,7 @@ export function ContactPage() {
                 href={contact.links.find((l) => l.kind === "whatsapp")?.href}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-5 py-3 text-[0.9rem] font-bold text-ink transition-colors hover:border-ink/30"
+                className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-5 py-3 text-[0.9rem] font-bold text-ink transition-colors hover:border-ink/30"
               >
                 <BrandMark brand="whatsapp" size={15} /> Chat on WhatsApp
               </a>
@@ -241,7 +241,7 @@ export function ContactPage() {
                   href={l.href}
                   target={l.href.startsWith("http") ? "_blank" : undefined}
                   rel={l.href.startsWith("http") ? "noreferrer noopener" : undefined}
-                  className="group flex h-full items-start gap-4 rounded-2xl border border-line bg-white px-5 py-4 transition-all hover:-translate-y-0.5 hover:border-ink/25 hover:shadow-[0_20px_44px_-38px_rgba(16,19,26,.7)]"
+                  className="group flex h-full items-start gap-4 rounded-2xl border border-line bg-paper px-5 py-4 transition-all hover:-translate-y-0.5 hover:border-ink/25 hover:shadow-[0_20px_44px_-38px_rgba(16,19,26,.7)]"
                   style={{ ["--brand" as string]: brandColor(l.kind as BrandKey) }}
                 >
                   <span className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line bg-cream/60 text-ink/62 transition-colors group-hover:border-transparent group-hover:bg-[var(--brand)]/10 group-hover:text-[var(--brand)]">
@@ -372,7 +372,7 @@ export function ContactPage() {
                           })}
                           target="_blank"
                           rel="noreferrer noopener"
-                          className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-[0.8rem] font-bold text-ink"
+                          className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-4 py-2 text-[0.8rem] font-bold text-ink"
                         >
                           Open in Gmail
                         </a>
@@ -532,7 +532,7 @@ export function ContactPage() {
           </Rise>
 
           <Rise delay={0.06}>
-            <div className="mt-6 overflow-hidden rounded-[1.6rem] border border-line bg-white">
+            <div className="mt-6 overflow-hidden rounded-[1.6rem] border border-line bg-paper">
               {contact.calendly ? (
                 <iframe
                   title="Calendly booking — pick a time"
@@ -543,7 +543,7 @@ export function ContactPage() {
               ) : (
                 <div className="grid min-h-[24rem] place-items-center bg-bg-sunk p-8">
                   <div className="max-w-sm text-center">
-                    <span className="mx-auto grid h-12 w-12 place-items-center rounded-xl border border-line bg-white text-ink/65">
+                    <span className="mx-auto grid h-12 w-12 place-items-center rounded-xl border border-line bg-paper text-ink/65">
                       <CalendarDays size={20} />
                     </span>
                     <p className="mt-4 font-sans tabular-nums text-[0.8125rem] uppercase tracking-[0.18em] text-ink/62">Calendly</p>

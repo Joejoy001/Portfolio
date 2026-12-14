@@ -9,6 +9,30 @@
       content="AI Automation Specialist and Workflow Strategist. I help businesses build systems that remove repetitive work and scale without extra effort."
     />
     <meta name="theme-color" content="#eff1f4" />
+    <!--
+      Runs before the first paint so the correct theme is on <html> before the
+      stylesheet matters. Without this, a dark-mode visitor sees a white page
+      flash for one frame on every navigation. Kept inline and synchronous on
+      purpose; a deferred script would be too late.
+    -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("ayomide.theme.v1");
+          var theme =
+            stored === "light" || stored === "dark"
+              ? stored
+              : window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          document.documentElement.setAttribute("data-theme", theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", theme === "dark" ? "#0b0d12" : "#eff1f4");
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
     <meta property="og:title" content="Joseph Ayomide — AI Automation Specialist" />
     <meta
       property="og:description"

@@ -105,8 +105,8 @@ export function Button({
       "bg-[var(--accent)] text-white shadow-[0_10px_30px_-12px_color-mix(in_srgb,var(--accent)_70%,transparent)] hover:-translate-y-0.5 hover:shadow-[0_16px_34px_-12px_color-mix(in_srgb,var(--accent)_75%,transparent)]",
     dark: "bg-ink text-cream hover:bg-ink-2 hover:-translate-y-0.5",
     ghost:
-      "border border-[color-mix(in_srgb,var(--color-ink)_16%,transparent)] text-ink hover:border-ink/40 hover:bg-white/60",
-    light: "bg-white text-ink hover:bg-cream hover:-translate-y-0.5 shadow-sm",
+      "border border-[color-mix(in_srgb,var(--color-ink)_16%,transparent)] text-ink hover:border-ink/40 hover:bg-paper/60",
+    light: "bg-paper text-ink hover:bg-cream hover:-translate-y-0.5 shadow-sm",
   }[variant];
 
   const inner = (

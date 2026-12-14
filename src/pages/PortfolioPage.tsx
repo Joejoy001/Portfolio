@@ -33,7 +33,7 @@ export function PortfolioPage() {
 
           <Rise delay={0.08}>
             <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-              <div className="flex flex-wrap gap-1.5 rounded-full border border-line bg-white p-1">
+              <div className="flex flex-wrap gap-1.5 rounded-full border border-line bg-paper p-1">
                 {cats.map((c) => (
                   <button
                     key={c}
@@ -67,7 +67,7 @@ export function PortfolioPage() {
       {/* cta */}
       <section className="pb-20">
         <div className="container-x">
-          <div className="flex flex-col items-center justify-between gap-4 rounded-[1.75rem] border border-line bg-white px-6 py-8 text-center sm:flex-row sm:text-left">
+          <div className="flex flex-col items-center justify-between gap-4 rounded-[1.75rem] border border-line bg-paper px-6 py-8 text-center sm:flex-row sm:text-left">
             <div>
               <h2 className="display text-[1.5rem] text-ink">Want a system like one of these?</h2>
               <p className="mt-1 text-[0.9rem] text-muted">Tell me what is slowing your team down.</p>

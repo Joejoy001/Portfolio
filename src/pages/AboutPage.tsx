@@ -112,7 +112,7 @@ export function AboutPage() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.9, ease: ease.out, delay: 0.6 + i * 0.1 }}
                   whileHover={reduced ? undefined : { y: -3 }}
-                  className="rounded-2xl border border-line bg-white p-4 transition-colors hover:border-ink/25"
+                  className="rounded-2xl border border-line bg-paper p-4 transition-colors hover:border-ink/25"
                 >
                   <span className="grid h-8 w-8 place-items-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
                     <m.Icon size={15} strokeWidth={2.4} />
@@ -161,7 +161,7 @@ export function AboutPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.85, ease: ease.out, delay: gi * 0.09 }}
-                className="rounded-xl border border-line bg-white p-4"
+                className="rounded-xl border border-line bg-paper p-4"
               >
                 <p className="text-[0.8125rem] font-bold uppercase tracking-[0.13em] text-ink/65">{group.group}</p>
                 <ul className="mt-3 space-y-1.5">

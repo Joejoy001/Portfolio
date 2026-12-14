@@ -83,7 +83,7 @@ export function Toggle({
   hint?: string;
 }) {
   return (
-    <div className="flex items-start justify-between gap-4 rounded-xl border border-line bg-white p-4">
+    <div className="flex items-start justify-between gap-4 rounded-xl border border-line bg-paper p-4">
       <div>
         <p className="text-[0.86rem] font-bold text-ink">{label}</p>
         {hint && <p className="mt-0.5 text-[0.76rem] text-muted">{hint}</p>}
@@ -99,7 +99,7 @@ export function Toggle({
         }`}
       >
         <span
-          className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${
+          className={`absolute top-0.5 h-5 w-5 rounded-full bg-paper shadow transition-all ${
             checked ? "left-[1.4rem]" : "left-0.5"
           }`}
         />
@@ -293,7 +293,7 @@ export function Card({
   className?: string;
 }) {
   return (
-    <section className={`rounded-2xl border border-line bg-white p-5 sm:p-6 ${className}`}>
+    <section className={`rounded-2xl border border-line bg-paper p-5 sm:p-6 ${className}`}>
       {(title || action) && (
         <header className="mb-5 flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -339,7 +339,7 @@ export function Accordion({
 }) {
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <div className="overflow-hidden rounded-2xl border border-line bg-white">
+    <div className="overflow-hidden rounded-2xl border border-line bg-paper">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}

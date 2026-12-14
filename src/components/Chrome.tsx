@@ -104,10 +104,12 @@ export function PageFade({ routeKey, children }: { routeKey: string; children: R
 /**
  * Slow drifting motes behind the whole page.
  *
- * The site sits on a light paper (#eff1f4), so these are ink-coloured specks
- * at low alpha rather than literal white stars — white on paper is invisible.
- * They read as dust caught in a shaft of light, which suits the editorial
- * direction instead of fighting it.
+ * Colour follows the theme. On light paper the motes are ink-coloured specks:
+ * literal white stars are invisible on #eff1f4. On dark paper they become
+ * actually luminous — pale light-blue and crimson glows with a soft halo —
+ * which is closer to the starfield the owner originally asked for. The theme
+ * is read from the DOM each frame-ish rather than from React state, so the
+ * canvas does not need to remount when the theme flips.
  *
  * Deliberate choices:
  * - Canvas, not DOM nodes. A few hundred <div>s animating on a phone is how
@@ -134,7 +136,7 @@ type Mote = {
   phase: number;
 };
 
-export function DriftField({ density = 0.00009, maxMotes = 150 }: { density?: number; maxMotes?: number }) {
+export function DriftField({ density = 0.00016, maxMotes = 240 }: { density?: number; maxMotes?: number }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reduced = useReducedMotion();
 
@@ -154,13 +156,15 @@ export function DriftField({ density = 0.00009, maxMotes = 150 }: { density?: nu
 
     const make = (): Mote => {
       const depth = 0.35 + Math.random() * 0.65;
+      // a few large, soft "bubbles" give the field depth; the rest are specks
+      const big = Math.random() < 0.07;
       return {
         x: Math.random() * width,
         y: Math.random() * height,
-        r: (0.5 + Math.random() * 1.35) * depth,
-        vx: (Math.random() - 0.5) * 0.07,
-        vy: -0.02 - Math.random() * 0.06,
-        alpha: 0.1 + Math.random() * 0.34,
+        r: big ? 2.4 + Math.random() * 4.6 : (0.7 + Math.random() * 1.7) * depth,
+        vx: (Math.random() - 0.5) * 0.09,
+        vy: -0.03 - Math.random() * 0.08,
+        alpha: big ? 0.07 + Math.random() * 0.1 : 0.16 + Math.random() * 0.42,
         depth,
         // roughly one in nine is the accent colour, echoing the palette
         accent: Math.random() < 0.11,
@@ -168,6 +172,9 @@ export function DriftField({ density = 0.00009, maxMotes = 150 }: { density?: nu
         phase: Math.random() * Math.PI * 2,
       };
     };
+
+    // resolved once per resize; re-read on theme flips via the draw loop
+    let dark = document.documentElement.getAttribute("data-theme") === "dark";
 
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -190,18 +197,49 @@ export function DriftField({ density = 0.00009, maxMotes = 150 }: { density?: nu
     };
 
     const draw = (now: number, offsetY: number) => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      dark = isDark;
       ctx.clearRect(0, 0, width, height);
+
+      // In dark mode the field carries a faint bloom so the light reads as
+      // glowing rather than as flat dots. Cheap: one composite setting.
+      ctx.globalCompositeOperation = isDark ? "lighter" : "source-over";
+
       for (const m of motes) {
-        const shimmer = still ? m.alpha : m.alpha * (0.62 + 0.38 * Math.sin(now * m.pulse + m.phase));
+        // dark mode can afford far more shimmer before it looks like noise,
+        // because pale dots on near-black have much more headroom
+        const shimmer = still
+          ? m.alpha * (isDark ? 1.25 : 1)
+          : m.alpha * (0.62 + 0.38 * Math.sin(now * m.pulse + m.phase)) * (isDark ? 1.35 : 1);
+
         // parallax: deeper motes drift less as the page scrolls
         const y = m.y - offsetY * m.depth * 0.16;
+        const cy = ((y % height) + height) % height;
+
+        if (isDark) {
+          // a soft halo under the core is what sells "star" over "dust"
+          const glow = ctx.createRadialGradient(m.x, cy, 0, m.x, cy, m.r * 5.5);
+          glow.addColorStop(0, m.accent ? `rgba(255, 84, 112, ${shimmer * 0.5})` : `rgba(190, 214, 255, ${shimmer * 0.42})`);
+          glow.addColorStop(1, "rgba(0, 0, 0, 0)");
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(m.x, cy, m.r * 5.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
         ctx.beginPath();
-        ctx.arc(m.x, ((y % height) + height) % height, m.r, 0, Math.PI * 2);
-        ctx.fillStyle = m.accent
-          ? `rgba(201, 24, 59, ${shimmer})`
-          : `rgba(16, 19, 26, ${shimmer})`;
+        ctx.arc(m.x, cy, m.r, 0, Math.PI * 2);
+        ctx.fillStyle = isDark
+          ? m.accent
+            ? `rgba(255, 120, 145, ${Math.min(1, shimmer)})`
+            : `rgba(226, 236, 255, ${Math.min(1, shimmer)})`
+          : m.accent
+            ? `rgba(201, 24, 59, ${shimmer})`
+            : `rgba(16, 19, 26, ${shimmer})`;
         ctx.fill();
       }
+
+      ctx.globalCompositeOperation = "source-over";
     };
 
     const step = (now: number) => {

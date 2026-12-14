@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "../lib/router";
 import { useContent } from "../lib/store";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight, Moon, Sun } from "lucide-react";
+import { useTheme } from "../lib/theme";
 import { useScrollSpy } from "../lib/useScrollSpy";
 import { motion, useReducedMotion } from "motion/react";
 import { ease } from "../lib/motion";
@@ -15,7 +16,32 @@ const baseLinks = [
   { label: "Contact", to: "/contact" },
 ];
 
+/**
+ * Light/dark switch.
+ *
+ * The nav sits on an ink-filled bar in both themes, so the button is styled
+ * for a dark background regardless of theme. It therefore does NOT use the
+ * theme's ink token — it stays white/translucent on purpose.
+ */
+function ThemeToggle({ className = "" }: { className?: string }) {
+  const { theme, toggle } = useTheme();
+  const dark = theme === "dark";
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-pressed={dark}
+      title={dark ? "Light mode" : "Dark mode"}
+      className={`theme-toggle h-9 w-9 shrink-0 rounded-full bg-white/10 text-cream transition-colors hover:bg-white/20 ${className}`}
+    >
+      {dark ? <Sun size={16} /> : <Moon size={16} />}
+    </button>
+  );
+}
+
 export function Nav() {
+  const { theme, setTheme } = useTheme();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const content = useContent();
@@ -110,6 +136,7 @@ export function Nav() {
                 {l.label}
               </Link>
             ))}
+            <ThemeToggle className="hidden sm:grid" />
             <Link
               to="/contact"
               className="hidden items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-2 text-[0.82rem] font-bold text-white transition-transform hover:-translate-y-0.5 sm:inline-flex"
@@ -155,6 +182,31 @@ export function Nav() {
                 <span className="font-sans tabular-nums text-[0.8125rem] text-ink/62">0{i + 1}</span>
               </Link>
             ))}
+          </div>
+
+          {/* the toggle lives on the sheet too, since the nav bar hides it below sm */}
+          <div className="mt-4 flex items-center justify-between border-t border-line pt-4">
+            <span className="text-[0.82rem] font-semibold text-muted">Appearance</span>
+            <div className="flex items-center gap-1 rounded-full border border-line bg-paper p-1">
+              <button
+                type="button"
+                onClick={() => setTheme("light")}
+                className={`rounded-full px-3 py-1.5 text-[0.78rem] font-bold transition-colors ${
+                  theme === "light" ? "bg-ink text-cream" : "text-ink/60"
+                }`}
+              >
+                Light
+              </button>
+              <button
+                type="button"
+                onClick={() => setTheme("dark")}
+                className={`rounded-full px-3 py-1.5 text-[0.78rem] font-bold transition-colors ${
+                  theme === "dark" ? "bg-ink text-cream" : "text-ink/60"
+                }`}
+              >
+                Dark
+              </button>
+            </div>
           </div>
         </div>
       </div>

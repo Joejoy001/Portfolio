@@ -163,7 +163,7 @@ export function Admin() {
     return (
       <div className="grid min-h-screen place-items-center bg-cream px-4">
         <div className="w-full max-w-sm">
-          <div className="rounded-[1.75rem] border border-line bg-white p-7 shadow-[0_40px_80px_-60px_rgba(16,19,26,.7)]">
+          <div className="rounded-[1.75rem] border border-line bg-paper p-7 shadow-[0_40px_80px_-60px_rgba(16,19,26,.7)]">
             <span className="grid h-11 w-11 place-items-center rounded-xl bg-ink text-cream">
               <Lock size={18} />
             </span>
@@ -306,7 +306,7 @@ export function Admin() {
           <button
             type="button"
             onClick={() => setNavOpen((v) => !v)}
-            className="grid h-9 w-9 place-items-center rounded-lg border border-line bg-white text-ink lg:hidden"
+            className="grid h-9 w-9 place-items-center rounded-lg border border-line bg-paper text-ink lg:hidden"
             aria-label="Toggle menu"
           >
             {navOpen ? <X size={16} /> : <Menu size={16} />}
@@ -326,14 +326,14 @@ export function Admin() {
 
           <div className="ml-auto flex items-center gap-2">
             {adminEmail && (
-              <span className="hidden max-w-[10rem] truncate rounded-full bg-white px-2.5 py-1 font-mono text-[0.62rem] text-ink/67 md:inline-block">
+              <span className="hidden max-w-[10rem] truncate rounded-full bg-paper px-2.5 py-1 font-mono text-[0.62rem] text-ink/67 md:inline-block">
                 {adminEmail}
               </span>
             )}
             <SaveBadge at={lastSaved} />
             <Link
               to="/"
-              className="hidden items-center gap-1.5 rounded-full border border-line bg-white px-3.5 py-2 text-[0.78rem] font-bold text-ink/62 transition-colors hover:text-ink sm:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full border border-line bg-paper px-3.5 py-2 text-[0.78rem] font-bold text-ink/62 transition-colors hover:text-ink sm:inline-flex"
             >
               <Eye size={14} /> View site
             </Link>
@@ -353,7 +353,7 @@ export function Admin() {
                 if (supabaseMode) await signOutAdmin();
                 setAuthed(false);
               }}
-              className="grid h-8 w-8 place-items-center rounded-full text-ink/62 hover:bg-white hover:text-ink"
+              className="grid h-8 w-8 place-items-center rounded-full text-ink/62 hover:bg-paper hover:text-ink"
               aria-label="Sign out"
             >
               <LogOut size={15} />
@@ -379,7 +379,7 @@ export function Admin() {
         <aside
           className={`${
             navOpen
-              ? "fixed inset-x-4 top-[4.2rem] z-30 rounded-2xl border border-line bg-white p-2 shadow-2xl"
+              ? "fixed inset-x-4 top-[4.2rem] z-30 rounded-2xl border border-line bg-paper p-2 shadow-2xl"
               : "hidden"
           } lg:sticky lg:top-[4.6rem] lg:block lg:h-[calc(100vh-6rem)] lg:w-60 lg:shrink-0 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none`}
         >
@@ -396,7 +396,7 @@ export function Admin() {
                 className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-[0.84rem] font-bold transition-colors ${
                   tab === t.id
                     ? "bg-ink text-cream"
-                    : "text-ink/60 hover:bg-white hover:text-ink"
+                    : "text-ink/60 hover:bg-paper hover:text-ink"
                 }`}
               >
                 <span className={tab === t.id ? "text-[var(--accent-2)]" : "text-ink/60"}>{t.icon}</span>
@@ -406,7 +406,7 @@ export function Admin() {
             <div className="mt-3 border-t border-line pt-3">
               <Link
                 to="/"
-                className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[0.84rem] font-bold text-ink/62 hover:bg-white hover:text-ink"
+                className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[0.84rem] font-bold text-ink/62 hover:bg-paper hover:text-ink"
               >
                 <ExternalLink size={16} /> Open live site
               </Link>
@@ -549,7 +549,7 @@ function Overview({
           { icon: <ListOrdered size={16} />, label: "Projects", value: content.projects.length },
           { icon: <ImageIcon size={16} />, label: "Images uploaded", value: imageCount },
         ].map((m) => (
-          <div key={m.label} className="rounded-2xl border border-line bg-white p-4">
+          <div key={m.label} className="rounded-2xl border border-line bg-paper p-4">
             <span className="grid h-8 w-8 place-items-center rounded-lg bg-cream-deep text-ink/62">{m.icon}</span>
             <p className="display mt-3 text-[1.7rem] leading-none text-ink">{m.value}</p>
             <p className="mt-1 text-[0.74rem] font-bold text-muted">{m.label}</p>
@@ -1485,7 +1485,7 @@ function ThemeEditor() {
                 type="color"
                 value={content.theme.accent}
                 onChange={(e) => update((d) => void (d.theme.accent = e.target.value))}
-                className="h-11 w-14 cursor-pointer rounded-xl border border-line bg-white p-1"
+                className="h-11 w-14 cursor-pointer rounded-xl border border-line bg-paper p-1"
                 aria-label="Accent colour"
               />
               <Input value={content.theme.accent} onChange={(v) => update((d) => void (d.theme.accent = v))} />
@@ -1497,7 +1497,7 @@ function ThemeEditor() {
                 type="color"
                 value={content.theme.accentSoft}
                 onChange={(e) => update((d) => void (d.theme.accentSoft = e.target.value))}
-                className="h-11 w-14 cursor-pointer rounded-xl border border-line bg-white p-1"
+                className="h-11 w-14 cursor-pointer rounded-xl border border-line bg-paper p-1"
                 aria-label="Soft accent colour"
               />
               <Input value={content.theme.accentSoft} onChange={(v) => update((d) => void (d.theme.accentSoft = v))} />
