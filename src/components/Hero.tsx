@@ -215,7 +215,7 @@ export function Hero() {
         >
           <Link
             to="/portfolio"
-            className="mobile-cta group inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-[0.9rem] font-bold text-white shadow-[0_16px_34px_-22px_var(--accent)] transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-[var(--accent-deep)] active:scale-[0.98]"
+            className="mobile-cta group inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[var(--accent-fill)] px-6 py-3 text-[0.9rem] font-bold text-white shadow-[0_16px_34px_-22px_var(--accent)] transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-[var(--accent-deep)] active:scale-[0.98]"
           >
             {hero.ctaPrimary}
             <ArrowUpRight size={15} strokeWidth={2.8} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -251,7 +251,7 @@ export function Hero() {
               </span>
               <span className="relative truncate">
                 {l.kind === "email" ? identity.email : l.label}
-                <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-ink transition-[width] duration-300 group-hover:w-full" />
+                <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-inverse transition-[width] duration-300 group-hover:w-full" />
               </span>
             </a>
           ))}

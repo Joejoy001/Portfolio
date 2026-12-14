@@ -19,7 +19,7 @@ export function Ticker() {
   return (
     <section
       aria-label="Tools I work with"
-      className="relative overflow-hidden border-y border-ink/10 bg-ink py-3.5 text-cream/55"
+      className="relative overflow-hidden border-y border-ink/10 bg-inverse py-3.5 text-inverse-fg/55"
     >
       <div className="relative overflow-hidden">
         <motion.div
@@ -36,8 +36,8 @@ export function Ticker() {
         </motion.div>
       </div>
 
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-ink to-transparent" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-ink to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-inverse to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-inverse to-transparent" />
     </section>
   );
 }

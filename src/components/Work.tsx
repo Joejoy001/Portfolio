@@ -25,7 +25,7 @@ export function WorkflowArt({ seed = 0, label = "workflow" }: { seed?: number; l
   }, [seed]);
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-ink-2">
+    <div className="relative h-full w-full overflow-hidden bg-inverse">
       <div
         aria-hidden
         className="absolute inset-0 opacity-[0.55]"
@@ -58,7 +58,7 @@ export function WorkflowArt({ seed = 0, label = "workflow" }: { seed?: number; l
       </svg>
       {/* rule 8 allows a flat scrim for text over an image, not a fade —
           this is a solid band that only covers the label area */}
-      <div className="absolute inset-x-0 bottom-0 h-16 bg-ink/85" />
+      <div className="absolute inset-x-0 bottom-0 h-16 bg-inverse/85" />
       <div className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 font-sans tabular-nums text-[0.8125rem] font-bold uppercase tracking-[0.14em] text-white/70 backdrop-blur">
         <Sparkles size={9} className="text-[var(--accent)]" />
         {label}
@@ -98,13 +98,13 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
               )}
             </motion.div>
 
-            <span className="absolute left-3 top-3 rounded-full bg-paper/95 px-2.5 py-1 text-[0.8125rem] font-bold uppercase tracking-[0.1em] text-ink backdrop-blur">
+            <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-[0.8125rem] font-bold uppercase tracking-[0.1em] text-[#10131a] backdrop-blur">
               {project.category}
             </span>
 
             {/* the arrow sweeps in on hover */}
             <motion.span
-              className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-[var(--accent)] text-white shadow-lg"
+              className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-[var(--accent-fill)] text-white shadow-lg"
               initial={false}
               whileHover={reduced || !canHover ? undefined : { rotate: 45 }}
             >
@@ -117,8 +117,8 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
             </motion.span>
 
             {/* result ribbon slides up */}
-            <div className="absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-ink/95 to-ink/60 p-3 transition-transform duration-300 group-hover:translate-y-0">
-              <p className="text-[0.8125rem] font-bold text-cream/90">
+            <div className="absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-inverse/95 to-ink/60 p-3 transition-transform duration-300 group-hover:translate-y-0">
+              <p className="text-[0.8125rem] font-bold text-inverse-fg/90">
                 <span className="text-[var(--accent-2)]">Result: </span>
                 {project.result}
               </p>
@@ -173,13 +173,13 @@ export function WorkSection() {
                     type="button"
                     onClick={() => setCat(c)}
                     className={`relative rounded-full px-4 py-2 text-[0.8125rem] font-bold transition-colors ${
-                      cat === c ? "text-cream" : "text-ink/67 hover:text-ink"
+                      cat === c ? "text-inverse-fg" : "text-ink/67 hover:text-ink"
                     }`}
                   >
                     {cat === c && (
                       <motion.span
                         layoutId="work-filter"
-                        className="absolute inset-0 rounded-full bg-ink"
+                        className="absolute inset-0 rounded-full bg-inverse"
                         transition={{ type: "spring", stiffness: 380, damping: 32 }}
                       />
                     )}
@@ -212,7 +212,7 @@ export function WorkSection() {
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <Link
               to="/portfolio"
-              className="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-[0.86rem] font-bold text-cream transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
+              className="group inline-flex items-center gap-2 rounded-full bg-inverse px-5 py-3 text-[0.86rem] font-bold text-inverse-fg transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
             >
               View all projects
               <ArrowUpRight size={15} strokeWidth={2.8} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

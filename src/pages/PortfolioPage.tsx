@@ -40,7 +40,7 @@ export function PortfolioPage() {
                     type="button"
                     onClick={() => setCat(c)}
                     className={`rounded-full px-4 py-2 text-[0.8rem] font-bold transition-colors ${
-                      cat === c ? "bg-ink text-cream" : "text-ink/67 hover:text-ink"
+                      cat === c ? "bg-inverse text-inverse-fg" : "text-ink/67 hover:text-ink"
                     }`}
                   >
                     {c}
@@ -74,7 +74,7 @@ export function PortfolioPage() {
             </div>
             <Link
               to="/contact"
-              className="group inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-3 text-[0.9rem] font-bold text-white transition-transform hover:-translate-y-0.5"
+              className="group inline-flex items-center gap-2 rounded-full bg-[var(--accent-fill)] px-5 py-3 text-[0.9rem] font-bold text-white transition-transform hover:-translate-y-0.5"
             >
               {finalCta.primary}
               <ArrowUpRight size={15} strokeWidth={2.8} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
