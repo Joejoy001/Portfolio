@@ -31,7 +31,7 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>
             <Link to="/" className="inline-flex items-center gap-2.5">
-              <span className="grid h-9 w-9 place-items-center rounded-full bg-[var(--accent)] text-white">
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-[var(--accent-fill)] text-white">
                 <span className="display text-[0.8rem] font-bold">{identity.monogram}</span>
               </span>
               <span className="display text-[1rem] font-semibold uppercase tracking-[0.14em] text-ink">

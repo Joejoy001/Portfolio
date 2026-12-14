@@ -80,15 +80,15 @@ export function ProjectPage({ slug }: { slug: string }) {
                     {project.category}, {project.tools.length} tools
                   </p>
                 </div>
-                <div className="rounded-2xl bg-ink p-4 text-cream">
-                  <p className="eyebrow text-[0.8125rem] text-cream/65">The result</p>
+                <div className="rounded-2xl bg-inverse p-4 text-inverse-fg">
+                  <p className="eyebrow text-[0.8125rem] text-inverse-fg/65">The result</p>
                   <p className="mt-1.5 text-[0.82rem] font-semibold leading-snug">{project.result}</p>
                 </div>
               </div>
             </Rise>
 
             <Rise delay={0.08}>
-              <div className="overflow-hidden rounded-[1.5rem] border border-line bg-ink shadow-[0_40px_80px_-50px_rgba(16,19,26,.9)]">
+              <div className="overflow-hidden rounded-[1.5rem] border border-line bg-inverse shadow-[0_40px_80px_-50px_rgba(16,19,26,.9)]">
                 <div className="aspect-[16/11]">
                   {heroSrc ? (
                     <img src={heroSrc} alt={project.title} width={1200} height={800} loading="eager" decoding="async" className="h-full w-full object-cover" />
@@ -130,7 +130,7 @@ export function ProjectPage({ slug }: { slug: string }) {
           <ul className="grid gap-2.5 sm:grid-cols-2">
             {project.impact.map((it) => (
               <li key={it} className="flex gap-2.5 rounded-xl bg-paper/60 p-3 ring-1 ring-line">
-                <span className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-[var(--accent)] text-white">
+                <span className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-[var(--accent-fill)] text-white">
                   <Check size={10} strokeWidth={4} />
                 </span>
                 <span className="text-[0.88rem] leading-snug text-ink/80">{it}</span>
@@ -143,16 +143,16 @@ export function ProjectPage({ slug }: { slug: string }) {
       {/* cta + next */}
       <section className="py-14">
         <div className="container-x max-w-5xl">
-          <div className="relative overflow-hidden rounded-[1.75rem] bg-ink px-6 py-10 text-cream sm:px-10">
+          <div className="relative overflow-hidden rounded-[1.75rem] bg-inverse px-6 py-10 text-inverse-fg sm:px-10">
             <div aria-hidden className="absolute -right-16 -top-24 h-64 w-64 rounded-full bg-[var(--accent)]/30 blur-3xl" />
             <div className="relative flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
               <div>
-                <h2 className="display text-[1.6rem] text-cream">Want a system like this for your business?</h2>
-                <p className="mt-1 text-[0.9rem] text-cream/60">Let's scope it in a 30-minute call.</p>
+                <h2 className="display text-[1.6rem] text-inverse-fg">Want a system like this for your business?</h2>
+                <p className="mt-1 text-[0.9rem] text-inverse-fg/60">Let's scope it in a 30-minute call.</p>
               </div>
               <Link
                 to="/contact"
-                className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-3 text-[0.9rem] font-bold text-white transition-transform hover:-translate-y-0.5"
+                className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-[var(--accent-fill)] px-5 py-3 text-[0.9rem] font-bold text-white transition-transform hover:-translate-y-0.5"
               >
                 Let's talk
                 <ArrowUpRight size={15} strokeWidth={2.8} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

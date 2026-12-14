@@ -195,7 +195,7 @@ export function AboutPage() {
             <div className="mt-6 flex flex-wrap items-center gap-2.5">
               <Link
                 to="/contact"
-                className="group inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-[0.88rem] font-bold text-white transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
+                className="group inline-flex items-center gap-2 rounded-full bg-[var(--accent-fill)] px-6 py-3 text-[0.88rem] font-bold text-white transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
               >
                 Let's talk
                 <ArrowUpRight size={15} strokeWidth={3} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

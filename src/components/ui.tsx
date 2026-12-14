@@ -102,8 +102,8 @@ export function Button({
   }[size];
   const variants = {
     accent:
-      "bg-[var(--accent)] text-white shadow-[0_10px_30px_-12px_color-mix(in_srgb,var(--accent)_70%,transparent)] hover:-translate-y-0.5 hover:shadow-[0_16px_34px_-12px_color-mix(in_srgb,var(--accent)_75%,transparent)]",
-    dark: "bg-ink text-cream hover:bg-ink-2 hover:-translate-y-0.5",
+      "bg-[var(--accent-fill)] text-white shadow-[0_10px_30px_-12px_color-mix(in_srgb,var(--accent)_70%,transparent)] hover:-translate-y-0.5 hover:shadow-[0_16px_34px_-12px_color-mix(in_srgb,var(--accent)_75%,transparent)]",
+    dark: "bg-inverse text-inverse-fg hover:bg-inverse hover:-translate-y-0.5",
     ghost:
       "border border-[color-mix(in_srgb,var(--color-ink)_16%,transparent)] text-ink hover:border-ink/40 hover:bg-paper/60",
     light: "bg-paper text-ink hover:bg-cream hover:-translate-y-0.5 shadow-sm",
@@ -170,17 +170,17 @@ export function SectionHeading({
     >
       <div className={align === "center" ? "max-w-2xl" : "max-w-2xl"}>
         <div className={align === "center" ? "flex justify-center" : ""}>
-          <Eyebrow className={light ? "[&_.eyebrow]:text-cream/50" : ""}>{eyebrow}</Eyebrow>
+          <Eyebrow className={light ? "[&_.eyebrow]:text-inverse-fg/50" : ""}>{eyebrow}</Eyebrow>
         </div>
         <h2
           className={`display mt-4 text-[clamp(2.1rem,4.4vw,3.4rem)] ${
-            light ? "text-cream" : "text-ink"
+            light ? "text-inverse-fg" : "text-ink"
           }`}
         >
           {title}
         </h2>
         {intro && (
-          <p className={`mt-4 max-w-xl text-[1.02rem] leading-relaxed ${light ? "text-cream/65" : "text-muted"}`}>
+          <p className={`mt-4 max-w-xl text-[1.02rem] leading-relaxed ${light ? "text-inverse-fg/65" : "text-muted"}`}>
             {intro}
           </p>
         )}

@@ -200,7 +200,7 @@ export function ImagePicker({
               <button
                 type="button"
                 onClick={() => onChange("")}
-                className="absolute right-2 top-2 grid h-7 w-7 place-items-center rounded-full bg-ink/80 text-white transition-colors hover:bg-ink"
+                className="absolute right-2 top-2 grid h-7 w-7 place-items-center rounded-full bg-inverse/80 text-white transition-colors hover:bg-inverse"
                 aria-label="Remove image"
               >
                 <X size={13} />
@@ -231,7 +231,7 @@ export function ImagePicker({
           <button
             type="button"
             onClick={() => fileRef.current?.click()}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-[0.82rem] font-bold text-cream transition-colors hover:bg-ink-2"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-inverse px-4 py-2.5 text-[0.82rem] font-bold text-inverse-fg transition-colors hover:bg-inverse"
           >
             <Upload size={14} /> Upload image
           </button>
@@ -374,7 +374,7 @@ export function Toast({ msg, ok }: { msg: string; ok: boolean }) {
     <div
       role="status"
       className={`fixed bottom-5 left-1/2 z-[90] -translate-x-1/2 rounded-full px-5 py-3 text-[0.84rem] font-bold shadow-xl ${
-        ok ? "bg-ink text-cream" : "bg-red-600 text-white"
+        ok ? "bg-inverse text-inverse-fg" : "bg-red-600 text-white"
       }`}
     >
       {msg}

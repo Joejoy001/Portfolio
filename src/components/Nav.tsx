@@ -33,7 +33,7 @@ function ThemeToggle({ className = "" }: { className?: string }) {
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
       aria-pressed={dark}
       title={dark ? "Light mode" : "Dark mode"}
-      className={`theme-toggle h-9 w-9 shrink-0 rounded-full bg-white/10 text-cream transition-colors hover:bg-white/20 ${className}`}
+      className={`theme-toggle h-9 w-9 shrink-0 rounded-full bg-white/10 text-inverse-fg transition-colors hover:bg-white/20 ${className}`}
     >
       {dark ? <Sun size={16} /> : <Moon size={16} />}
     </button>
@@ -88,8 +88,8 @@ export function Nav() {
         <nav
           className={`flex items-center justify-between gap-3 rounded-full pl-4 pr-2 py-2 transition-all duration-300 md:pl-5 ${
             scrolled || open
-              ? "bg-ink/95 text-cream shadow-[0_18px_40px_-24px_rgba(16,19,26,0.85)] backdrop-blur-md"
-              : "bg-ink text-cream"
+              ? "bg-inverse/95 text-inverse-fg shadow-[0_18px_40px_-24px_rgba(0,0,0,0.85)] backdrop-blur-md"
+              : "bg-inverse text-inverse-fg"
           }`}
         >
           {/* left: home pill + links */}
@@ -97,7 +97,7 @@ export function Nav() {
             <Link
               to="/"
               className={`hidden rounded-full px-4 py-2 text-[0.82rem] font-bold transition-colors sm:inline-flex ${
-                isActive("/") ? "bg-[var(--accent)] text-white" : "text-cream/70 hover:text-cream"
+                isActive("/") ? "bg-[var(--accent-fill)] text-white" : "text-inverse-fg/70 hover:text-inverse-fg"
               }`}
             >
               Home
@@ -107,7 +107,7 @@ export function Nav() {
                 key={l.to}
                 to={l.to}
                 className={`hidden rounded-full px-3.5 py-2 text-[0.82rem] font-semibold transition-colors md:inline-flex ${
-                  isActive(l.to) ? "text-cream" : "text-cream/65 hover:text-cream"
+                  isActive(l.to) ? "text-inverse-fg" : "text-inverse-fg/65 hover:text-inverse-fg"
                 }`}
               >
                 {l.label}
@@ -117,7 +117,7 @@ export function Nav() {
 
           {/* center monogram */}
           <Link to="/" className="group flex items-center gap-2.5" aria-label={`${content.identity.name} — home`}>
-            <span className="display text-[1.05rem] font-bold tracking-[-0.02em] text-cream transition-opacity group-hover:opacity-70">
+            <span className="display text-[1.05rem] font-bold tracking-[-0.02em] text-inverse-fg transition-opacity group-hover:opacity-70">
               {content.identity.monogram}
               <span className="text-[var(--accent)]">{"//"}</span>
             </span>
@@ -130,7 +130,7 @@ export function Nav() {
                 key={l.to}
                 to={l.to}
                 className={`hidden rounded-full px-3.5 py-2 text-[0.82rem] font-semibold transition-colors md:inline-flex ${
-                  isActive(l.to) ? "text-cream" : "text-cream/65 hover:text-cream"
+                  isActive(l.to) ? "text-inverse-fg" : "text-inverse-fg/65 hover:text-inverse-fg"
                 }`}
               >
                 {l.label}
@@ -139,7 +139,7 @@ export function Nav() {
             <ThemeToggle className="hidden sm:grid" />
             <Link
               to="/contact"
-              className="hidden items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-2 text-[0.82rem] font-bold text-white transition-transform hover:-translate-y-0.5 sm:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full bg-[var(--accent-fill)] px-4 py-2 text-[0.82rem] font-bold text-white transition-transform hover:-translate-y-0.5 sm:inline-flex"
             >
               Contact me
               <ArrowUpRight size={14} strokeWidth={2.8} />
@@ -149,7 +149,7 @@ export function Nav() {
               onClick={() => setOpen((v) => !v)}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
-              className="grid h-9 w-9 place-items-center rounded-full bg-white/10 text-cream transition-colors hover:bg-white/20 md:hidden"
+              className="grid h-9 w-9 place-items-center rounded-full bg-white/10 text-inverse-fg transition-colors hover:bg-white/20 md:hidden"
             >
               {open ? <X size={18} /> : <Menu size={18} />}
             </button>
@@ -159,7 +159,7 @@ export function Nav() {
 
       {/* mobile sheet */}
       <div
-        className={`fixed inset-0 z-40 bg-ink/60 backdrop-blur-sm transition-opacity md:hidden ${
+        className={`fixed inset-0 z-40 bg-black/60 backdrop-blur-sm transition-opacity md:hidden ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
         onClick={() => setOpen(false)}

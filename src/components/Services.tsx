@@ -37,7 +37,7 @@ export function Services() {
                   transition={{ type: "spring", stiffness: 260, damping: 22 }}
                   className={`group relative flex h-full w-full flex-col overflow-hidden rounded-[1.5rem] border p-6 text-left transition-colors duration-300 ${
                     active
-                      ? "border-ink bg-ink text-cream shadow-[0_40px_80px_-56px_rgba(16,19,26,.9)]"
+                      ? "border-ink bg-inverse text-inverse-fg shadow-[0_40px_80px_-56px_rgba(16,19,26,.9)]"
                       : "border-line bg-paper hover:border-ink/25"
                   }`}
                 >
@@ -58,7 +58,7 @@ export function Services() {
                     <motion.span
                       animate={active ? { backgroundColor: "var(--accent)", color: "#fff" } : {}}
                       className={`grid h-12 w-12 place-items-center rounded-xl ${
-                        active ? "bg-[var(--accent)] text-white" : "bg-cream-deep text-ink/62"
+                        active ? "bg-[var(--accent-fill)] text-white" : "bg-cream-deep text-ink/62"
                       }`}
                     >
                       <Icon name={s.icon} size={21} />
@@ -68,10 +68,10 @@ export function Services() {
                     </span>
                   </div>
 
-                  <h3 className={`relative display mt-6 text-[1.28rem] leading-tight ${active ? "text-cream" : "text-ink"}`}>
+                  <h3 className={`relative display mt-6 text-[1.28rem] leading-tight ${active ? "text-inverse-fg" : "text-ink"}`}>
                     {s.title}
                   </h3>
-                  <p className={`relative mt-3 text-[0.9rem] leading-relaxed ${active ? "text-cream/65" : "text-muted"}`}>
+                  <p className={`relative mt-3 text-[0.9rem] leading-relaxed ${active ? "text-inverse-fg/65" : "text-muted"}`}>
                     {s.desc}
                   </p>
 
@@ -84,16 +84,16 @@ export function Services() {
                   >
                     <div className="mt-5 grid gap-3 border-t border-white/12 pt-4">
                       <div>
-                        <p className="eyebrow flex items-center gap-1.5 text-[0.8125rem] text-cream/65">
+                        <p className="eyebrow flex items-center gap-1.5 text-[0.8125rem] text-inverse-fg/65">
                           <Target size={10} /> Who it's for
                         </p>
-                        <p className="mt-1 text-[0.8rem] font-semibold leading-snug text-cream/85">{s.who}</p>
+                        <p className="mt-1 text-[0.8rem] font-semibold leading-snug text-inverse-fg/85">{s.who}</p>
                       </div>
                       <div>
-                        <p className="eyebrow flex items-center gap-1.5 text-[0.8125rem] text-cream/65">
+                        <p className="eyebrow flex items-center gap-1.5 text-[0.8125rem] text-inverse-fg/65">
                           <Clock size={10} /> Scope
                         </p>
-                        <p className="mt-1 text-[0.8rem] font-semibold leading-snug text-cream/85">{s.scope}</p>
+                        <p className="mt-1 text-[0.8rem] font-semibold leading-snug text-inverse-fg/85">{s.scope}</p>
                       </div>
                     </div>
                   </motion.div>
@@ -102,7 +102,7 @@ export function Services() {
                     <span
                       className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[0.8125rem] font-bold transition-colors ${
                         active
-                          ? "bg-[var(--accent)] text-white"
+                          ? "bg-[var(--accent-fill)] text-white"
                           : "bg-cream-deep text-ink/67 group-hover:bg-[var(--accent-soft)] group-hover:text-[var(--accent)]"
                       }`}
                     >

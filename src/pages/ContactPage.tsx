@@ -218,7 +218,7 @@ export function ContactPage() {
               <button
                 type="button"
                 onClick={() => scrollToId("book-call")}
-                className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-3 text-[0.9rem] font-bold text-white transition-transform hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-fill)] px-5 py-3 text-[0.9rem] font-bold text-white transition-transform hover:-translate-y-0.5"
               >
                 <CalendarDays size={15} /> Book a 30-min call
               </button>
@@ -280,7 +280,7 @@ export function ContactPage() {
                       href={contact.links.find((l) => l.kind === "whatsapp")?.href}
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[0.84rem] font-bold text-cream"
+                      className="inline-flex items-center gap-2 rounded-full bg-inverse px-5 py-2.5 text-[0.84rem] font-bold text-inverse-fg"
                     >
                       <MessageCircle size={14} /> Message me on WhatsApp
                     </a>
@@ -358,7 +358,7 @@ export function ContactPage() {
                             name: form.name,
                             email: form.email,
                           })}
-                          className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-[0.8rem] font-bold text-cream"
+                          className="inline-flex items-center gap-2 rounded-full bg-inverse px-4 py-2 text-[0.8rem] font-bold text-inverse-fg"
                         >
                           <Mail size={13} /> Open in email
                         </a>
@@ -554,7 +554,7 @@ export function ContactPage() {
                     <button
                       type="button"
                       onClick={() => scrollToId("project-brief")}
-                      className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2.5 text-[0.8rem] font-bold text-cream"
+                      className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-inverse px-4 py-2.5 text-[0.8rem] font-bold text-inverse-fg"
                     >
                       Write a brief instead
                       <ArrowUpRight size={13} strokeWidth={2.8} />

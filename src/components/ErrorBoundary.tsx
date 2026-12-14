@@ -30,7 +30,7 @@ export class ErrorBoundary extends Component<Props, State> {
                 this.setState({ error: null });
                 window.location.reload();
               }}
-              className="mt-4 rounded-full bg-ink px-5 py-2.5 text-[0.84rem] font-bold text-cream"
+              className="mt-4 rounded-full bg-inverse px-5 py-2.5 text-[0.84rem] font-bold text-inverse-fg"
             >
               Reload
             </button>

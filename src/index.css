@@ -109,6 +109,14 @@
   --color-accent-soft: #fbe3e8;
   --color-mint: #0f8a63;
 
+  /* Inverse = a panel that is DESIGNED to be dark, in both themes. Nav, ticker,
+     ROI, the final CTA and the dark button all sit on this. It must not follow
+     --color-ink: inverting ink turned every one of those panels into a white
+     slab on a black page, which is exactly how the first dark mode attempt
+     looked broken. */
+  --color-inverse: #10131a;
+  --color-inverse-fg: #eff1f4;
+
   /* aliases — same values, older names */
   --color-cream: var(--color-bg);
   --color-cream-deep: var(--color-bg-sunk);
@@ -126,6 +134,9 @@
 :root {
   --accent: #c9183b;
   --accent-2: #c9183b;
+  /* the fill behind white button labels; deeper than --accent in dark mode
+     so the white label stays readable (see the dark block) */
+  --accent-fill: #c9183b;
   --accent-ink: #ffffff;
   --accent-soft: #fbe3e8;
   /* every "hairline" uses this; it used to be a warm sand tone */
@@ -629,8 +640,13 @@ html[data-theme="dark"] {
   /* crimson needs lifting on a near-black page: #c9183b drops to roughly 3:1
      against #0b0d12, which fails body-text contrast. This is the same hue,
      brightened until it clears 4.5:1 for text and stays legible as a fill. */
+  /* Two accents, because one value cannot do both jobs on a dark page:
+     - --accent is for TEXT on the page (needs to be light: 6.25 on #0b0d12)
+     - --accent-fill is for BUTTONS carrying white labels (needs to be deep:
+       4.76 against white, where #ff5470 only manages 3.11 at body size) */
   --accent: #ff5470;
   --accent-2: #ff5470;
+  --accent-fill: #d92b50;
   --accent-deep: #e03457;
   --accent-soft: #2a1219;
   --accent-ink: #14060a;
@@ -638,6 +654,12 @@ html[data-theme="dark"] {
 
   /* mint is used for "positive", so it needs the same lift */
   --color-mint: #3ddc9a;
+
+  /* these panels stay dark — but not AS dark as the page, or they vanish into
+     it. Lifted to a step above the background, with the edge handled by the
+     existing hairline borders. */
+  --color-inverse: #1e242e;
+  --color-inverse-fg: #f2f4f8;
 }
 
 /* a dark page should not flash its light selection colour */

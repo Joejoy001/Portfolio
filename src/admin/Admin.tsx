@@ -164,7 +164,7 @@ export function Admin() {
       <div className="grid min-h-screen place-items-center bg-cream px-4">
         <div className="w-full max-w-sm">
           <div className="rounded-[1.75rem] border border-line bg-paper p-7 shadow-[0_40px_80px_-60px_rgba(16,19,26,.7)]">
-            <span className="grid h-11 w-11 place-items-center rounded-xl bg-ink text-cream">
+            <span className="grid h-11 w-11 place-items-center rounded-xl bg-inverse text-inverse-fg">
               <Lock size={18} />
             </span>
             <h1 className="display mt-5 text-[1.6rem] text-ink">Admin sign in</h1>
@@ -239,7 +239,7 @@ export function Admin() {
               )}
               <button
                 type="submit"
-                className="mt-1 rounded-full bg-[var(--accent)] px-5 py-3 text-[0.9rem] font-extrabold text-white transition-transform hover:-translate-y-0.5"
+                className="mt-1 rounded-full bg-[var(--accent-fill)] px-5 py-3 text-[0.9rem] font-extrabold text-white transition-transform hover:-translate-y-0.5"
               >
                 Enter admin
               </button>
@@ -313,7 +313,7 @@ export function Admin() {
           </button>
 
           <div className="flex items-center gap-2.5">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-ink text-cream">
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-inverse text-inverse-fg">
               <Gauge size={17} />
             </span>
             <div className="leading-tight">
@@ -341,7 +341,7 @@ export function Admin() {
               type="button"
               onClick={runPublish}
               disabled={publishing}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-2 text-[0.8rem] font-extrabold text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-fill)] px-4 py-2 text-[0.8rem] font-extrabold text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60"
             >
               <Rocket size={14} />
               {publishing ? "Publishing…" : "Publish"}
@@ -395,7 +395,7 @@ export function Admin() {
                 }}
                 className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-[0.84rem] font-bold transition-colors ${
                   tab === t.id
-                    ? "bg-ink text-cream"
+                    ? "bg-inverse text-inverse-fg"
                     : "text-ink/60 hover:bg-paper hover:text-ink"
                 }`}
               >
@@ -502,37 +502,37 @@ function Overview({
   return (
     <div className="grid gap-5">
       {/* welcome */}
-      <div className="relative overflow-hidden rounded-2xl bg-ink p-6 text-cream sm:p-8">
+      <div className="relative overflow-hidden rounded-2xl bg-inverse p-6 text-inverse-fg sm:p-8">
         <div aria-hidden className="absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[var(--accent)]/30 blur-3xl" />
         <div className="relative flex flex-wrap items-start justify-between gap-6">
           <div>
-            <p className="eyebrow text-cream/55">Welcome back</p>
-            <h1 className="display mt-2 text-[1.9rem] text-cream sm:text-[2.4rem]">Your site, under control.</h1>
-            <p className="mt-2 max-w-md text-[0.9rem] leading-relaxed text-cream/60">
+            <p className="eyebrow text-inverse-fg/55">Welcome back</p>
+            <h1 className="display mt-2 text-[1.9rem] text-inverse-fg sm:text-[2.4rem]">Your site, under control.</h1>
+            <p className="mt-2 max-w-md text-[0.9rem] leading-relaxed text-inverse-fg/60">
               Edit copy, swap photos, add projects and publish — every change previews instantly on the live site.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={() => onJump("hero")}
-                className="rounded-full bg-[var(--accent)] px-4 py-2.5 text-[0.82rem] font-extrabold text-white"
+                className="rounded-full bg-[var(--accent-fill)] px-4 py-2.5 text-[0.82rem] font-extrabold text-white"
               >
                 Edit the hero
               </button>
               <button
                 type="button"
                 onClick={onPublish}
-                className="rounded-full border border-white/20 px-4 py-2.5 text-[0.82rem] font-bold text-cream hover:bg-white/10"
+                className="rounded-full border border-white/20 px-4 py-2.5 text-[0.82rem] font-bold text-inverse-fg hover:bg-white/10"
               >
                 Publish changes
               </button>
             </div>
           </div>
           <div className="rounded-2xl bg-white/8 p-4 ring-1 ring-white/10">
-            <p className="eyebrow text-[0.58rem] text-cream/55">Site readiness</p>
-            <p className="display mt-1 text-[2.4rem] leading-none text-cream">
+            <p className="eyebrow text-[0.58rem] text-inverse-fg/55">Site readiness</p>
+            <p className="display mt-1 text-[2.4rem] leading-none text-inverse-fg">
               {score}
-              <span className="text-[1.2rem] text-cream/65">%</span>
+              <span className="text-[1.2rem] text-inverse-fg/65">%</span>
             </p>
             <div className="mt-2 h-1.5 w-36 overflow-hidden rounded-full bg-white/15">
               <div className="h-full rounded-full bg-[var(--accent)]" style={{ width: `${score}%` }} />
@@ -953,7 +953,7 @@ function TickerAdd({ onAdd }: { onAdd: (v: string) => void }) {
             setV("");
           }
         }}
-        className="shrink-0 rounded-full bg-ink px-4 text-[0.8rem] font-bold text-cream"
+        className="shrink-0 rounded-full bg-inverse px-4 text-[0.8rem] font-bold text-inverse-fg"
       >
         Add
       </button>
@@ -1531,10 +1531,10 @@ function ThemeEditor() {
 
       <Card title="Live check">
         <div className="flex flex-wrap items-center gap-3 rounded-xl bg-cream p-4">
-          <button className="rounded-full bg-[var(--accent)] px-5 py-2.5 text-[0.86rem] font-extrabold text-white">
+          <button className="rounded-full bg-[var(--accent-fill)] px-5 py-2.5 text-[0.86rem] font-extrabold text-white">
             Primary button
           </button>
-          <button className="rounded-full bg-ink px-5 py-2.5 text-[0.86rem] font-extrabold text-cream">Dark button</button>
+          <button className="rounded-full bg-inverse px-5 py-2.5 text-[0.86rem] font-extrabold text-inverse-fg">Dark button</button>
           <span className="rounded-full bg-[var(--accent-soft)] px-3 py-1.5 text-[0.76rem] font-bold text-[var(--accent)]">
             Tag
           </span>
@@ -1596,7 +1596,7 @@ function SettingsEditor({
                 const res = await publish();
                 onToast({ msg: res.message, ok: res.ok });
               }}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-2 text-[0.8rem] font-extrabold text-white"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-fill)] px-4 py-2 text-[0.8rem] font-extrabold text-white"
             >
               <Rocket size={14} /> Publish now
             </button>
@@ -1611,7 +1611,7 @@ function SettingsEditor({
       </Card>
 
       <Accordion title="Supabase setup — 3 minutes" desc="Paste this SQL once, then add the keys above." icon={<Settings size={15} />}>
-        <pre className="overflow-x-auto rounded-xl bg-ink p-4 font-mono text-[0.7rem] leading-relaxed text-cream/80">
+        <pre className="overflow-x-auto rounded-xl bg-inverse p-4 font-mono text-[0.7rem] leading-relaxed text-inverse-fg/80">
 {`create table if not exists public.site_content (
   id text primary key,
   data jsonb not null,
@@ -1715,7 +1715,7 @@ function InboxPanel({ onJump }: { onJump: (t: Tab) => void }) {
             <button
               type="button"
               onClick={() => onJump("settings")}
-              className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2.5 text-[0.82rem] font-bold text-cream"
+              className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-inverse px-4 py-2.5 text-[0.82rem] font-bold text-inverse-fg"
             >
               Open publishing settings <ArrowUpRight size={14} />
             </button>
@@ -1743,7 +1743,7 @@ function InboxPanel({ onJump }: { onJump: (t: Tab) => void }) {
                   type="button"
                   onClick={() => setFilter(f)}
                   className={`rounded-full px-3 py-1.5 text-[0.75rem] font-bold capitalize transition-colors ${
-                    filter === f ? "bg-ink text-cream" : "text-ink/62"
+                    filter === f ? "bg-inverse text-inverse-fg" : "text-ink/62"
                   }`}
                 >
                   {f}
@@ -1814,7 +1814,7 @@ function InboxPanel({ onJump }: { onJump: (t: Tab) => void }) {
               <div className="mt-3 flex items-center gap-2 border-t border-line pt-2.5">
                 <a
                   href={`mailto:${row.email}?subject=Re: your project enquiry`}
-                  className="rounded-full bg-ink px-3 py-1.5 text-[0.72rem] font-bold text-cream"
+                  className="rounded-full bg-inverse px-3 py-1.5 text-[0.72rem] font-bold text-inverse-fg"
                 >
                   Reply
                 </a>
@@ -1881,7 +1881,7 @@ function SecurityPanel() {
             type="button"
             onClick={() => void save()}
             disabled={busy}
-            className="mt-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-ink px-5 py-3 text-[0.86rem] font-extrabold text-cream disabled:opacity-60"
+            className="mt-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-inverse px-5 py-3 text-[0.86rem] font-extrabold text-inverse-fg disabled:opacity-60"
           >
             <Lock size={14} /> {busy ? "Saving…" : "Update password"}
           </button>

@@ -47,7 +47,7 @@ export function Portrait({ content, className = "", size = "hero" }: Props) {
             onError={() => setFailed(true)}
           />
         ) : (
-          <div className="grid h-full w-full place-items-center bg-[var(--accent)] text-white">
+          <div className="grid h-full w-full place-items-center bg-[var(--accent-fill)] text-white">
             <span className="display text-sm font-bold">{identity.monogram}</span>
           </div>
         )}
@@ -94,8 +94,8 @@ export function Portrait({ content, className = "", size = "hero" }: Props) {
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 1.1 }}
           className="absolute inset-x-3 bottom-3 flex justify-center"
         >
-          <div className="w-full rounded-xl bg-ink/92 px-4 py-2.5 text-center text-cream ring-1 ring-white/15 backdrop-blur-md">
-            <p className="eyebrow text-[0.8125rem] text-cream/55">Currently</p>
+          <div className="w-full rounded-xl bg-inverse/92 px-4 py-2.5 text-center text-inverse-fg ring-1 ring-white/15 backdrop-blur-md">
+            <p className="eyebrow text-[0.8125rem] text-inverse-fg/55">Currently</p>
             <p className="mt-0.5 text-[0.8125rem] font-bold leading-snug">{content.hero.currently}</p>
           </div>
         </motion.div>
