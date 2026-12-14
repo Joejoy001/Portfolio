@@ -38,6 +38,14 @@ type Lead = {
 
 export const LEADS_KEY = "ayomide.leads.v1";
 
+/** Web3Forms access key. Public by design — it is an alias for the inbox and
+    only allows sending mail to the owner, never reading submissions. Replaced
+    at build time by VITE_WEB3FORMS_KEY, with the literal as a safety net so a
+    missing env var cannot silently disable the form. */
+const WEB3FORMS_KEY =
+  (import.meta.env.VITE_WEB3FORMS_KEY as string | undefined)?.trim() ||
+  "REPLACE_WITH_WEB3FORMS_ACCESS_KEY";
+
 export function ContactPage() {
   const { contact, identity } = useContent();
   const [form, setForm] = useState({ name: "", email: "", need: needs[0], budget: budgets[0], details: "" });
@@ -115,46 +123,59 @@ export function ContactPage() {
     }
     setStored(storedAs);
 
-    // 2. Actually deliver it. The serverless function returns a specific code
-    //    for every failure mode; we surface it instead of faking success.
+    // 2. Actually deliver it. Web3Forms is called from the browser on purpose:
+    //    its server-side mode needs a paid plan and IP whitelisting, and the
+    //    access key is public by design (it only permits mailing this inbox).
+    //    It also lifts the domain requirement Resend imposes, which is what was
+    //    blocking delivery to a plain Gmail address.
     let delivered = false;
     let failure: { code: string; error: string; detail?: string } | null = null;
-    try {
-      const response = await fetch("/api/send-enquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          name: form.name,
-          email: form.email,
-          service: form.need,
-          budget: form.budget,
-          message: form.details || "(no details provided)",
-          source: "contact-page",
-          botTrap: (document.getElementById("bot-trap") as HTMLInputElement | null)?.value ?? "",
-        }),
-      });
-      const payload = (await response.json().catch(() => ({}))) as {
-        ok?: boolean;
-        delivered?: boolean;
-        code?: string;
-        error?: string;
-        /** Raw text from the email provider — the only way to tell an invalid
-            key from an unverified sender from a quota block. */
-        detail?: string;
+
+    if (!WEB3FORMS_KEY) {
+      failure = {
+        code: "not_configured",
+        error: "Email delivery is not configured yet.",
       };
-      delivered = Boolean(response.ok && payload.ok && payload.delivered);
-      if (!delivered) {
+    } else {
+      try {
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            subject: `New enquiry — ${form.need}`,
+            from_name: "Portfolio contact form",
+            name: form.name,
+            email: form.email,
+            service: form.need,
+            budget: form.budget,
+            message: form.details || "(no details provided)",
+            source: "contact-page",
+            // Web3Forms' own honeypot must be the literal string "true" when a
+            // bot fills it. Our hidden input has no value unless a bot writes one.
+            botcheck: (document.getElementById("bot-trap") as HTMLInputElement | null)?.value
+              ? "true"
+              : undefined,
+          }),
+        });
+        const payload = (await response.json().catch(() => ({}))) as {
+          success?: boolean;
+          message?: string;
+        };
+        delivered = Boolean(response.ok && payload.success);
+        if (!delivered) {
+          failure = {
+            code: `http_${response.status}`,
+            error: payload.message || "The mail service rejected the message.",
+            detail: `HTTP ${response.status} — ${payload.message ?? "(no message)"}`,
+          };
+        }
+      } catch (err) {
         failure = {
-          code: payload.code ?? `http_${response.status}`,
-          error: payload.error ?? "The message could not be delivered.",
-          detail: payload.detail,
+          code: "network",
+          error: err instanceof Error ? err.message : "Could not reach the mail service.",
         };
       }
-    } catch (err) {
-      failure = {
-        code: "network",
-        error: err instanceof Error ? err.message : "Could not reach the server.",
-      };
     }
 
     setSending(false);
