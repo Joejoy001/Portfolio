@@ -275,32 +275,14 @@ export function ContactPage() {
                     Thanks, {form.name.split(" ")[0] || "friend"} — I have it in my inbox and I reply personally,
                     usually within a day. Want to talk sooner? Reach me directly.
                   </p>
-                  <div className="mt-6 flex flex-wrap justify-center gap-2.5">
+                  <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                     <a
-                      href={mailtoFor(identity.email, {
-                        service: form.need,
-                        details: form.details,
-                        budget: form.budget,
-                        name: form.name,
-                        email: form.email,
-                      })}
-                      className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[0.84rem] font-bold text-cream"
-                    >
-                      <Mail size={14} /> Open in email
-                    </a>
-                    <a
-                      href={gmailComposeFor(identity.email, {
-                        service: form.need,
-                        details: form.details,
-                        budget: form.budget,
-                        name: form.name,
-                        email: form.email,
-                      })}
+                      href={contact.links.find((l) => l.kind === "whatsapp")?.href}
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-5 py-2.5 text-[0.84rem] font-bold text-ink"
+                      className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[0.84rem] font-bold text-cream"
                     >
-                      Open in Gmail
+                      <MessageCircle size={14} /> Message me on WhatsApp
                     </a>
                     <button
                       type="button"
