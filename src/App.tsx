@@ -7,6 +7,7 @@ import { AboutPage } from "./pages/AboutPage";
 import { PortfolioPage } from "./pages/PortfolioPage";
 import { ProjectPage } from "./pages/ProjectPage";
 import { ContactPage } from "./pages/ContactPage";
+import { FormPreview } from "./pages/FormPreview";
 import { lazy, Suspense } from "react";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { DriftField, Grain, PageFade, ScrollProgress } from "./components/Chrome";
@@ -62,6 +63,7 @@ function Shell() {
   else if (pathname === "/portfolio") page = <PortfolioPage />;
   else if (pathname.startsWith("/portfolio/")) page = <ProjectPage slug={pathname.replace("/portfolio/", "")} />;
   else if (pathname === "/contact") page = <ContactPage />;
+  else if (pathname === "/form-preview") page = <FormPreview />;
 
   return (
     <div className="flex min-h-screen flex-col">
