@@ -75,7 +75,7 @@ export function ApproachProgression({ steps }: { steps: ApproachStep[] }) {
                 className="relative"
               >
                 <div
-                  className="group relative flex h-full flex-col rounded-xl border bg-white p-4 transition-colors duration-300"
+                  className="group relative flex h-full flex-col rounded-xl border bg-paper p-4 transition-colors duration-300"
                   style={{ borderColor: shown ? "var(--color-line)" : "rgba(227,221,207,.55)" }}
                 >
                   <div className="flex items-start justify-between">
@@ -101,13 +101,13 @@ export function ApproachProgression({ steps }: { steps: ApproachStep[] }) {
 
       {/* ── the stage: follows whichever card has been dealt ───────────── */}
       <div className="mt-5">
-        <div className="relative overflow-hidden rounded-[1.4rem] border border-line bg-white p-6 shadow-[0_30px_70px_-60px_rgba(16,19,26,.6)] sm:p-7">
+        <div className="relative overflow-hidden rounded-[1.4rem] border border-line bg-paper p-6 shadow-[0_30px_70px_-60px_rgba(16,19,26,.6)] sm:p-7">
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0 opacity-[0.5]"
             style={{
               backgroundImage:
-                "linear-gradient(to right, rgba(16,19,26,.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(16,19,26,.055) 1px, transparent 1px)",
+                "linear-gradient(to right, color-mix(in srgb, var(--color-ink) 5.5%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--color-ink) 5.5%, transparent) 1px, transparent 1px)",
               backgroundSize: "26px 26px",
             }}
           />
@@ -125,7 +125,7 @@ export function ApproachProgression({ steps }: { steps: ApproachStep[] }) {
                 <motion.span
                   key={s.n}
                   className="h-[3px] flex-1 rounded-full"
-                  animate={{ backgroundColor: i < dealt ? "var(--accent)" : "rgba(16,19,26,.10)" }}
+                  animate={{ backgroundColor: i < dealt ? "var(--accent)" : "var(--color-line)" }}
                   transition={{ duration: 0.5, ease: ease.out }}
                 />
               ))}

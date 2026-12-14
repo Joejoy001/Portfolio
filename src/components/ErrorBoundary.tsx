@@ -19,7 +19,7 @@ export class ErrorBoundary extends Component<Props, State> {
     if (this.state.error) {
       return (
         <div className="container-x py-16">
-          <div className="mx-auto max-w-lg rounded-2xl border border-line bg-white p-6 text-center">
+          <div className="mx-auto max-w-lg rounded-2xl border border-line bg-paper p-6 text-center">
             <h2 className="display text-[1.3rem] text-ink">Something broke on this section.</h2>
             <p className="mt-2 text-[0.86rem] text-muted">
               Reload the page, or reset the content from the admin panel if it keeps happening.

@@ -36,10 +36,10 @@ function applyTheme(c: SiteContent) {
   root.style.setProperty("--accent", c.theme.accent);
   root.style.setProperty("--accent-soft", c.theme.accentSoft);
   root.style.setProperty("--radius-card", c.theme.radius);
-  const meta = document.querySelector('meta[name="theme-color"]');
-  // keep the browser chrome on the same cream the page actually opens on;
-  // this used to force #0F1115, darkening mobile UI above a light page
-  if (meta) meta.setAttribute("content", "#eff1f4");
+  // The browser chrome colour belongs to the theme, not to the site content.
+  // ThemeProvider (src/lib/theme.tsx) owns it now, so setting it here would
+  // overwrite a dark-mode visitor's chrome with light cream on every content
+  // load. Deliberately left to the theme layer.
 }
 
 export function SiteProvider({ children }: { children: ReactNode }) {

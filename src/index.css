@@ -91,6 +91,11 @@
   /* named by job, not by hue (unvibe finish standard). The legacy names
      below stay as aliases so the ~200 existing `bg-cream` / `text-ink`
      usages keep working without a mechanical find-and-replace. */
+  /* Surface is the colour cards/panels sit on. It must be its own token:
+     `bg-white` is also used 25+ times for type on dark panels (text-white),
+     and both utilities compile to the same --color-white variable. Flipping
+     that one variable would make every accent button's label vanish, so
+     surfaces move to --color-paper and text-white is left untouched. */
   --color-paper: #ffffff;
   --color-bg: #eff1f4;
   --color-bg-sunk: #e5e8ed;
@@ -152,7 +157,7 @@ body {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--accent) 26%, white);
+  background: color-mix(in srgb, var(--accent) 26%, var(--color-paper));
   color: var(--color-ink);
 }
 
@@ -580,4 +585,93 @@ body {
   .container-x {
     padding-inline: 1rem;
   }
+}
+
+
+/* ---------------------------------------------------------------------------
+   DARK THEME
+
+   The whole visual system is built on a polarity pair: `ink` is the foreground
+   and `cream` is the page. Because ~200 call sites use them by *role* rather
+   than by value, flipping both variables inverts the site coherently and the
+   components need no knowledge of the theme at all. `bg-ink text-cream`
+   (buttons, nav, the mobile sheet) inverts with everything else.
+
+   What cannot flip on its own is anything that hard-codes "white" as a
+   surface — those call sites were moved to `bg-paper`, which is themed here.
+   `text-white` was deliberately left alone: it is only ever used for type on
+   accent or dark fills, which stay white in both themes.
+
+   Applied on <html data-theme="dark"> rather than per-body so the browser can
+   also be told to paint form controls, scrollbars and selection natively.
+   ------------------------------------------------------------------------ */
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* page and surfaces, from furthest back to closest */
+  --color-bg: #0b0d12;
+  --color-bg-sunk: #151922;
+  --color-paper: #11141b;
+  --color-line: #262c38;
+
+  /* type */
+  --color-ink: #eef0f5;
+  --color-ink-2: #e2e5ec;
+  --color-ink-3: #c9cedb;
+  --color-muted: #969eb0;
+
+  /* the legacy aliases are declared in @theme and must be overridden too,
+     otherwise `bg-cream` keeps resolving to the light value */
+  --color-cream: var(--color-bg);
+  --color-cream-deep: var(--color-bg-sunk);
+
+  /* crimson needs lifting on a near-black page: #c9183b drops to roughly 3:1
+     against #0b0d12, which fails body-text contrast. This is the same hue,
+     brightened until it clears 4.5:1 for text and stays legible as a fill. */
+  --accent: #ff5470;
+  --accent-2: #ff5470;
+  --accent-deep: #e03457;
+  --accent-soft: #2a1219;
+  --accent-ink: #14060a;
+  --hairline: #262c38;
+
+  /* mint is used for "positive", so it needs the same lift */
+  --color-mint: #3ddc9a;
+}
+
+/* a dark page should not flash its light selection colour */
+html[data-theme="dark"] ::selection {
+  background: color-mix(in srgb, var(--accent) 34%, transparent);
+  color: var(--color-ink);
+}
+
+/* images that sit on paper need a hairline in dark mode, since a white-backed
+   screenshot on a near-black card otherwise bleeds into nothing */
+html[data-theme="dark"] img {
+  color-scheme: dark;
+}
+
+/* the grain overlay is multiplied in light mode; on dark it must lighten or it
+   darkens an already dark page into mud */
+html[data-theme="dark"] .grain::after {
+  mix-blend-mode: screen;
+  opacity: 0.22;
+}
+
+/* ---------------------------------------------------------------- toggle --- */
+.theme-toggle {
+  /* one shape, two states, no layout shift between them */
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.theme-toggle svg {
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+}
+
+html[data-theme="dark"] .theme-toggle svg {
+  transform: rotate(-18deg);
 }

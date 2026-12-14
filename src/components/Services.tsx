@@ -38,7 +38,7 @@ export function Services() {
                   className={`group relative flex h-full w-full flex-col overflow-hidden rounded-[1.5rem] border p-6 text-left transition-colors duration-300 ${
                     active
                       ? "border-ink bg-ink text-cream shadow-[0_40px_80px_-56px_rgba(16,19,26,.9)]"
-                      : "border-line bg-white hover:border-ink/25"
+                      : "border-line bg-paper hover:border-ink/25"
                   }`}
                 >
                   {/* ember wash on the active card */}
@@ -124,7 +124,7 @@ export function Services() {
             {deliverables.items.map((d) => (
               <StaggerItem key={d.title} className="h-full">
                 <Tilt className="h-full">
-                  <article className="group h-full rounded-[1.4rem] border border-line bg-white p-6 transition-colors hover:border-ink/20">
+                  <article className="group h-full rounded-[1.4rem] border border-line bg-paper p-6 transition-colors hover:border-ink/20">
                     <div className="flex items-center justify-between">
                       <motion.span
                         whileHover={reduced || !canHover ? undefined : { rotate: -8, scale: 1.08 }}

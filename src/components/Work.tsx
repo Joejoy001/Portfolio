@@ -81,7 +81,7 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
       >
         <Link
           to={`/portfolio/${project.slug}`}
-          className="group flex h-full flex-col overflow-hidden rounded-[1.6rem] border border-line bg-white transition-colors duration-300 hover:border-ink/20 hover:shadow-[0_44px_80px_-56px_rgba(16,19,26,.8)]"
+          className="group flex h-full flex-col overflow-hidden rounded-[1.6rem] border border-line bg-paper transition-colors duration-300 hover:border-ink/20 hover:shadow-[0_44px_80px_-56px_rgba(16,19,26,.8)]"
         >
           <div className="relative aspect-[16/10] overflow-hidden">
             <motion.div
@@ -98,7 +98,7 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
               )}
             </motion.div>
 
-            <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-[0.8125rem] font-bold uppercase tracking-[0.1em] text-ink backdrop-blur">
+            <span className="absolute left-3 top-3 rounded-full bg-paper/95 px-2.5 py-1 text-[0.8125rem] font-bold uppercase tracking-[0.1em] text-ink backdrop-blur">
               {project.category}
             </span>
 
@@ -166,7 +166,7 @@ export function WorkSection() {
             title={work.heading}
             intro={work.intro}
             actions={
-              <div className="relative flex flex-wrap gap-1 rounded-full border border-line bg-white p-1">
+              <div className="relative flex flex-wrap gap-1 rounded-full border border-line bg-paper p-1">
                 {cats.map((c) => (
                   <button
                     key={c}

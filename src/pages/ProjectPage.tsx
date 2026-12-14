@@ -74,7 +74,7 @@ export function ProjectPage({ slug }: { slug: string }) {
               <p className="mt-5 max-w-xl text-[1rem] leading-relaxed text-ink/62">{project.problem}</p>
 
               <div className="mt-7 grid max-w-lg gap-3 sm:grid-cols-2">
-                <div className="rounded-2xl border border-line bg-white p-4">
+                <div className="rounded-2xl border border-line bg-paper p-4">
                   <p className="eyebrow text-[0.8125rem] text-ink/65">Category</p>
                   <p className="mt-1.5 text-[0.82rem] font-semibold leading-snug text-ink/80">
                     {project.category}, {project.tools.length} tools
@@ -129,7 +129,7 @@ export function ProjectPage({ slug }: { slug: string }) {
         <Block icon={<TrendingUp size={17} />} kicker="Outcome & impact" title="What changed" delay={0.1}>
           <ul className="grid gap-2.5 sm:grid-cols-2">
             {project.impact.map((it) => (
-              <li key={it} className="flex gap-2.5 rounded-xl bg-white/60 p-3 ring-1 ring-line">
+              <li key={it} className="flex gap-2.5 rounded-xl bg-paper/60 p-3 ring-1 ring-line">
                 <span className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-[var(--accent)] text-white">
                   <Check size={10} strokeWidth={4} />
                 </span>
@@ -162,7 +162,7 @@ export function ProjectPage({ slug }: { slug: string }) {
 
           <Link
             to={`/portfolio/${next.slug}`}
-            className="group mt-6 flex items-center justify-between gap-4 rounded-2xl border border-line bg-white p-5 transition-colors hover:border-ink/25"
+            className="group mt-6 flex items-center justify-between gap-4 rounded-2xl border border-line bg-paper p-5 transition-colors hover:border-ink/25"
           >
             <div>
               <p className="eyebrow text-ink/62">Next project</p>
