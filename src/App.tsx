@@ -9,7 +9,7 @@ import { ProjectPage } from "./pages/ProjectPage";
 import { ContactPage } from "./pages/ContactPage";
 import { lazy, Suspense } from "react";
 import { ErrorBoundary } from "./components/ErrorBoundary";
-import { Grain, PageFade, ScrollProgress } from "./components/Chrome";
+import { DriftField, Grain, PageFade, ScrollProgress } from "./components/Chrome";
 
 /* A lazy chunk can fail to load when a deploy has replaced the hashed asset
    that this page's HTML points at (a stale tab, or a flaky network). Without
@@ -71,9 +71,10 @@ function Shell() {
       >
         Skip to content
       </a>
+      <DriftField />
       <Nav />
       <ScrollProgress />
-      <main id="main" className="flex-1">
+      <main id="main" className="relative z-[2] flex-1">
         <ErrorBoundary>
           <PageFade routeKey={pathname}>{page}</PageFade>
         </ErrorBoundary>
