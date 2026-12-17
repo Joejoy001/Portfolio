@@ -1,6 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://josephayomide-portfolio.vercel.app/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://josephayomide-portfolio.vercel.app/#/portfolio</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://josephayomide-portfolio.vercel.app/#/contact</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://josephayomide-portfolio.vercel.app/</loc></url>
+  <url><loc>https://josephayomide-portfolio.vercel.app/about</loc></url>
+  <url><loc>https://josephayomide-portfolio.vercel.app/services</loc></url>
+  <url><loc>https://josephayomide-portfolio.vercel.app/services/ai-automation-specialist</loc></url>
+  <url><loc>https://josephayomide-portfolio.vercel.app/services/no-code-automation</loc></url>
+  <url><loc>https://josephayomide-portfolio.vercel.app/services/ai-integration-developer</loc></url>
+  <url><loc>https://josephayomide-portfolio.vercel.app/services/n8n-workflow-automation</loc></url>
+  <url><loc>https://josephayomide-portfolio.vercel.app/services/chatbots-voice-agents</loc></url>
+  <url><loc>https://josephayomide-portfolio.vercel.app/services/crm-lead-automation</loc></url>
+  <url><loc>https://josephayomide-portfolio.vercel.app/portfolio</loc></url>
+  <url><loc>https://josephayomide-portfolio.vercel.app/contact</loc></url>
+  <url><loc>https://josephayomide-portfolio.vercel.app/portfolio/ticketing-sla-escalation</loc></url>
+  <url><loc>https://josephayomide-portfolio.vercel.app/portfolio/cold-email-outreach-lead-management</loc></url>
+  <url><loc>https://josephayomide-portfolio.vercel.app/portfolio/applicant-screening-interview-scheduling</loc></url>
+  <url><loc>https://josephayomide-portfolio.vercel.app/portfolio/blog-research-writing-seo</loc></url>
+  <url><loc>https://josephayomide-portfolio.vercel.app/portfolio/ats-resume-screening</loc></url>
 </urlset>

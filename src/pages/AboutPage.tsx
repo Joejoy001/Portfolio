@@ -18,6 +18,7 @@ import { ease } from "../lib/motion";
 export function AboutPage() {
   const c = useContent();
   const { identity, about, toolStack, approach } = c;
+  const publicLocation = /\bnigeria\b/i.test(identity.location) ? "Nigeria" : identity.location;
   const portrait = useImage(identity.aboutImage);
   const reduced = useReducedMotion();
 
@@ -59,7 +60,7 @@ export function AboutPage() {
             <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5">
               <span className="inline-flex items-center gap-1.5 text-[0.8125rem] font-bold text-ink/67">
                 <MapPin size={12} className="accent-text" />
-                {identity.location}
+                {publicLocation}
               </span>
               <span className="inline-flex items-center gap-1.5 text-[0.8125rem] font-bold text-ink/67">
                 <BadgeCheck size={12} className="accent-text" />
@@ -102,6 +103,11 @@ export function AboutPage() {
                 {para}
               </motion.p>
             ))}
+            {!about.intro.join(" ").toLowerCase().includes("remote") && (
+              <p className="mt-4 max-w-2xl text-[0.9rem] font-semibold text-muted">
+                Based in Nigeria, available for remote work worldwide.
+              </p>
+            )}
 
             {/* Mission / Vision sit beside the copy, as in the reference */}
             <div className="mt-8 grid gap-3 sm:grid-cols-2">

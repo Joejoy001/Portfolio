@@ -602,29 +602,23 @@ body {
 /* ---------------------------------------------------------------------------
    DARK THEME
 
-   The whole visual system is built on a polarity pair: `ink` is the foreground
-   and `cream` is the page. Because ~200 call sites use them by *role* rather
-   than by value, flipping both variables inverts the site coherently and the
-   components need no knowledge of the theme at all. `bg-ink text-cream`
-   (buttons, nav, the mobile sheet) inverts with everything else.
+   Dark mode uses explicit semantic tokens: a pure-black page canvas, near-black
+   paper surfaces, readable foreground text, and dedicated accent colors. Do
+   not blindly invert every token; purpose-built dark panels and white labels on
+   accent buttons keep their intended appearance in both themes.
 
-   What cannot flip on its own is anything that hard-codes "white" as a
-   surface — those call sites were moved to `bg-paper`, which is themed here.
-   `text-white` was deliberately left alone: it is only ever used for type on
-   accent or dark fills, which stay white in both themes.
-
-   Applied on <html data-theme="dark"> rather than per-body so the browser can
-   also be told to paint form controls, scrollbars and selection natively.
+   Applied on <html data-theme="dark"> so the browser can also paint form
+   controls, scrollbars and selection natively.
    ------------------------------------------------------------------------ */
 
 html[data-theme="dark"] {
   color-scheme: dark;
 
   /* page and surfaces, from furthest back to closest */
-  --color-bg: #0b0d12;
-  --color-bg-sunk: #151922;
-  --color-paper: #11141b;
-  --color-line: #262c38;
+  --color-bg: #000000;
+  --color-bg-sunk: #080808;
+  --color-paper: #0d0d0d;
+  --color-line: #242424;
 
   /* type */
   --color-ink: #eef0f5;
@@ -637,13 +631,9 @@ html[data-theme="dark"] {
   --color-cream: var(--color-bg);
   --color-cream-deep: var(--color-bg-sunk);
 
-  /* crimson needs lifting on a near-black page: #c9183b drops to roughly 3:1
-     against #0b0d12, which fails body-text contrast. This is the same hue,
-     brightened until it clears 4.5:1 for text and stays legible as a fill. */
-  /* Two accents, because one value cannot do both jobs on a dark page:
-     - --accent is for TEXT on the page (needs to be light: 6.25 on #0b0d12)
-     - --accent-fill is for BUTTONS carrying white labels (needs to be deep:
-       4.76 against white, where #ff5470 only manages 3.11 at body size) */
+  /* Two accents, because one value cannot do both jobs on a pure-black page:
+     - --accent is the lighter red for readable text and small marks
+     - --accent-fill stays deeper so white button labels remain legible. */
   --accent: #ff5470;
   --accent-2: #ff5470;
   --accent-fill: #d92b50;

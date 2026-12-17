@@ -21,6 +21,7 @@ type Props = {
  */
 export function Portrait({ content, className = "", size = "hero" }: Props) {
   const { identity } = content;
+  const publicLocation = /\bnigeria\b/i.test(identity.location) ? "Nigeria" : identity.location;
   const [failed, setFailed] = useState(false);
   const imgSrc = useImage(identity.heroImage);
   const hasImage = Boolean(imgSrc) && !failed;
@@ -105,7 +106,7 @@ export function Portrait({ content, className = "", size = "hero" }: Props) {
       <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5">
         <span className="inline-flex items-center gap-1.5 text-[0.8125rem] font-bold text-ink/67">
           <MapPin size={12} className="accent-text" />
-          {identity.location}
+          {publicLocation}
         </span>
         <span className="inline-flex items-center gap-1.5 text-[0.8125rem] font-bold text-ink/67">
           <BadgeCheck size={12} className="accent-text" />

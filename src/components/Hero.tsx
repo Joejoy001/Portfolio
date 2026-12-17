@@ -14,9 +14,10 @@ import { useRef } from "react";
  *
  * Composition follows the approved art: a centred stack — availability pill,
  * "Hi, I'm" then the name in a large italic serif with a hand-drawn rule under
- * it, the role line, then the portrait between two tilted cards. The signature
- * rule, the ring doodles and the dotted availability row are the project's one
- * repeating idea, so they live here rather than being scattered site-wide.
+ * it, the role title, and then the portrait between two side cards. The location
+ * line stays off the title stack. The signature rule, ring doodles, and dotted
+ * availability row are the project's one repeating idea, so they live here
+ * rather than being scattered site-wide.
  *
  * Mobile order is deliberate: pill, headline, portrait, then the two cards.
  * The art puts the quote on the left, but on a phone that would push the face
@@ -82,44 +83,45 @@ export function Hero() {
 
         {/* headline */}
         <div className="mt-5 text-center sm:mt-7">
-          <motion.p
-            className="display text-[clamp(1.9rem,5vw,2.9rem)] leading-none text-ink"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: ease.out, delay: 0.08 }}
-          >
-            {lead}
-          </motion.p>
-
-          <motion.div
-            className="relative mx-auto mt-1 inline-block max-w-full"
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: ease.out, delay: 0.2 }}
-          >
-            <span className="accent-word block text-[clamp(2.6rem,9.2vw,5.6rem)] leading-[0.98]">
-              {name}
-            </span>
-            {/* the hand-drawn rule — the site's one signature mark */}
-            <motion.svg
-              viewBox="0 0 300 12"
-              preserveAspectRatio="none"
-              aria-hidden
-              className="absolute -bottom-1 left-0 h-[7px] w-full text-[var(--accent)]/55"
-              initial={{ clipPath: "inset(0 100% 0 0)" }}
-              animate={{ clipPath: "inset(0 0% 0 0)" }}
-              transition={{ duration: 1.2, ease: ease.out, delay: 0.9 }}
+          <h1 className="m-0">
+            <motion.span
+              className="display block text-[clamp(1.9rem,5vw,2.9rem)] leading-none text-ink"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: ease.out, delay: 0.08 }}
             >
-              <path
-                d="M2 8C56 3 120 1.5 178 4c34 1.5 76 2.5 120 1"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.8"
-                strokeLinecap="round"
-              />
-            </motion.svg>
-          </motion.div>
+              {lead}
+            </motion.span>
 
+            <motion.span
+              className="relative mx-auto mt-1 inline-block max-w-full"
+              initial={{ opacity: 0, y: 22 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, ease: ease.out, delay: 0.2 }}
+            >
+              <span className="accent-word block text-[clamp(2.6rem,9.2vw,5.6rem)] leading-[0.98]">
+                {name}
+              </span>
+              {/* the hand-drawn rule — the site's one signature mark */}
+              <motion.svg
+                viewBox="0 0 300 12"
+                preserveAspectRatio="none"
+                aria-hidden
+                className="absolute -bottom-1 left-0 h-[7px] w-full text-[var(--accent)]/55"
+                initial={{ clipPath: "inset(0 100% 0 0)" }}
+                animate={{ clipPath: "inset(0 0% 0 0)" }}
+                transition={{ duration: 1.2, ease: ease.out, delay: 0.9 }}
+              >
+                <path
+                  d="M2 8C56 3 120 1.5 178 4c34 1.5 76 2.5 120 1"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.8"
+                  strokeLinecap="round"
+                />
+              </motion.svg>
+            </motion.span>
+          </h1>
           <motion.p
             className="mt-5 font-mono text-[0.78rem] tracking-[0.02em] text-ink/62"
             initial={{ opacity: 0 }}
@@ -150,7 +152,7 @@ export function Hero() {
               className="relative mx-auto w-full max-w-[21rem] rounded-2xl border border-line bg-paper p-4 shadow-[0_24px_50px_-42px_rgba(16,19,26,.85)] sm:p-5"
             >
               <Quote size={18} className="accent-text" strokeWidth={2.8} />
-              <blockquote className="mt-2.5 text-[0.8rem] leading-relaxed text-ink/75">
+              <blockquote className="mt-2.5 text-[0.8rem] font-medium leading-relaxed text-ink/85">
                 {hero.quote}
               </blockquote>
               <figcaption className="mt-3 flex items-center gap-2 border-t border-line pt-2.5">
@@ -172,34 +174,35 @@ export function Hero() {
           <motion.div
             style={reduced ? undefined : { y: cardLift }}
             className="order-3 sm:self-center"
-            initial={{ opacity: 0, x: 18, rotate: 2.4 }}
-            animate={{ opacity: 1, x: 0, rotate: 1.4 }}
+            initial={{ opacity: 0, x: 18, rotate: 0 }}
+            animate={{ opacity: 1, x: 0, rotate: 0 }}
             transition={{ duration: 1, ease: ease.out, delay: 0.8 }}
           >
             <motion.div
-              whileHover={reduced || !canHover ? undefined : { rotate: 0, y: -3 }}
+              whileHover={reduced || !canHover ? undefined : { y: -3 }}
               transition={{ type: "spring", stiffness: 220, damping: 20 }}
-              className="relative mx-auto w-full max-w-[20rem] rounded-2xl border border-line bg-paper p-4 text-right shadow-[0_24px_50px_-42px_rgba(16,19,26,.85)] sm:ml-auto sm:p-5"
+              className="relative mx-auto w-full max-w-[21rem] rounded-2xl border border-line bg-paper p-5 text-left shadow-[0_24px_50px_-42px_rgba(16,19,26,.85)] sm:ml-auto sm:p-6"
             >
-              <div className="flex justify-end gap-1 text-[var(--accent)]">
+              <div className="flex gap-1.5 text-[var(--accent)]" aria-hidden="true">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <motion.span
                     key={i}
                     initial={{ opacity: 0, scale: 0.5 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: 0.9 + i * 0.05, type: "spring", stiffness: 380, damping: 20 }}
+                    aria-hidden="true"
                   >
-                    <Star size={12} fill="currentColor" strokeWidth={0} />
+                    <Star size={14} fill="currentColor" strokeWidth={0} />
                   </motion.span>
                 ))}
               </div>
-              <p className="display mt-2 text-[2.15rem] leading-none text-ink">
+              <p className="display mt-3 text-[2.65rem] leading-none text-ink">
                 <Counter to={headline.to ?? 12} suffix={headline.suffix ?? "+"} decimals={headline.decimals ?? 0} />
               </p>
-              <p className="mt-1 font-mono text-[0.75rem] font-medium uppercase tracking-[0.14em] text-ink/65">
+              <p className="mt-1.5 font-sans text-[0.9rem] font-bold text-ink/85">
                 {headline.label}
               </p>
-              <p className="mt-3 border-t border-line pt-3 text-[0.78rem] leading-relaxed text-ink/62">
+              <p className="mt-4 border-t border-line pt-3 font-sans text-[0.9rem] font-medium leading-relaxed text-ink/80">
                 {hero.subhead}
               </p>
             </motion.div>

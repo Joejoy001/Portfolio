@@ -1,6 +1,7 @@
 import { SiteProvider } from "./lib/store";
 import { ThemeProvider } from "./lib/theme";
-import { RouterProvider, useLocation } from "./lib/router";
+import { Link, RouterProvider, useLocation } from "./lib/router";
+import { RouteSeo } from "./components/RouteSeo";
 import { Nav } from "./components/Nav";
 import { Footer } from "./components/Footer";
 import { Home } from "./pages/Home";
@@ -8,6 +9,8 @@ import { AboutPage } from "./pages/AboutPage";
 import { PortfolioPage } from "./pages/PortfolioPage";
 import { ProjectPage } from "./pages/ProjectPage";
 import { ContactPage } from "./pages/ContactPage";
+import { ServiceLandingPage, ServicesHubPage } from "./pages/ServicesPage";
+import { getServiceLanding } from "./lib/servicePages";
 import { lazy, Suspense } from "react";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { DriftField, Grain, PageFade, ScrollProgress } from "./components/Chrome";
@@ -26,6 +29,27 @@ const Admin = lazy(() =>
     }),
 );
 
+function NotFoundPage() {
+  const { pathname } = useLocation();
+  return (
+    <section className="container-x grid min-h-[70vh] content-center py-24 text-center">
+      <p className="eyebrow text-muted">404 · Page not found</p>
+      <h1 className="display mx-auto mt-3 max-w-2xl text-[clamp(2.2rem,5vw,3.8rem)] text-ink">
+        This page isn’t here.
+      </h1>
+      <p className="mx-auto mt-4 max-w-lg text-[1rem] leading-relaxed text-muted">
+        The address <code className="font-mono text-[0.9em]">{pathname}</code> may have changed or may be incorrect.
+      </p>
+      <Link
+        to="/"
+        className="mx-auto mt-7 inline-flex items-center justify-center rounded-full bg-[var(--accent-fill)] px-5 py-3 text-[0.9rem] font-bold text-white"
+      >
+        Back to the homepage
+      </Link>
+    </section>
+  );
+}
+
 function Shell() {
   const { pathname } = useLocation();
 
@@ -40,7 +64,7 @@ function Shell() {
                 Loading the admin…
               </p>
               <a
-                href="/#/"
+                href="/"
                 className="mt-3 inline-block text-[0.82rem] font-bold text-[var(--accent)] underline underline-offset-4"
               >
                 Stuck? Back to the site
@@ -60,9 +84,14 @@ function Shell() {
 
   let page = <Home />;
   if (pathname === "/about") page = <AboutPage />;
-  else if (pathname === "/portfolio") page = <PortfolioPage />;
-  else if (pathname.startsWith("/portfolio/")) page = <ProjectPage slug={pathname.replace("/portfolio/", "")} />;
+  else if (pathname === "/services") page = <ServicesHubPage />;
+  else if (pathname.startsWith("/services/")) {
+    const service = getServiceLanding(pathname.slice("/services/".length));
+    page = service ? <ServiceLandingPage service={service} /> : <NotFoundPage />;
+  } else if (pathname === "/portfolio") page = <PortfolioPage />;
+  else if (pathname.startsWith("/portfolio/")) page = <ProjectPage slug={pathname.slice("/portfolio/".length)} />;
   else if (pathname === "/contact") page = <ContactPage />;
+  else if (pathname !== "/") page = <NotFoundPage />;
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -91,6 +120,7 @@ export default function App() {
     <RouterProvider>
       <ThemeProvider>
         <SiteProvider>
+          <RouteSeo />
           <Shell />
         </SiteProvider>
       </ThemeProvider>

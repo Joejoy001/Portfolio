@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Joseph Ayomide — AI Automation Specialist</title>
+    <title>AI Automation Specialist in Nigeria | Ayomide Joseph</title>
     <meta
       name="description"
-      content="AI Automation Specialist and Workflow Strategist. I help businesses build systems that remove repetitive work and scale without extra effort."
+      content="Based in Nigeria and working remotely worldwide, I build n8n workflows, AI agents and CRM automations that reduce manual work for growing teams."
     />
     <meta name="theme-color" content="#eff1f4" />
     <!--
@@ -27,38 +27,245 @@
                 : "light";
           document.documentElement.setAttribute("data-theme", theme);
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute("content", theme === "dark" ? "#0b0d12" : "#eff1f4");
+          if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#eff1f4");
         } catch (e) {
           document.documentElement.setAttribute("data-theme", "light");
         }
       })();
     </script>
-    <meta property="og:title" content="Joseph Ayomide — AI Automation Specialist" />
+    <meta property="og:title" content="AI Automation Specialist in Nigeria | Ayomide Joseph" />
     <meta
       property="og:description"
-      content="AI workflows, agents, CRM systems, lead qualification, customer support and payment verification — built to save your team time."
+      content="Based in Nigeria and working remotely worldwide, I build n8n workflows, AI agents and CRM automations that reduce manual work for growing teams."
     />
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <!-- the headline face loads first so the name never flashes unstyled -->
+    <!-- the headline face loads first so the hero never flashes unstyled -->
     <link rel="preload" as="font" type="font/woff2" href="/assets/source-serif-4-latin-400-normal.woff2" crossorigin />
     <link rel="preload" as="image" href="/portraits/about.webp" fetchpriority="high" />
     <link rel="canonical" href="https://josephayomide-portfolio.vercel.app/" />
-    <meta name="author" content="Joseph Ayomide" />
-    <meta name="robots" content="index,follow" />
-    <meta property="og:site_name" content="Joseph Ayomide" />
+    <meta name="author" content="Ayomide Joseph" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:url" content="https://josephayomide-portfolio.vercel.app/" />
+    <meta property="og:site_name" content="Ayomide Joseph" />
+    <meta property="og:image" content="https://josephayomide-portfolio.vercel.app/portraits/hero.webp" />
+    <meta property="og:image:alt" content="Ayomide Joseph, AI Automation Specialist" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">
+    <meta name="twitter:title" content="AI Automation Specialist in Nigeria | Ayomide Joseph" />
+    <meta name="twitter:description" content="Based in Nigeria and working remotely worldwide, I build n8n workflows, AI agents and CRM automations that reduce manual work for growing teams." />
+    <meta name="twitter:image" content="https://josephayomide-portfolio.vercel.app/portraits/hero.webp" />
+    <!-- Keep crawler metadata correct even before the React app hydrates. -->
+    <script>
+      (function () {
+        var base = "https://josephayomide-portfolio.vercel.app";
+        var path = window.location.pathname.replace(/\/+$/, "") || "/";
+        if (window.location.hash.startsWith("#/")) {
+          try {
+            path = new URL(window.location.hash.slice(1), window.location.origin).pathname.replace(/\/+$/, "") || "/";
+          } catch (_) {}
+        }
+        var pages = {
+          "/": {
+            title: "AI Automation Specialist in Nigeria | Ayomide Joseph",
+            description: "Based in Nigeria and working remotely worldwide, I build n8n workflows, AI agents and CRM automations that reduce manual work for growing teams."
+          },
+          "/about": {
+            title: "About Ayomide Joseph | AI Automation Specialist",
+            description: "Learn about Ayomide Joseph, an AI automation specialist based in Nigeria and working remotely with clients worldwide."
+          },
+          "/portfolio": {
+            title: "AI Automation Projects & Case Studies | Ayomide Joseph",
+            description: "Explore real-world n8n workflows, AI agents, CRM automations and business systems, with the problem, approach and result behind each project."
+          },
+          "/contact": {
+            title: "Remote AI Automation Specialist in Nigeria | Ayomide Joseph",
+            description: "Need an AI workflow, n8n build, CRM integration or support agent? Contact Ayomide Joseph in Nigeria, working remotely with clients worldwide."
+          },
+          "/services": {
+            title: "AI Automation Services | n8n, Integrations, CRM & AI Agents",
+            description: "Explore AI automation, no-code workflows, n8n, AI integrations, chatbots, voice agents and CRM lead systems. Based in Nigeria; remote worldwide."
+          }
+        };
+        var servicePages = {
+          "/services/ai-automation-specialist": {
+            title: "AI Automation Specialist in Nigeria | Ayomide Joseph",
+            description: "An AI automation specialist based in Nigeria, working remotely worldwide. Build workflows, agents and integrations around the work your team actually does.",
+            serviceType: "AI Automation Specialist"
+          },
+          "/services/no-code-automation": {
+            title: "No-Code & Low-Code Automation | Nigeria & Remote",
+            description: "No-code and low-code automation with n8n, Make and Zapier. Based in Nigeria and available remotely worldwide for app integrations and business workflows.",
+            serviceType: "No-Code & Low-Code Automation"
+          },
+          "/services/ai-integration-developer": {
+            title: "AI Integration Developer in Nigeria | Ayomide Joseph",
+            description: "AI integration development for real business workflows: connect AI models, APIs and existing apps. Based in Nigeria, working remotely worldwide.",
+            serviceType: "AI Integration Developer"
+          },
+          "/services/n8n-workflow-automation": {
+            title: "n8n Workflow Automation Specialist | Nigeria & Remote",
+            description: "n8n workflow automation for lead routing, app integrations and operations. Nigeria-based, available for remote projects worldwide.",
+            serviceType: "n8n & Workflow Automation"
+          },
+          "/services/chatbots-voice-agents": {
+            title: "AI Chatbots & Voice Agents | Nigeria & Remote",
+            description: "Build AI chatbots and voice agents for FAQs, lead qualification and booking. Based in Nigeria, working remotely with clients worldwide.",
+            serviceType: "AI Chatbots & Voice Agents"
+          },
+          "/services/crm-lead-automation": {
+            title: "CRM & Lead Automation in Nigeria | Ayomide Joseph",
+            description: "Automate lead capture, CRM updates, assignment and follow-up. Based in Nigeria and open to remote CRM and sales workflow projects worldwide.",
+            serviceType: "CRM & Lead Automation"
+          }
+        };
+        var projects = {
+          "/portfolio/ticketing-sla-escalation": {
+            title: "Ticketing & SLA Escalation System | AI Automation Case Study",
+            description: "See how an AI-powered ticketing workflow triages complaints, catches duplicate requests and escalates overdue service tickets."
+          },
+          "/portfolio/cold-email-outreach-lead-management": {
+            title: "AI Cold Email & Lead Management | Automation Case Study",
+            description: "A case study of AI-assisted cold email personalization, lead tracking, reply monitoring and opt-out handling with n8n."
+          },
+          "/portfolio/applicant-screening-interview-scheduling": {
+            title: "Applicant Screening & Interview Scheduling | Case Study",
+            description: "Explore an automated applicant screening and interview scheduling workflow that acknowledges candidates and routes unclear cases to people."
+          },
+          "/portfolio/blog-research-writing-seo": {
+            title: "AI Blog Research & SEO Workflow | Automation Case Study",
+            description: "A human-reviewed AI workflow for topic research, article drafting, editing and search metadata."
+          },
+          "/portfolio/ats-resume-screening": {
+            title: "AI Resume Screening & Recruitment Automation | Case Study",
+            description: "See an AI-assisted ATS workflow for resume screening, recruiter alerts and human-led hiring decisions."
+          }
+        };
+        var meta = pages[path] || projects[path] || servicePages[path];
+        var admin = path === "/admin" || path.indexOf("/admin/") === 0;
+        window.__routeSeo = { base: base, path: path, meta: meta || null, admin: admin, servicePages: servicePages };
+        var robots = document.querySelector('meta[name="robots"]');
+        if (!meta && !admin) robots.content = "noindex, follow";
+        if (admin) robots.content = "noindex, nofollow";
+        if (meta) {
+          document.title = meta.title;
+          document.querySelector('meta[name="description"]').content = meta.description;
+          document.querySelector('meta[property="og:title"]').content = meta.title;
+          document.querySelector('meta[property="og:description"]').content = meta.description;
+          document.querySelector('meta[property="og:url"]').content = base + path;
+          document.querySelector('meta[name="twitter:title"]').content = meta.title;
+          document.querySelector('meta[name="twitter:description"]').content = meta.description;
+        } else {
+          document.title = admin ? "Admin | Ayomide Joseph" : "Page not found | Ayomide Joseph";
+          document.querySelector('meta[name="description"]').content = admin
+            ? "Private site administration."
+            : "The page you requested could not be found.";
+        }
+        if (admin || !meta) {
+          document.querySelector('link[rel="canonical"]').remove();
+        } else {
+          document.querySelector('link[rel="canonical"]').href = base + (path === "/" ? "/" : path);
+        }
+      })();
+    </script>
+    <script id="site-structured-data" type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Joseph Ayomide",
-        "jobTitle": "AI Automation Specialist",
-        "description": "AI Automation Specialist and Workflow Strategist. I help businesses build systems that remove repetitive work and scale without extra effort.",
-        "url": "https://josephayomide-portfolio.vercel.app/",
-        "sameAs": ["https://www.linkedin.com/in/joseph-ayomide/"],
-        "knowsAbout": ["AI automation", "n8n", "workflow automation", "AI agents", "CRM automation"]
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://josephayomide-portfolio.vercel.app/#website",
+            "url": "https://josephayomide-portfolio.vercel.app/",
+            "name": "Ayomide Joseph",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://josephayomide-portfolio.vercel.app/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://josephayomide-portfolio.vercel.app/#person",
+            "name": "Ayomide Joseph",
+            "jobTitle": "AI Automation Specialist",
+            "description": "Based in Nigeria and working remotely worldwide, I build n8n workflows, AI agents and CRM automations that reduce manual work for growing teams.",
+            "homeLocation": { "@type": "Country", "name": "Nigeria" },
+            "url": "https://josephayomide-portfolio.vercel.app/",
+            "image": "https://josephayomide-portfolio.vercel.app/portraits/hero.webp",
+            "sameAs": ["https://www.linkedin.com/in/joseph-ayomide/"],
+            "knowsAbout": ["AI automation specialist", "no-code and low-code automation", "AI integration development", "n8n workflow automation", "AI chatbots", "voice agents", "CRM and lead automation"]
+          }
+        ]
       }
+    </script>
+    <script>
+      (function () {
+        var route = window.__routeSeo;
+        if (!route || (route.path !== "/services" && !(route.meta && route.meta.serviceType))) return;
+        var structuredData = document.getElementById("site-structured-data");
+        if (!structuredData) return;
+
+        var graph = [];
+        try {
+          graph = JSON.parse(structuredData.textContent || "{}")["@graph"] || [];
+        } catch (_) {}
+
+        var pageUrl = route.base + route.path;
+        var serviceId = pageUrl + "#service";
+        var page = {
+          "@type": route.path === "/services" ? "CollectionPage" : "WebPage",
+          "@id": pageUrl + "#webpage",
+          url: pageUrl,
+          name: route.meta.title,
+          description: route.meta.description,
+          inLanguage: "en",
+          isPartOf: { "@id": route.base + "/#website" },
+          about: { "@id": route.base + "/#person" }
+        };
+
+        if (route.path === "/services") {
+          var serviceEntries = Object.keys(route.servicePages)
+            .filter(function (path) { return path.indexOf("/services/") === 0; })
+            .map(function (path, index) {
+              return {
+                "@type": "ListItem",
+                position: index + 1,
+                name: route.servicePages[path].serviceType,
+                url: route.base + path
+              };
+            });
+          page.mainEntity = { "@id": pageUrl + "#service-list" };
+          graph.push({
+            "@type": "ItemList",
+            "@id": pageUrl + "#service-list",
+            name: "AI automation services",
+            numberOfItems: serviceEntries.length,
+            itemListOrder: "https://schema.org/ItemListOrderAscending",
+            itemListElement: serviceEntries
+          });
+        } else {
+          page.mainEntity = { "@id": serviceId };
+          graph.push({
+            "@type": "Service",
+            "@id": serviceId,
+            name: route.meta.serviceType,
+            serviceType: route.meta.serviceType,
+            description: route.meta.description,
+            url: pageUrl,
+            provider: { "@id": route.base + "/#person" }
+          });
+        }
+
+        graph.push(page);
+        graph.push({
+          "@type": "BreadcrumbList",
+          "@id": pageUrl + "#breadcrumb",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: route.base + "/" },
+            { "@type": "ListItem", position: 2, name: "Services", item: route.base + "/services" }
+          ].concat(route.meta.serviceType ? [
+            { "@type": "ListItem", position: 3, name: route.meta.serviceType, item: pageUrl }
+          ] : [])
+        });
+
+        structuredData.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
+      })();
     </script>
   </head>
   <body>

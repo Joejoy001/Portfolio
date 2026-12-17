@@ -1,7 +1,5 @@
 User-agent: *
 Allow: /
-
-# Admin panel is private tooling, keep it out of search results
-Disallow: /#/admin
+Disallow: /admin
 
 Sitemap: https://josephayomide-portfolio.vercel.app/sitemap.xml

@@ -73,9 +73,6 @@ export function SiteProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     applyTheme(state.content);
-    document.title = state.content.seo.title || defaultContent.seo.title;
-    const desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute("content", state.content.seo.description);
   }, [state.content]);
 
   const commit = useCallback((next: SiteContent) => {

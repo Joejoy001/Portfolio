@@ -48,6 +48,9 @@ const WEB3FORMS_KEY =
 
 export function ContactPage() {
   const { contact, identity } = useContent();
+  const contactIntro = /remote|worldwide/i.test(contact.intro)
+    ? contact.intro
+    : `${contact.intro} I'm based in Nigeria and work remotely with clients worldwide.`;
   const [form, setForm] = useState({ name: "", email: "", need: needs[0], budget: budgets[0], details: "" });
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
@@ -213,7 +216,7 @@ export function ContactPage() {
             <h1 className="display mt-3 max-w-2xl text-[clamp(2.3rem,5.6vw,4rem)] text-ink">
               Let's build something <span className="accent-word">smarter.</span>
             </h1>
-            <p className="mt-4 max-w-2xl text-[1.02rem] leading-relaxed text-muted">{contact.intro}</p>
+            <p className="mt-4 max-w-2xl text-[1.02rem] leading-relaxed text-muted">{contactIntro}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <button
                 type="button"

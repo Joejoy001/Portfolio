@@ -186,7 +186,7 @@ export const defaultContent: SiteContent = {
     role2: "Workflow Strategist",
     email: "Josephayomide013@gmail.com",
     monogram: "AJ",
-    location: "Lagos, Nigeria",
+    location: "Nigeria",
     availability: "Available for new projects",
     heroImage: "/portraits/about.webp",
     aboutImage: "/portraits/about-transparent.webp",
@@ -202,7 +202,7 @@ export const defaultContent: SiteContent = {
     titleName: "Ayomide Joseph",
     titleTail: "",
     subhead:
-      "AI Automation Specialist and Workflow Strategist. I help businesses build systems that remove repetitive work and scale without extra effort.",
+      "Based in Nigeria and working remotely with clients anywhere, I build AI workflows and systems that reduce repetitive work and help businesses grow.",
     quoteLabel: "",
     quote:
       "I build AI workflows, agents, CRM systems, lead qualification, customer support and payment verification. The goal is the same each time: save your team time and keep operations running smoothly.",
@@ -214,7 +214,7 @@ export const defaultContent: SiteContent = {
     eyebrow: "About",
     heading: "I build systems that help businesses work smarter.",
     intro: [
-      "I'm an AI automation specialist who helps businesses eliminate repetitive work, streamline operations, and scale with confidence. My focus is building AI-powered workflows, intelligent agents, and premium digital experiences that deliver measurable ROI.",
+      "I'm an AI automation specialist based in Nigeria, working remotely with clients anywhere. I help businesses eliminate repetitive work, streamline operations, and scale with confidence through AI-powered workflows, agents, and digital systems.",
       "From discovery and system design to deployment, optimization, and ongoing support, I combine strategic thinking with technical precision — turning complex challenges into elegant automated solutions.",
     ],
     mission: "Eliminate repetitive work through intelligent automation",
@@ -405,7 +405,7 @@ export const defaultContent: SiteContent = {
     kicker: "Contact",
     heading: "Let's build something smarter.",
     intro:
-      "Whether you need an AI automation system, a business workflow, a website, or a custom digital solution — I'd love to hear about your project.",
+      "Whether you need an AI automation system, a business workflow, a website, or a custom digital solution — I'd love to hear about your project. I'm based in Nigeria and work remotely with clients anywhere.",
     links: [
       {
         label: "LinkedIn",
@@ -440,16 +440,16 @@ export const defaultContent: SiteContent = {
     formSub: "Prefer to talk it through? Book a call instead.",
   },
   footer: {
-    note: "AI Automation Specialist and Workflow Strategist. I help businesses build systems that remove repetitive work and scale without extra effort.",
+    note: "AI Automation Specialist and Workflow Strategist based in Nigeria, working remotely with businesses worldwide.",
   },
   seo: {
     siteUrl: "https://josephayomide-portfolio.vercel.app",
-    title: "Joseph Ayomide — AI Automation Specialist",
+    title: "AI Automation Specialist in Nigeria | Ayomide Joseph",
     description:
-      "AI Automation Specialist and Workflow Strategist. I help businesses build systems that remove repetitive work and scale without extra effort.",
+      "Based in Nigeria and working remotely worldwide, I build n8n workflows, AI agents and CRM automations that reduce manual work for growing teams.",
     ogImage: "",
     keywords:
-      "AI automation, n8n, workflow automation, AI agents, CRM automation, lead qualification, WhatsApp automation, Supabase",
+      "AI automation specialist, no-code automation, low-code automation, AI integration developer, n8n workflow automation, AI chatbots, voice agents, CRM and lead automation, lead qualification, WhatsApp automation, Supabase",
   },
   theme: {
     accent: "#c9183b",

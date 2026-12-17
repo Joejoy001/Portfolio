@@ -3,10 +3,10 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 /**
  * Light / dark theming.
  *
- * The site inverts by flipping two CSS variables (`--color-ink` and
- * `--color-cream`) on <html data-theme>, so components never need to know
- * which theme is active — they use colours by role. This module only owns the
- * *choice*: which theme, where it is remembered, and how the browser is told.
+ * CSS provides explicit semantic palettes for page backgrounds, cards, text,
+ * and accents; dark mode is not a blanket inversion. This module owns the
+ * choice: which theme is active, where it is remembered, and how the browser
+ * is told.
  */
 
 export type Theme = "light" | "dark";
@@ -17,7 +17,7 @@ const STORAGE_KEY = "ayomide.theme.v1";
  *  in step with `--color-bg` in index.css. */
 const CHROME: Record<Theme, string> = {
   light: "#eff1f4",
-  dark: "#0b0d12",
+  dark: "#000000",
 };
 
 type Ctx = {

@@ -114,6 +114,11 @@ export function Services() {
             );
           })}
         </Stagger>
+        <div className="mt-6 flex justify-center">
+          <Link to="/services" className="inline-flex items-center gap-2 text-[0.84rem] font-bold text-ink/65 transition-colors hover:text-[var(--accent)]">
+            Explore all automation services <ArrowRight size={14} />
+          </Link>
+        </div>
 
         {/* deliverables */}
         <div className="mt-20">
