@@ -33,13 +33,15 @@ export function Hero() {
       </div>
 
       <div
-        className={`container-x relative z-[2] grid min-h-[27rem] grid-cols-1 items-center gap-7 py-7 sm:gap-8 sm:py-8 md:min-h-[calc(100svh-12rem)] md:py-7 lg:gap-10 ${
-          centered ? "md:grid-cols-1 md:justify-items-center" : "lg:grid-cols-[minmax(0,1.08fr)_minmax(18rem,0.92fr)]"
+        className={`container-x relative z-[2] grid min-h-[27rem] grid-cols-1 items-center gap-7 py-7 sm:gap-8 sm:py-8 md:min-h-[calc(100svh-12rem)] md:py-7 ${
+          centered
+            ? "md:grid-cols-1 md:justify-items-center lg:gap-10"
+            : "lg:gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,1fr)]"
         }`}
       >
-        <div className={`min-w-0 ${centered ? "mx-auto max-w-2xl text-center" : ""}`}>
+        <div className={`min-w-0 ${centered ? "mx-auto max-w-2xl text-center" : "max-sm:text-center"}`}>
           <motion.div
-            className={`flex ${centered ? "justify-center" : "justify-start"}`}
+            className={`flex ${centered ? "justify-center" : "justify-start max-sm:justify-center"}`}
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: ease.out }}
@@ -65,11 +67,11 @@ export function Hero() {
             )}
             <h1
               aria-label={[hero.titleLead, hero.titleName, hero.titleTail].filter(Boolean).join(" ")}
-              className="relative inline-block max-w-full font-sans text-[clamp(3.4rem,8vw,5.45rem)] font-black leading-[0.91] tracking-[-0.075em] text-ink"
+              className="relative inline-block max-w-full font-sans text-[clamp(3.4rem,8vw,5.45rem)] font-black leading-[0.91] tracking-[-0.075em] text-ink lg:text-[clamp(5.2rem,8.2vw,7rem)]"
             >
               <span className="block">{firstLine}</span>
               {secondLine && (
-                <span className="hero-name-last relative mt-1 block w-fit max-w-full pb-2">
+                <span className={`hero-name-last relative mt-1 block w-fit max-w-full pb-2 ${centered ? "mx-auto" : "max-sm:mx-auto"}`}>
                   {secondLine}<span className="text-[var(--accent)]">.</span>
                   <svg
                     aria-hidden
@@ -91,7 +93,7 @@ export function Hero() {
           </motion.div>
 
           <motion.p
-            className={`mt-4 text-[0.92rem] font-bold leading-relaxed text-ink sm:text-[0.98rem] ${centered ? "justify-center" : ""}`}
+            className={`mt-4 text-[0.92rem] font-bold leading-relaxed text-ink sm:text-[0.98rem] ${centered ? "text-center" : "max-sm:text-center"}`}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: ease.out, delay: 0.22 }}
@@ -102,7 +104,7 @@ export function Hero() {
           </motion.p>
 
           <motion.p
-            className={`mt-2 max-w-[34rem] text-[0.83rem] leading-[1.75] text-muted sm:text-[0.9rem] ${centered ? "mx-auto" : "mobile-justify"}`}
+            className={`mt-2 max-w-[34rem] text-[0.83rem] leading-[1.75] text-muted sm:text-[0.9rem] ${centered ? "mx-auto" : "mobile-justify max-sm:mx-auto"}`}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: ease.out, delay: 0.3 }}
@@ -111,7 +113,7 @@ export function Hero() {
           </motion.p>
 
           <motion.div
-            className={`mt-5 flex flex-wrap gap-3 ${centered ? "justify-center" : ""}`}
+            className={`mt-5 flex flex-wrap gap-3 ${centered ? "justify-center" : "max-sm:justify-center"}`}
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: ease.out, delay: 0.42 }}
@@ -156,13 +158,13 @@ function HeroPortrait({ content }: { content: ReturnType<typeof useContent> }) {
       : "rounded-[0.35rem]";
 
   return (
-    <div className="relative mx-auto w-full max-w-[24rem] px-2 pb-3 pt-2 sm:max-w-[25rem] md:max-w-[23rem] lg:max-w-[25rem]">
+    <div className="relative mx-auto w-full max-w-[24rem] px-2 pb-3 pt-2 sm:max-w-[25rem] md:max-w-[23rem] lg:max-w-[34rem]">
       <motion.figure
         initial={reduced ? { opacity: 0 } : { opacity: 0, y: 24, rotate: 7 }}
         animate={{ opacity: 1, y: 0, rotate: 3.2 }}
         transition={{ duration: 1, ease: ease.out, delay: 0.2 }}
         whileHover={reduced || !canHover ? undefined : { rotate: 1.5, y: -4 }}
-        className="relative ml-auto w-[82%] rounded-[var(--radius-card)] border border-[color-mix(in_srgb,var(--color-line)_65%,transparent)] bg-paper p-2 pb-3 shadow-[0_24px_48px_-30px_color-mix(in_srgb,var(--color-ink)_45%,transparent)] sm:p-2.5 sm:pb-3.5"
+        className="relative ml-auto w-[82%] rounded-[var(--radius-card)] border border-[color-mix(in_srgb,var(--color-line)_65%,transparent)] bg-paper p-2 pb-3 shadow-[0_24px_48px_-30px_color-mix(in_srgb,var(--color-ink)_45%,transparent)] sm:p-2.5 sm:pb-3.5 lg:w-[90%]"
       >
         <span
           aria-hidden
