@@ -180,7 +180,7 @@ export function SectionHeading({
           {title}
         </h2>
         {intro && (
-          <p className={`mt-4 max-w-xl text-[1.02rem] leading-relaxed ${light ? "text-inverse-fg/65" : "text-muted"}`}>
+          <p className={`mt-4 max-w-xl text-[1.02rem] leading-relaxed ${light ? "text-inverse-fg/65" : "text-muted"} ${align === "center" ? "" : "mobile-justify"}`}>
             {intro}
           </p>
         )}

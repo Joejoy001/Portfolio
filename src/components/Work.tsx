@@ -129,7 +129,7 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
             <h3 className="display text-[1.1rem] leading-snug text-ink transition-colors group-hover:text-[var(--accent)]">
               {project.title}
             </h3>
-            <p className="mt-2 line-clamp-2 text-[0.84rem] leading-relaxed text-muted">{project.problem}</p>
+            <p className="mobile-justify mt-2 line-clamp-2 text-[0.84rem] leading-relaxed text-muted">{project.problem}</p>
             <div className="mt-auto flex flex-wrap gap-1.5 pt-4">
               {project.tools.slice(0, 4).map((t) => (
                 <Chip key={t}>{t}</Chip>

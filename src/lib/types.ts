@@ -1,3 +1,5 @@
+import type { PaletteId } from "./palettes";
+
 export type Service = {
   n: string;
   title: string;
@@ -138,6 +140,7 @@ export type SiteContent = {
     keywords: string;
   };
   theme: {
+    palette: PaletteId;
     accent: string;
     accentSoft: string;
     radius: string;

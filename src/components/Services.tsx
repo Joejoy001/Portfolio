@@ -22,8 +22,8 @@ export function Services() {
           <SectionHeading eyebrow={services.eyebrow} title={services.heading} intro={services.intro} />
         </Rise>
 
-        {/* the three services, side by side */}
-        <Stagger className="mt-10 grid gap-4 md:grid-cols-3" each={0.09}>
+        {/* Two columns on tablet, three across on larger screens. */}
+        <Stagger className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3" each={0.09}>
           {services.items.map((s, i) => {
             const active = open === i;
             return (
@@ -56,7 +56,7 @@ export function Services() {
 
                   <div className="relative flex items-center justify-between">
                     <motion.span
-                      animate={active ? { backgroundColor: "var(--accent)", color: "#fff" } : {}}
+                      animate={active ? { backgroundColor: "var(--accent-fill)", color: "var(--accent-ink)" } : {}}
                       className={`grid h-12 w-12 place-items-center rounded-xl ${
                         active ? "bg-[var(--accent-fill)] text-white" : "bg-cream-deep text-ink/62"
                       }`}
@@ -71,7 +71,7 @@ export function Services() {
                   <h3 className={`relative display mt-6 text-[1.28rem] leading-tight ${active ? "text-inverse-fg" : "text-ink"}`}>
                     {s.title}
                   </h3>
-                  <p className={`relative mt-3 text-[0.9rem] leading-relaxed ${active ? "text-inverse-fg/65" : "text-muted"}`}>
+                  <p className={`mobile-justify relative mt-3 text-[0.9rem] leading-relaxed ${active ? "text-inverse-fg/65" : "text-muted"}`}>
                     {s.desc}
                   </p>
 
@@ -143,7 +143,7 @@ export function Services() {
                       </motion.span>
                     </div>
                     <h3 className="display mt-5 text-[1.06rem] leading-snug text-ink">{d.title}</h3>
-                    <p className="mt-2 text-[0.88rem] leading-relaxed text-muted">{d.desc}</p>
+                    <p className="mobile-justify mt-2 text-[0.88rem] leading-relaxed text-muted">{d.desc}</p>
                   </article>
                 </Tilt>
               </StaggerItem>

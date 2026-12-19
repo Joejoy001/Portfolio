@@ -97,25 +97,25 @@
      that one variable would make every accent button's label vanish, so
      surfaces move to --color-paper and text-white is left untouched. */
   --color-paper: #ffffff;
-  --color-bg: #eff1f4;
-  --color-bg-sunk: #e5e8ed;
-  --color-ink: #10131a;
-  --color-ink-2: #1a1e27;
-  --color-ink-3: #2a2f3a;
-  --color-muted: #5b6172;
-  --color-line: #d8dce4;
-  --color-accent: #c9183b;
-  --color-accent-deep: #a8122f;
-  --color-accent-soft: #fbe3e8;
-  --color-mint: #0f8a63;
+  --color-bg: #faf9f6;
+  --color-bg-sunk: #f1efe9;
+  --color-ink: #181816;
+  --color-ink-2: #292824;
+  --color-ink-3: #403f39;
+  --color-muted: #686760;
+  --color-line: #e6e2d9;
+  --color-accent: #ef382f;
+  --color-accent-deep: #c5211a;
+  --color-accent-soft: #ffe5e0;
+  --color-mint: #14825f;
 
   /* Inverse = a panel that is DESIGNED to be dark, in both themes. Nav, ticker,
      ROI, the final CTA and the dark button all sit on this. It must not follow
      --color-ink: inverting ink turned every one of those panels into a white
      slab on a black page, which is exactly how the first dark mode attempt
      looked broken. */
-  --color-inverse: #10131a;
-  --color-inverse-fg: #eff1f4;
+  --color-inverse: #171715;
+  --color-inverse-fg: #f6f4ef;
 
   /* aliases — same values, older names */
   --color-cream: var(--color-bg);
@@ -132,15 +132,14 @@
 }
 
 :root {
-  --accent: #c9183b;
-  --accent-2: #c9183b;
-  /* the fill behind white button labels; deeper than --accent in dark mode
-     so the white label stays readable (see the dark block) */
-  --accent-fill: #c9183b;
+  --accent: #ef382f;
+  --accent-2: #ef382f;
+  /* The readable text accent and CTA fill are separate theme roles. */
+  --accent-fill: #c5211a;
+  --accent-deep: #a91a15;
   --accent-ink: #ffffff;
-  --accent-soft: #fbe3e8;
-  /* every "hairline" uses this; it used to be a warm sand tone */
-  --hairline: #d8dce4;
+  --accent-soft: #ffe5e0;
+  --hairline: #e6e2d9;
   /* TEXT RAMP — see note further down: corrected at the call sites,
      because `text-ink/55` means "ink at 55% opacity", not a token name. */
   color-scheme: light;
@@ -240,8 +239,8 @@ body {
 }
 
 @utility soft-card {
-  background: color-mix(in srgb, white 82%, var(--color-cream));
-  border: 1px solid color-mix(in srgb, var(--color-line) 80%, white);
+  background: color-mix(in srgb, var(--color-paper) 82%, var(--color-bg));
+  border: 1px solid color-mix(in srgb, var(--color-line) 80%, var(--color-paper));
   backdrop-filter: blur(8px);
 }
 
@@ -364,11 +363,17 @@ body {
   transform: none;
 }
 
+.tools-marquee-viewport {
+  overflow: hidden;
+}
+
 .marquee-track {
   animation: marquee 38s linear infinite;
 }
 
-.marquee-track:hover {
+.marquee-track:hover,
+.marquee-track:focus-within,
+.marquee-track.is-paused {
   animation-play-state: paused;
 }
 
@@ -389,10 +394,15 @@ body {
     transform: none;
     transition: none;
   }
-  /* the logo ticker keeps its scroll for people who want it; for everyone
-     else it stops still rather than sliding forever */
+  /* The marquee stops automatically; the strip remains manually scrollable. */
   .marquee-track {
     animation: none;
+  }
+  .tools-marquee-viewport {
+    overflow-x: auto;
+  }
+  .marquee-copy-duplicate {
+    display: none;
   }
 }
 
@@ -412,7 +422,7 @@ body {
 }
 
 .field::placeholder {
-  color: #6b7180;
+  color: var(--color-muted);
 }
 
 .field:focus {
@@ -452,15 +462,15 @@ input[type="range"]::-webkit-slider-runnable-track {
     to right,
     var(--accent) 0%,
     var(--accent) var(--fill, 40%),
-    #dfe3ea var(--fill, 40%),
-    #dfe3ea 100%
+    var(--color-bg-sunk) var(--fill, 40%),
+    var(--color-bg-sunk) 100%
   );
 }
 
 input[type="range"]::-moz-range-track {
   height: 6px;
   border-radius: 999px;
-  background: #dfe3ea;
+  background: var(--color-bg-sunk);
 }
 
 input[type="range"]::-moz-range-progress {
@@ -476,16 +486,16 @@ input[type="range"]::-webkit-slider-thumb {
   width: 20px;
   margin-top: -7px;
   border-radius: 999px;
-  background: #fff;
+  background: var(--color-paper);
   border: 2px solid var(--accent);
-  box-shadow: 0 2px 6px rgb(17 19 23 / 0.18);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--color-ink) 18%, transparent);
 }
 
 input[type="range"]::-moz-range-thumb {
   height: 18px;
   width: 18px;
   border-radius: 999px;
-  background: #fff;
+  background: var(--color-paper);
   border: 2px solid var(--accent);
 }
 
@@ -495,15 +505,15 @@ input[type="range"]::-moz-range-thumb {
   height: 11px;
 }
 ::-webkit-scrollbar-track {
-  background: #e5e8ed;
+  background: var(--color-bg-sunk);
 }
 ::-webkit-scrollbar-thumb {
-  background: #c3c9d4;
+  background: color-mix(in srgb, var(--color-muted) 35%, var(--color-bg-sunk));
   border-radius: 999px;
-  border: 3px solid #e5e8ed;
+  border: 3px solid var(--color-bg-sunk);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #a7aeba;
+  background: color-mix(in srgb, var(--color-muted) 65%, var(--color-bg-sunk));
 }
 
 /* ---------- fine polish ---------- */
@@ -558,6 +568,12 @@ img {
 }
 
 @media (max-width: 640px) {
+  .mobile-justify {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+  }
+
   /* the hero's social row is a full-width list on a phone, not a wrapped
      cluster: two columns, each an easy thumb target */
   .mobile-link-grid {
@@ -600,66 +616,43 @@ body {
 
 
 /* ---------------------------------------------------------------------------
-   DARK THEME
+   DARK MODE FALLBACK
 
-   The whole visual system is built on a polarity pair: `ink` is the foreground
-   and `cream` is the page. Because ~200 call sites use them by *role* rather
-   than by value, flipping both variables inverts the site coherently and the
-   components need no knowledge of the theme at all. `bg-ink text-cream`
-   (buttons, nav, the mobile sheet) inverts with everything else.
-
-   What cannot flip on its own is anything that hard-codes "white" as a
-   surface — those call sites were moved to `bg-paper`, which is themed here.
-   `text-white` was deliberately left alone: it is only ever used for type on
-   accent or dark fills, which stay white in both themes.
-
-   Applied on <html data-theme="dark"> rather than per-body so the browser can
-   also be told to paint form controls, scrollbars and selection natively.
+   SiteProvider replaces these semantic role tokens with the selected preset's
+   dark palette after content loads. Keeping a complete CSS fallback here means
+   the first dark-mode paint is still black, before React runs. The tokens are
+   on <html> so controls, scrollbars and selection can follow the same mode.
    ------------------------------------------------------------------------ */
 
 html[data-theme="dark"] {
   color-scheme: dark;
 
-  /* page and surfaces, from furthest back to closest */
-  --color-bg: #0b0d12;
-  --color-bg-sunk: #151922;
-  --color-paper: #11141b;
-  --color-line: #262c38;
-
-  /* type */
-  --color-ink: #eef0f5;
-  --color-ink-2: #e2e5ec;
-  --color-ink-3: #c9cedb;
-  --color-muted: #969eb0;
-
-  /* the legacy aliases are declared in @theme and must be overridden too,
-     otherwise `bg-cream` keeps resolving to the light value */
+  /* Fallback dark palette; SiteProvider replaces these with the selected
+     preset's matching dark tokens once the saved site content is loaded. */
+  --color-bg: #000000;
+  --color-bg-sunk: #080808;
+  --color-paper: #0d0d0d;
+  --color-line: #262626;
+  --color-ink: #f2f2ef;
+  --color-ink-2: #dfdfdc;
+  --color-ink-3: #c7c7c3;
+  --color-muted: #a09f99;
   --color-cream: var(--color-bg);
   --color-cream-deep: var(--color-bg-sunk);
-
-  /* crimson needs lifting on a near-black page: #c9183b drops to roughly 3:1
-     against #0b0d12, which fails body-text contrast. This is the same hue,
-     brightened until it clears 4.5:1 for text and stays legible as a fill. */
-  /* Two accents, because one value cannot do both jobs on a dark page:
-     - --accent is for TEXT on the page (needs to be light: 6.25 on #0b0d12)
-     - --accent-fill is for BUTTONS carrying white labels (needs to be deep:
-       4.76 against white, where #ff5470 only manages 3.11 at body size) */
-  --accent: #ff5470;
-  --accent-2: #ff5470;
-  --accent-fill: #d92b50;
-  --accent-deep: #e03457;
-  --accent-soft: #2a1219;
-  --accent-ink: #14060a;
-  --hairline: #262c38;
-
-  /* mint is used for "positive", so it needs the same lift */
+  --color-accent: #ff7067;
+  --color-accent-2: #ff7067;
+  --color-accent-soft: #2c1110;
+  --color-accent-deep: #a91a15;
   --color-mint: #3ddc9a;
-
-  /* these panels stay dark — but not AS dark as the page, or they vanish into
-     it. Lifted to a step above the background, with the edge handled by the
-     existing hairline borders. */
-  --color-inverse: #1e242e;
-  --color-inverse-fg: #f2f4f8;
+  --color-inverse: #151515;
+  --color-inverse-fg: #f6f4ef;
+  --accent: #ff7067;
+  --accent-2: #ff7067;
+  --accent-fill: #c5211a;
+  --accent-deep: #a91a15;
+  --accent-soft: #2c1110;
+  --accent-ink: #ffffff;
+  --hairline: #262626;
 }
 
 /* a dark page should not flash its light selection colour */
@@ -679,6 +672,18 @@ html[data-theme="dark"] img {
 html[data-theme="dark"] .grain::after {
   mix-blend-mode: screen;
   opacity: 0.22;
+}
+
+.site-grain {
+  mix-blend-mode: multiply;
+}
+
+html[data-theme="dark"] .site-grain {
+  mix-blend-mode: screen;
+}
+
+html[data-grain="false"] .site-grain {
+  display: none;
 }
 
 /* ---------------------------------------------------------------- toggle --- */

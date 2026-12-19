@@ -178,7 +178,7 @@ const projects: Project[] = [
 ];
 
 export const defaultContent: SiteContent = {
-  version: 1,
+  version: 2,
   identity: {
     name: "Ayomide Joseph",
     firstName: "Ayomide",
@@ -190,25 +190,25 @@ export const defaultContent: SiteContent = {
     availability: "Available for new projects",
     heroImage: "/portraits/about.webp",
     aboutImage: "/portraits/about-transparent.webp",
-    heroShape: "arch",
+    heroShape: "squircle",
   },
   hero: {
     /* This pill is the ONE place the availability line belongs in the hero.
        `identity.availability` also renders under the portrait and in the
        footer; when both held the identical sentence the page said it three
        times. The kicker now reads as a status verb instead of repeating it. */
-    kicker: "Open for new work",
-    titleLead: "Hi, I'm",
+    kicker: "Available for work",
+    titleLead: "",
     titleName: "Ayomide Joseph",
     titleTail: "",
     subhead:
-      "AI Automation Specialist and Workflow Strategist. I help businesses build systems that remove repetitive work and scale without extra effort.",
+      "I build AI agents, CRM systems, and automated workflows that cut repetitive tasks and give your team time back.",
     quoteLabel: "",
     quote:
       "I build AI workflows, agents, CRM systems, lead qualification, customer support and payment verification. The goal is the same each time: save your team time and keep operations running smoothly.",
     currently: "Building AI systems & CRM automations for growth",
-    ctaPrimary: "Portfolio",
-    ctaSecondary: "About me",
+    ctaPrimary: "View projects",
+    ctaSecondary: "Let's talk",
   },
   about: {
     eyebrow: "About",
@@ -258,14 +258,37 @@ export const defaultContent: SiteContent = {
   ],
   ticker: [
     "N8N",
-    "ZAPIER",
     "MAKE.COM",
+    "ZAPIER",
     "AIRTABLE",
-    "GOOGLE WORKSPACE",
     "SUPABASE",
+    "OPENAI / GPT",
+    "CLAUDE",
+    "GEMINI",
+    "GROQ",
+    "LANGCHAIN",
+    "QWEN",
+    "DEEPSEEK",
     "GOOGLE SHEETS",
-    "EMAIL AUTOMATION",
-    "WHATSAPP / TELEGRAM API",
+    "GOOGLE DRIVE",
+    "GOOGLE CALENDAR",
+    "GOOGLE APPS SCRIPT",
+    "GOOGLE FORMS",
+    "GMAIL",
+    "CALENDLY",
+    "NOTION",
+    "POSTGRESQL",
+    "REACT",
+    "VERCEL",
+    "FRAMER",
+    "LOVABLE",
+    "BOLT",
+    "REPLIT",
+    "V0",
+    "CURSOR",
+    "CLOUDINARY",
+    "WHATSAPP",
+    "TELEGRAM",
   ],
   toolStack: [
     {
@@ -303,6 +326,7 @@ export const defaultContent: SiteContent = {
         "Google Drive",
         "Google Forms",
         "Google Calendar",
+        "Notion",
         "Cloudinary",
       ],
     },
@@ -452,11 +476,12 @@ export const defaultContent: SiteContent = {
       "AI automation, n8n, workflow automation, AI agents, CRM automation, lead qualification, WhatsApp automation, Supabase",
   },
   theme: {
-    accent: "#c9183b",
-    accentSoft: "#fbe3e8",
-    radius: "1.75rem",
+    palette: "paper",
+    accent: "#ef382f",
+    accentSoft: "#ffe5e0",
+    radius: "0.75rem",
     grain: true,
-    heroLayout: "centered",
+    heroLayout: "split",
   },
   integrations: {
     supabaseUrl: "",
@@ -488,8 +513,28 @@ export function mergeContent<T>(base: T, patch: unknown): T {
 
 export function mergeState(raw: unknown): SiteState {
   const obj = isObj(raw) ? raw : {};
+  const savedContent = isObj(obj.content) ? obj.content : {};
+  const content = mergeContent(defaultContent, savedContent);
+  const savedVersion = typeof savedContent.version === "number" ? savedContent.version : 0;
+
+  // v2 introduces full palette tokens and the split reference-style hero.
+  // Migrate only old defaults; any copy or accent the owner customized stays.
+  if (savedVersion < 2) {
+    if (content.theme.heroLayout === "centered") content.theme.heroLayout = "split";
+    if (content.identity.heroShape === "arch") content.identity.heroShape = "squircle";
+    if (content.theme.radius === "1.75rem") content.theme.radius = "0.75rem";
+    if (content.hero.titleLead === "Hi, I'm") content.hero.titleLead = "";
+    if (content.hero.ctaPrimary === "Portfolio") content.hero.ctaPrimary = "View projects";
+    if (content.hero.ctaSecondary === "About me") content.hero.ctaSecondary = "Let's talk";
+    if (content.theme.accent.toLowerCase() === "#c9183b") {
+      content.theme.accent = defaultContent.theme.accent;
+      content.theme.accentSoft = defaultContent.theme.accentSoft;
+    }
+    content.version = 2;
+  }
+
   return {
-    content: mergeContent(defaultContent, obj.content),
+    content,
     updatedAt: typeof obj.updatedAt === "number" ? obj.updatedAt : Date.now(),
   };
 }

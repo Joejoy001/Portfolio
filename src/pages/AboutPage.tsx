@@ -97,7 +97,7 @@ export function AboutPage() {
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, ease: ease.out, delay: 0.35 + i * 0.1 }}
-                className="mt-5 max-w-2xl text-[0.98rem] leading-relaxed text-ink/75"
+                className="mobile-justify mt-5 max-w-2xl text-[0.98rem] leading-relaxed text-ink/75"
               >
                 {para}
               </motion.p>

@@ -31,7 +31,7 @@ function Block({
           <p className="eyebrow mt-3 text-ink/65">{kicker}</p>
           <h2 className="display mt-1 text-[1.15rem] text-ink">{title}</h2>
         </div>
-        <div className="text-[0.98rem] leading-relaxed text-ink/75">{children}</div>
+        <div className="mobile-justify text-[0.98rem] leading-relaxed text-ink/75">{children}</div>
       </section>
     </Rise>
   );
@@ -71,7 +71,7 @@ export function ProjectPage({ slug }: { slug: string }) {
               <h1 className="display mt-4 max-w-2xl text-[clamp(1.9rem,4.4vw,3.2rem)] text-ink">
                 Case Study: <span className="accent-word">{project.title}</span>
               </h1>
-              <p className="mt-5 max-w-xl text-[1rem] leading-relaxed text-ink/62">{project.problem}</p>
+              <p className="mobile-justify mt-5 max-w-xl text-[1rem] leading-relaxed text-ink/62">{project.problem}</p>
 
               <div className="mt-7 grid max-w-lg gap-3 sm:grid-cols-2">
                 <div className="rounded-2xl border border-line bg-paper p-4">

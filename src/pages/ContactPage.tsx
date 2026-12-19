@@ -213,7 +213,7 @@ export function ContactPage() {
             <h1 className="display mt-3 max-w-2xl text-[clamp(2.3rem,5.6vw,4rem)] text-ink">
               Let's build something <span className="accent-word">smarter.</span>
             </h1>
-            <p className="mt-4 max-w-2xl text-[1.02rem] leading-relaxed text-muted">{contact.intro}</p>
+            <p className="mobile-justify mt-4 max-w-2xl text-[1.02rem] leading-relaxed text-muted">{contact.intro}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <button
                 type="button"
@@ -321,7 +321,7 @@ export function ContactPage() {
                     </span>
                   </div>
 
-                  <p className="max-w-3xl text-[0.9rem] leading-relaxed text-muted">{contact.formIntro}</p>
+                  <p className="mobile-justify max-w-3xl text-[0.9rem] leading-relaxed text-muted">{contact.formIntro}</p>
 
                   {deliveryError && (
                     <div
@@ -329,13 +329,13 @@ export function ContactPage() {
                       className="rounded-xl border border-[var(--accent)]/35 bg-[var(--accent-soft)]/70 p-4"
                     >
                       <p className="display text-[1.05rem] text-ink">That didn't send.</p>
-                      <p className="mt-1.5 text-[0.88rem] leading-relaxed text-ink/75">
+                      <p className="mobile-justify mt-1.5 text-[0.88rem] leading-relaxed text-ink/75">
                         {deliveryError.code === "not_configured"
                           ? "Email delivery isn't set up on this site yet, so nothing has reached me. Please use one of the direct links below — this is on my side, not yours."
                           : deliveryError.error}
                       </p>
                       {stored === "remote" && deliveryError.code === "not_configured" && (
-                        <p className="mt-1.5 text-[0.82rem] leading-relaxed text-ink/62">
+                        <p className="mobile-justify mt-1.5 text-[0.82rem] leading-relaxed text-ink/62">
                           Your message was still saved, so I will see it.
                         </p>
                       )}
@@ -525,7 +525,7 @@ export function ContactPage() {
             <h2 className="display mt-2.5 text-[clamp(1.7rem,3.4vw,2.4rem)] text-ink">
               Pick a time that <span className="accent-word">works for you.</span>
             </h2>
-            <p className="mt-2 max-w-2xl text-[0.92rem] leading-relaxed text-muted">
+            <p className="mobile-justify mt-2 max-w-2xl text-[0.92rem] leading-relaxed text-muted">
               See my live availability below and grab a 30-minute slot to dig into your project. Powered by Calendly,
               synced to my Google Calendar.
             </p>

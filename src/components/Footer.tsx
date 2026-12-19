@@ -28,7 +28,7 @@ export function Footer() {
   return (
     <footer className="border-t border-line bg-cream-deep/60">
       <div className="container-x py-14">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+        <div className="grid gap-8 sm:grid-cols-2 sm:gap-10 xl:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>
             <Link to="/" className="inline-flex items-center gap-2.5">
               <span className="grid h-9 w-9 place-items-center rounded-full bg-[var(--accent-fill)] text-white">
@@ -38,7 +38,7 @@ export function Footer() {
                 {identity.firstName}
               </span>
             </Link>
-            <p className="mt-4 max-w-xs text-[0.86rem] leading-relaxed text-muted">{footer.note}</p>
+            <p className="mobile-justify mt-4 max-w-xs text-[0.86rem] leading-relaxed text-muted">{footer.note}</p>
           </div>
 
           {cols.map((col) => (

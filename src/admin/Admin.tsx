@@ -47,8 +47,12 @@ import {
   MailOpen,
   RefreshCw,
   Database,
+  Sun,
+  Moon,
 } from "lucide-react";
 import type { Deliverable, Project, Service, SiteContent, Testimonial } from "../lib/types";
+import { PALETTE_PRESETS, getPalette, isHexColor, mixHex } from "../lib/palettes";
+import { useTheme } from "../lib/theme";
 import { CopyEditor } from "./CopyEditor";
 import { MediaEditor } from "./MediaEditor";
 import {
@@ -657,7 +661,7 @@ function HeroEditor() {
               placeholder="Upload a second portrait"
               hint="Used in the About block. Falls back to the hero photo."
             />
-            <Field label="Arch shape behind the photo" hint="Matches the reference design when set to Arch.">
+            <Field label="Photo shape" hint="Change the crop inside the paper snapshot frame.">
               <select
                 className="field"
                 value={content.identity.heroShape}
@@ -680,12 +684,12 @@ function HeroEditor() {
         </div>
       </Card>
 
-      <Card title="Headline" desc="Split across three parts so you can accent your name.">
+      <Card title="Headline" desc="Your name wraps into the bold two-line headline; the lead-in and smaller tail are optional.">
         <div className="grid gap-4 sm:grid-cols-3">
-          <Field label="Lead-in">
+          <Field label="Lead-in" hint="Optional line above the name.">
             <Input value={content.hero.titleLead} onChange={(v) => update((d) => void (d.hero.titleLead = v))} />
           </Field>
-          <Field label="Your name (accent)">
+          <Field label="Your name">
             <Input value={content.hero.titleName} onChange={(v) => update((d) => void (d.hero.titleName = v))} />
           </Field>
           <Field label="Tail (optional)" hint="e.g. Product Designer">
@@ -696,14 +700,8 @@ function HeroEditor() {
           <Field label="Subhead">
             <Textarea value={content.hero.subhead} onChange={(v) => update((d) => void (d.hero.subhead = v))} rows={3} />
           </Field>
-          <Field label="Quote card (left of the photo)">
-            <Textarea value={content.hero.quote} onChange={(v) => update((d) => void (d.hero.quote = v))} rows={4} />
-          </Field>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Currently card">
-              <Input value={content.hero.currently} onChange={(v) => update((d) => void (d.hero.currently = v))} />
-            </Field>
-            <Field label="Availability kicker">
+            <Field label="Availability badge" hint="The small status pill above your name.">
               <Input value={content.hero.kicker} onChange={(v) => update((d) => void (d.hero.kicker = v))} />
             </Field>
             <Field label="Primary button">
@@ -1440,79 +1438,141 @@ function SeoEditor() {
 
 /* ================================== theme ================================= */
 
-const PALETTES = [
-  { name: "Crimson", accent: "#c9183b", soft: "#fbe3e8" },
-  { name: "Cobalt", accent: "#2f5ceb", soft: "#e4ebfd" },
-  { name: "Forest", accent: "#0f8a63", soft: "#dcf3ea" },
-  { name: "Plum", accent: "#8b2fd6", soft: "#f1e3ff" },
-  { name: "Crimson", accent: "#e0263c", soft: "#ffe2e5" },
-  { name: "Ink", accent: "#111317", soft: "#e9e7e1" },
-];
-
 function ThemeEditor() {
   const { content, update } = useSite();
+  const { theme: appearance, setTheme } = useTheme();
+  const selectedPalette = getPalette(content.theme.palette);
+
+  const setAccent = (value: string) => {
+    update((draft) => {
+      draft.theme.accent = value;
+      if (isHexColor(value)) {
+        draft.theme.accentSoft = mixHex(value, selectedPalette.light.bg, 0.9);
+      }
+    });
+  };
+
   return (
     <div className="grid gap-5">
-      <Card title="Colour" desc="Changes every button, accent and highlight on the site instantly.">
-        <div className="grid gap-3 sm:grid-cols-3">
-          {PALETTES.map((p) => {
-            const on = content.theme.accent.toLowerCase() === p.accent.toLowerCase();
+      <Card
+        title="Site palette"
+        desc="Each preset updates the page, cards, text, borders, buttons and accents across every route—in both light and dark mode."
+      >
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          {PALETTE_PRESETS.map((palette) => {
+            const active = content.theme.palette === palette.id;
             return (
               <button
-                key={p.name}
+                key={palette.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() =>
-                  update((d) => {
-                    d.theme.accent = p.accent;
-                    d.theme.accentSoft = p.soft;
+                  update((draft) => {
+                    draft.theme.palette = palette.id;
+                    draft.theme.accent = palette.accent;
+                    draft.theme.accentSoft = palette.accentSoft;
                   })
                 }
-                className={`flex items-center gap-3 rounded-xl border p-3 text-left transition-colors ${
-                  on ? "border-ink" : "border-line hover:border-ink/30"
+                className={`rounded-2xl border p-3 text-left transition-all ${
+                  active
+                    ? "border-[var(--accent)] bg-[var(--accent-soft)] ring-2 ring-[color-mix(in_srgb,var(--accent)_18%,transparent)]"
+                    : "border-line bg-paper hover:border-ink/30"
                 }`}
               >
-                <span className="h-8 w-8 rounded-full ring-4 ring-white" style={{ background: p.accent }} />
-                <span className="text-[0.84rem] font-bold text-ink">{p.name}</span>
-                {on && <span className="ml-auto text-[0.66rem] font-bold text-mint">Active</span>}
+                <span className="flex h-10 overflow-hidden rounded-xl border border-line/70">
+                  {palette.preview.map((color, index) => (
+                    <span
+                      key={color}
+                      className={index === 1 ? "w-1/4" : "flex-1"}
+                      style={{ backgroundColor: color }}
+                    />
+                  ))}
+                </span>
+                <span className="mt-2.5 flex items-center justify-between gap-2">
+                  <span className="text-[0.84rem] font-bold text-ink">{palette.name}</span>
+                  {active && <span className="text-[0.68rem] font-bold text-[var(--accent)]">Selected</span>}
+                </span>
               </button>
             );
           })}
         </div>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          <Field label="Custom accent">
+
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          <Field label="Custom accent" hint="Used for links, highlights, doodles and the primary button. Contrast is adjusted for each mode.">
             <div className="flex gap-2">
               <input
                 type="color"
-                value={content.theme.accent}
-                onChange={(e) => update((d) => void (d.theme.accent = e.target.value))}
+                value={isHexColor(content.theme.accent) ? content.theme.accent : selectedPalette.accent}
+                onChange={(event) => setAccent(event.target.value)}
                 className="h-11 w-14 cursor-pointer rounded-xl border border-line bg-paper p-1"
                 aria-label="Accent colour"
               />
-              <Input value={content.theme.accent} onChange={(v) => update((d) => void (d.theme.accent = v))} />
+              <Input
+                value={content.theme.accent}
+                onChange={(value) => setAccent(value)}
+              />
             </div>
           </Field>
-          <Field label="Soft accent (tints)">
+          <Field label="Soft accent" hint="Tint used by pills, selected navigation and small icon panels.">
             <div className="flex gap-2">
               <input
                 type="color"
-                value={content.theme.accentSoft}
-                onChange={(e) => update((d) => void (d.theme.accentSoft = e.target.value))}
+                value={isHexColor(content.theme.accentSoft) ? content.theme.accentSoft : selectedPalette.accentSoft}
+                onChange={(event) => update((draft) => void (draft.theme.accentSoft = event.target.value))}
                 className="h-11 w-14 cursor-pointer rounded-xl border border-line bg-paper p-1"
                 aria-label="Soft accent colour"
               />
-              <Input value={content.theme.accentSoft} onChange={(v) => update((d) => void (d.theme.accentSoft = v))} />
+              <Input
+                value={content.theme.accentSoft}
+                onChange={(value) => update((draft) => void (draft.theme.accentSoft = value))}
+              />
             </div>
           </Field>
         </div>
       </Card>
 
-      <Card title="Shape & texture">
-        <div className="grid gap-4">
-          <Field label="Corner radius">
+      <Card title="Appearance preview" desc="Preview the selected palette in either mode. Light/dark mode is remembered on this device; the palette itself is part of your site content.">
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            aria-pressed={appearance === "light"}
+            onClick={() => setTheme("light")}
+            className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-[0.8rem] font-bold transition-colors ${
+              appearance === "light" ? "border-inverse bg-inverse text-inverse-fg" : "border-line bg-paper text-ink hover:border-ink/30"
+            }`}
+          >
+            <Sun size={15} /> Light
+          </button>
+          <button
+            type="button"
+            aria-pressed={appearance === "dark"}
+            onClick={() => setTheme("dark")}
+            className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-[0.8rem] font-bold transition-colors ${
+              appearance === "dark" ? "border-inverse bg-inverse text-inverse-fg" : "border-line bg-paper text-ink hover:border-ink/30"
+            }`}
+          >
+            <Moon size={15} /> Dark
+          </button>
+        </div>
+      </Card>
+
+      <Card title="Hero layout & finish">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label="Homepage hero">
+            <select
+              className="field"
+              value={content.theme.heroLayout}
+              onChange={(event) => update((draft) => void (draft.theme.heroLayout = event.target.value as SiteContent["theme"]["heroLayout"]))}
+            >
+              <option value="split">Split — copy beside portrait</option>
+              <option value="centered">Centered — portrait below copy</option>
+            </select>
+          </Field>
+          <Field label="Snapshot card corners">
             <select
               className="field"
               value={content.theme.radius}
-              onChange={(e) => update((d) => void (d.theme.radius = e.target.value))}
+              onChange={(event) => update((draft) => void (draft.theme.radius = event.target.value))}
             >
               <option value="0.75rem">Sharp — 12px</option>
               <option value="1.25rem">Soft — 20px</option>
@@ -1520,26 +1580,28 @@ function ThemeEditor() {
               <option value="2.5rem">Pillowy — 40px</option>
             </select>
           </Field>
+        </div>
+        <div className="mt-4">
           <Toggle
             label="Subtle grain texture"
-            hint="Adds a fine paper grain to cards for a premium print feel."
+            hint="Adds a quiet paper grain over the site; turn it off for a cleaner finish."
             checked={content.theme.grain}
-            onChange={(v) => update((d) => void (d.theme.grain = v))}
+            onChange={(value) => update((draft) => void (draft.theme.grain = value))}
           />
         </div>
       </Card>
 
-      <Card title="Live check">
-        <div className="flex flex-wrap items-center gap-3 rounded-xl bg-cream p-4">
+      <Card title="Live palette check" desc="These samples use the same shared tokens as the site, so they update immediately when you switch presets or modes.">
+        <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-[var(--color-bg)] p-4">
           <button className="rounded-full bg-[var(--accent-fill)] px-5 py-2.5 text-[0.86rem] font-extrabold text-white">
             Primary button
           </button>
-          <button className="rounded-full bg-inverse px-5 py-2.5 text-[0.86rem] font-extrabold text-inverse-fg">Dark button</button>
-          <span className="rounded-full bg-[var(--accent-soft)] px-3 py-1.5 text-[0.76rem] font-bold text-[var(--accent)]">
-            Tag
+          <button className="rounded-full bg-inverse px-5 py-2.5 text-[0.86rem] font-extrabold text-inverse-fg">Inverse button</button>
+          <span className="rounded-full border border-line bg-[var(--accent-soft)] px-3 py-1.5 text-[0.76rem] font-bold text-[var(--accent)]">
+            Accent tag
           </span>
-          <span className="display text-[1.4rem] text-ink">
-            Accent <span className="accent-word">word</span>
+          <span className="rounded-[var(--radius-card)] border border-line bg-paper px-3 py-2 text-[0.86rem] font-semibold text-ink">
+            Snapshot surface
           </span>
         </div>
       </Card>

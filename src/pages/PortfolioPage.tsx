@@ -25,7 +25,7 @@ export function PortfolioPage() {
             <h1 className="display mt-3 max-w-2xl text-[clamp(2.4rem,6vw,4.2rem)] text-ink">
               Selected <span className="accent-word">projects</span>
             </h1>
-            <p className="mt-4 max-w-xl text-[1.02rem] leading-relaxed text-muted">
+            <p className="mobile-justify mt-4 max-w-xl text-[1.02rem] leading-relaxed text-muted">
               A glimpse into recent AI automations, system workflows, and web builds delivered for clients across
               industries.
             </p>

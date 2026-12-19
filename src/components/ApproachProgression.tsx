@@ -76,14 +76,14 @@ export function ApproachProgression({ steps }: { steps: ApproachStep[] }) {
               >
                 <div
                   className="group relative flex h-full flex-col rounded-xl border bg-paper p-4 transition-colors duration-300"
-                  style={{ borderColor: shown ? "var(--color-line)" : "rgba(227,221,207,.55)" }}
+                  style={{ borderColor: shown ? "var(--color-line)" : "color-mix(in srgb, var(--color-line) 55%, transparent)" }}
                 >
                   <div className="flex items-start justify-between">
                     <span
                       className="grid h-7 w-7 place-items-center rounded-md transition-colors duration-300"
                       style={{
-                        background: shown ? "var(--accent)" : "var(--accent-soft)",
-                        color: shown ? "#fff" : "var(--accent)",
+                        background: shown ? "var(--accent-fill)" : "var(--accent-soft)",
+                        color: shown ? "var(--accent-ink)" : "var(--accent)",
                       }}
                     >
                       <ArrowUpRight size={13} strokeWidth={3} className="transition-transform duration-300 group-hover:-rotate-45" />
@@ -91,7 +91,7 @@ export function ApproachProgression({ steps }: { steps: ApproachStep[] }) {
                     <span className="font-sans tabular-nums text-[0.8125rem] font-bold text-ink/62">{step.n}</span>
                   </div>
                   <h3 className="display mt-4 text-[0.98rem] leading-snug text-ink">{step.title}</h3>
-                  <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-muted">{step.desc}</p>
+                  <p className="mobile-justify mt-1.5 text-[0.8125rem] leading-relaxed text-muted">{step.desc}</p>
                 </div>
               </motion.li>
             );
@@ -139,7 +139,7 @@ export function ApproachProgression({ steps }: { steps: ApproachStep[] }) {
                 transition={{ duration: 0.7, ease: ease.out }}
               >
                 {reduced ? (
-                  <p className="max-w-[42rem] text-[0.86rem] leading-relaxed text-muted">
+                  <p className="mobile-justify max-w-[42rem] text-[0.86rem] leading-relaxed text-muted">
                     Five steps, repeated with care — from discovery through to deploy and scale.
                   </p>
                 ) : (
@@ -147,7 +147,7 @@ export function ApproachProgression({ steps }: { steps: ApproachStep[] }) {
                     <h3 className="display text-[clamp(1.2rem,2.2vw,1.6rem)] leading-[1.15] text-ink">
                       {(steps[Math.max(0, Math.min(steps.length - 1, dealt - 1))] ?? steps[0]).title}
                     </h3>
-                    <p className="mt-2 max-w-[40rem] text-[0.86rem] leading-relaxed text-muted">
+                    <p className="mobile-justify mt-2 max-w-[40rem] text-[0.86rem] leading-relaxed text-muted">
                       {(steps[Math.max(0, Math.min(steps.length - 1, dealt - 1))] ?? steps[0]).desc}
                     </p>
                   </>

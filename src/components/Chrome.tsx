@@ -74,7 +74,7 @@ export function Grain() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none fixed inset-0 z-[70] opacity-[0.035] mix-blend-multiply"
+      className="site-grain pointer-events-none fixed inset-0 z-[70] opacity-[0.035]"
       style={{
         backgroundImage:
           "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E\")",
@@ -104,12 +104,9 @@ export function PageFade({ routeKey, children }: { routeKey: string; children: R
 /**
  * Slow drifting motes behind the whole page.
  *
- * Colour follows the theme. On light paper the motes are ink-coloured specks:
- * literal white stars are invisible on #eff1f4. On dark paper they become
- * actually luminous — pale light-blue and crimson glows with a soft halo —
- * which is closer to the starfield the owner originally asked for. The theme
- * is read from the DOM each frame-ish rather than from React state, so the
- * canvas does not need to remount when the theme flips.
+ * Colour follows the active palette. On light surfaces the motes use the
+ * palette's ink and accent; in dark mode they gain a soft halo. Tokens are
+ * observed on <html>, so switching palette or mode never requires a remount.
  *
  * Deliberate choices:
  * - Canvas, not DOM nodes. A few hundred <div>s animating on a phone is how
@@ -123,6 +120,24 @@ export function PageFade({ routeKey, children }: { routeKey: string; children: R
  * - Parallax is a fraction of scroll: enough to feel deep, not enough to
  *   distract from reading.
  */
+type RGB = [number, number, number];
+
+function readRgb(value: string, fallback: RGB): RGB {
+  const color = value.trim();
+  const hex = color.match(/^#([\da-f]{3}|[\da-f]{6})$/i)?.[1];
+  if (hex) {
+    const full = hex.length === 3 ? [...hex].map((digit) => digit + digit).join("") : hex;
+    return [0, 2, 4].map((index) => Number.parseInt(full.slice(index, index + 2), 16)) as RGB;
+  }
+  const rgb = color.match(/^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i);
+  if (rgb) return [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])];
+  return fallback;
+}
+
+function rgba(color: RGB, alpha: number) {
+  return `rgba(${color[0]}, ${color[1]}, ${color[2]}, ${alpha})`;
+}
+
 type Mote = {
   x: number;
   y: number;
@@ -173,8 +188,19 @@ export function DriftField({ density = 0.00016, maxMotes = 240 }: { density?: nu
       };
     };
 
-    // resolved once per resize; re-read on theme flips via the draw loop
+    // Read semantic colours from the same live tokens as the page. A mutation
+    // observer refreshes them when the palette or light/dark mode changes.
     let dark = document.documentElement.getAttribute("data-theme") === "dark";
+    let accentRgb: RGB = [239, 56, 47];
+    let inkRgb: RGB = [24, 24, 22];
+    const refreshColors = () => {
+      const styles = getComputedStyle(document.documentElement);
+      accentRgb = readRgb(styles.getPropertyValue("--accent"), accentRgb);
+      inkRgb = readRgb(styles.getPropertyValue("--color-ink"), inkRgb);
+    };
+    refreshColors();
+    const themeObserver = new MutationObserver(refreshColors);
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["style", "data-theme"] });
 
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -219,7 +245,7 @@ export function DriftField({ density = 0.00016, maxMotes = 240 }: { density?: nu
         if (isDark) {
           // a soft halo under the core is what sells "star" over "dust"
           const glow = ctx.createRadialGradient(m.x, cy, 0, m.x, cy, m.r * 5.5);
-          glow.addColorStop(0, m.accent ? `rgba(255, 84, 112, ${shimmer * 0.5})` : `rgba(190, 214, 255, ${shimmer * 0.42})`);
+          glow.addColorStop(0, m.accent ? rgba(accentRgb, shimmer * 0.5) : rgba(inkRgb, shimmer * 0.42));
           glow.addColorStop(1, "rgba(0, 0, 0, 0)");
           ctx.fillStyle = glow;
           ctx.beginPath();
@@ -229,13 +255,9 @@ export function DriftField({ density = 0.00016, maxMotes = 240 }: { density?: nu
 
         ctx.beginPath();
         ctx.arc(m.x, cy, m.r, 0, Math.PI * 2);
-        ctx.fillStyle = isDark
-          ? m.accent
-            ? `rgba(255, 120, 145, ${Math.min(1, shimmer)})`
-            : `rgba(226, 236, 255, ${Math.min(1, shimmer)})`
-          : m.accent
-            ? `rgba(201, 24, 59, ${shimmer})`
-            : `rgba(16, 19, 26, ${shimmer})`;
+        ctx.fillStyle = m.accent
+          ? rgba(accentRgb, Math.min(1, shimmer))
+          : rgba(inkRgb, Math.min(1, shimmer * (isDark ? 1 : 0.8)));
         ctx.fill();
       }
 
@@ -275,6 +297,7 @@ export function DriftField({ density = 0.00016, maxMotes = 240 }: { density?: nu
 
     return () => {
       cancelAnimationFrame(raf);
+      themeObserver.disconnect();
       window.removeEventListener("resize", onResize);
       if (onScroll) window.removeEventListener("scroll", onScroll);
     };

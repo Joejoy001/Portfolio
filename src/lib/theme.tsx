@@ -1,12 +1,11 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
 /**
- * Light / dark theming.
+ * Light / dark appearance choice.
  *
- * The site inverts by flipping two CSS variables (`--color-ink` and
- * `--color-cream`) on <html data-theme>, so components never need to know
- * which theme is active — they use colours by role. This module only owns the
- * *choice*: which theme, where it is remembered, and how the browser is told.
+ * This provider remembers the visitor's mode and applies it before paint.
+ * SiteProvider combines that mode with the admin-selected palette and writes
+ * the complete semantic colour tokens to <html>; components only use roles.
  */
 
 export type Theme = "light" | "dark";
@@ -16,8 +15,8 @@ const STORAGE_KEY = "ayomide.theme.v1";
 /** The colour the browser paints its own chrome with, per theme. Keep these
  *  in step with `--color-bg` in index.css. */
 const CHROME: Record<Theme, string> = {
-  light: "#eff1f4",
-  dark: "#0b0d12",
+  light: "#faf9f6",
+  dark: "#000000",
 };
 
 type Ctx = {
@@ -49,7 +48,10 @@ function apply(theme: Theme) {
   const root = document.documentElement;
   root.setAttribute("data-theme", theme);
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", CHROME[theme]);
+  if (meta) {
+    const paletteBackground = getComputedStyle(root).getPropertyValue("--color-bg").trim();
+    meta.setAttribute("content", paletteBackground || CHROME[theme]);
+  }
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {

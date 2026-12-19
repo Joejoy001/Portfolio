@@ -149,16 +149,16 @@ export function Roi() {
                     <span className="ml-1 text-[1.2rem] text-inverse-fg/65">h</span>
                   </p>
                 </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="rounded-2xl bg-white/6 p-5 ring-1 ring-white/10">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+                  <div className="rounded-2xl bg-white/6 p-4 ring-1 ring-white/10 sm:p-5">
                     <p className="eyebrow text-[0.8125rem] text-inverse-fg/55">Cost per month</p>
-                    <p className="display mt-2 text-[1.6rem] leading-none text-inverse-fg"><AnimatedMoney value={costMonth} prefix="$" /></p>
+                    <p className="display mt-2 text-[clamp(1.15rem,4.6vw,1.6rem)] leading-none text-inverse-fg"><AnimatedMoney value={costMonth} prefix="$" /></p>
                   </div>
-                  <div className="rounded-2xl bg-[var(--accent)] p-5">
+                  <div className="rounded-2xl bg-[var(--accent-fill)] p-4 text-[var(--accent-ink)] sm:p-5">
                     <p className="flex items-center gap-1 eyebrow text-[0.8125rem] text-white/70">
                       <TrendingUp size={11} /> Cost per year
                     </p>
-                    <p className="display mt-2 text-[1.6rem] leading-none text-white"><AnimatedMoney value={costYear} prefix="$" /></p>
+                    <p className="display mt-2 text-[clamp(1.15rem,4.6vw,1.6rem)] leading-none text-white"><AnimatedMoney value={costYear} prefix="$" /></p>
                   </div>
                 </div>
               </div>

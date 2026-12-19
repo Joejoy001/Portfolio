@@ -16,16 +16,10 @@ const baseLinks = [
   { label: "Contact", to: "/contact" },
 ];
 
-/**
- * Light/dark switch.
- *
- * The nav sits on an ink-filled bar in both themes, so the button is styled
- * for a dark background regardless of theme. It therefore does NOT use the
- * theme's ink token — it stays white/translucent on purpose.
- */
 function ThemeToggle({ className = "" }: { className?: string }) {
   const { theme, toggle } = useTheme();
   const dark = theme === "dark";
+
   return (
     <button
       type="button"
@@ -33,7 +27,7 @@ function ThemeToggle({ className = "" }: { className?: string }) {
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
       aria-pressed={dark}
       title={dark ? "Light mode" : "Dark mode"}
-      className={`theme-toggle h-9 w-9 shrink-0 rounded-full bg-white/10 text-inverse-fg transition-colors hover:bg-white/20 ${className}`}
+      className={`theme-toggle grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line bg-paper text-ink transition-colors hover:bg-[var(--color-bg-sunk)] ${className}`}
     >
       {dark ? <Sun size={16} /> : <Moon size={16} />}
     </button>
@@ -47,10 +41,10 @@ export function Nav() {
   const content = useContent();
   const { pathname } = useLocation();
   const spy = useScrollSpy(["services", "testimonials"], 180);
+  const reduced = useReducedMotion();
 
-  // drop the Testimonials link while that section has nothing to show
   const links = baseLinks.filter(
-    (l) => l.to !== "/#testimonials" || content.testimonials.items.length > 0,
+    (link) => link.to !== "/#testimonials" || content.testimonials.items.length > 0,
   );
 
   const isActive = (to: string) => {
@@ -66,9 +60,7 @@ export function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+  useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -80,119 +72,98 @@ export function Nav() {
   return (
     <motion.header
       className="fixed inset-x-0 top-0 z-50"
-      initial={{ y: -70, opacity: 0 }}
+      initial={reduced ? false : { y: -60, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 1.1, ease: ease.out, delay: 0.2 }}
+      transition={{ duration: 0.8, ease: ease.out, delay: 0.12 }}
     >
-      <div className="container-x pt-3 md:pt-5">
-        <nav
-          className={`flex items-center justify-between gap-3 rounded-full pl-4 pr-2 py-2 transition-all duration-300 md:pl-5 ${
-            scrolled || open
-              ? "bg-inverse/95 text-inverse-fg shadow-[0_18px_40px_-24px_rgba(0,0,0,0.85)] backdrop-blur-md"
-              : "bg-inverse text-inverse-fg"
-          }`}
-        >
-          {/* left: home pill + links */}
-          <div className="flex items-center gap-1 md:gap-1.5">
-            <Link
-              to="/"
-              className={`hidden rounded-full px-4 py-2 text-[0.82rem] font-bold transition-colors sm:inline-flex ${
-                isActive("/") ? "bg-[var(--accent-fill)] text-white" : "text-inverse-fg/70 hover:text-inverse-fg"
-              }`}
-            >
-              Home
-            </Link>
-            {links.slice(1, 3).map((l) => (
+      <div
+        className={`border-b border-line bg-[color-mix(in_srgb,var(--color-bg)_94%,transparent)] backdrop-blur-md transition-shadow duration-300 ${
+          scrolled ? "shadow-[0_10px_28px_-24px_color-mix(in_srgb,var(--color-ink)_55%,transparent)]" : ""
+        }`}
+      >
+        <nav className="container-x relative flex h-14 items-center justify-between gap-3">
+          <Link to="/" className="group inline-flex items-center" aria-label={`${content.identity.name} — home`}>
+            <span className="font-sans text-[1.35rem] font-black leading-none tracking-[-0.08em] text-ink transition-opacity group-hover:opacity-70">
+              {content.identity.monogram}<span className="text-[var(--accent)]">.</span>
+            </span>
+          </Link>
+
+          <div className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-6 md:flex lg:gap-8">
+            {links.slice(0, 4).map((link) => (
               <Link
-                key={l.to}
-                to={l.to}
-                className={`hidden rounded-full px-3.5 py-2 text-[0.82rem] font-semibold transition-colors md:inline-flex ${
-                  isActive(l.to) ? "text-inverse-fg" : "text-inverse-fg/65 hover:text-inverse-fg"
+                key={link.to}
+                to={link.to}
+                className={`relative py-2 text-[0.78rem] font-semibold transition-colors after:absolute after:bottom-0.5 after:left-0 after:h-[1.5px] after:w-full after:origin-left after:scale-x-0 after:bg-[var(--accent)] after:transition-transform ${
+                  isActive(link.to)
+                    ? "text-[var(--accent)] after:scale-x-100"
+                    : "text-ink/70 hover:text-ink"
                 }`}
               >
-                {l.label}
+                {link.label}
               </Link>
             ))}
           </div>
 
-          {/* center monogram */}
-          <Link to="/" className="group flex items-center gap-2.5" aria-label={`${content.identity.name} — home`}>
-            <span className="display text-[1.05rem] font-bold tracking-[-0.02em] text-inverse-fg transition-opacity group-hover:opacity-70">
-              {content.identity.monogram}
-              <span className="text-[var(--accent)]">{"//"}</span>
-            </span>
-          </Link>
-
-          {/* right links */}
-          <div className="flex items-center gap-1.5">
-            {links.slice(3, 4).map((l) => (
-              <Link
-                key={l.to}
-                to={l.to}
-                className={`hidden rounded-full px-3.5 py-2 text-[0.82rem] font-semibold transition-colors md:inline-flex ${
-                  isActive(l.to) ? "text-inverse-fg" : "text-inverse-fg/65 hover:text-inverse-fg"
-                }`}
-              >
-                {l.label}
-              </Link>
-            ))}
-            <ThemeToggle className="hidden sm:grid" />
+          <div className="ml-auto flex items-center gap-2.5">
+            <ThemeToggle />
             <Link
               to="/contact"
-              className="hidden items-center gap-1.5 rounded-full bg-[var(--accent-fill)] px-4 py-2 text-[0.82rem] font-bold text-white transition-transform hover:-translate-y-0.5 sm:inline-flex"
+              className="hidden min-h-9 items-center gap-1.5 rounded-full bg-inverse px-4 py-2 text-[0.76rem] font-bold text-inverse-fg transition-transform hover:-translate-y-0.5 sm:inline-flex"
             >
               Contact me
-              <ArrowUpRight size={14} strokeWidth={2.8} />
+              <ArrowUpRight size={13} strokeWidth={2.7} />
             </Link>
             <button
               type="button"
-              onClick={() => setOpen((v) => !v)}
+              onClick={() => setOpen((value) => !value)}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
-              className="grid h-9 w-9 place-items-center rounded-full bg-white/10 text-inverse-fg transition-colors hover:bg-white/20 md:hidden"
+              className="grid h-9 w-9 place-items-center rounded-full border border-line bg-paper text-ink transition-colors hover:bg-[var(--color-bg-sunk)] md:hidden"
             >
-              {open ? <X size={18} /> : <Menu size={18} />}
+              {open ? <X size={17} /> : <Menu size={17} />}
             </button>
           </div>
         </nav>
       </div>
 
-      {/* mobile sheet */}
       <div
-        className={`fixed inset-0 z-40 bg-black/60 backdrop-blur-sm transition-opacity md:hidden ${
+        className={`fixed inset-x-0 bottom-0 top-14 z-40 bg-black/40 backdrop-blur-[2px] transition-opacity md:hidden ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
         onClick={() => setOpen(false)}
+        aria-hidden={!open}
       >
         <div
-          className={`mx-3 mt-[4.6rem] rounded-[1.6rem] bg-cream p-5 shadow-2xl transition-transform duration-300 ${
-            open ? "translate-y-0" : "-translate-y-4"
+          className={`mx-3 mt-3 rounded-[1.5rem] border border-line bg-paper p-4 shadow-2xl transition-transform duration-300 ${
+            open ? "translate-y-0" : "-translate-y-3"
           }`}
-          onClick={(e) => e.stopPropagation()}
+          onClick={(event) => event.stopPropagation()}
         >
           <div className="grid gap-1">
-            {links.map((l, i) => (
+            {links.map((link, index) => (
               <Link
-                key={l.to}
-                to={l.to}
+                key={link.to}
+                to={link.to}
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-between rounded-xl px-3.5 py-3 text-[1.02rem] font-bold text-ink transition-colors hover:bg-cream-deep"
+                className={`flex items-center justify-between rounded-xl px-3.5 py-3 text-[0.98rem] font-bold transition-colors ${
+                  isActive(link.to) ? "bg-[var(--accent-soft)] text-[var(--accent)]" : "text-ink hover:bg-[var(--color-bg-sunk)]"
+                }`}
               >
-                <span>{l.label}</span>
-                <span className="font-sans tabular-nums text-[0.8125rem] text-ink/62">0{i + 1}</span>
+                <span>{link.label}</span>
+                <span className="font-mono text-[0.68rem] text-muted">0{index + 1}</span>
               </Link>
             ))}
           </div>
 
-          {/* the toggle lives on the sheet too, since the nav bar hides it below sm */}
-          <div className="mt-4 flex items-center justify-between border-t border-line pt-4">
-            <span className="text-[0.82rem] font-semibold text-muted">Appearance</span>
-            <div className="flex items-center gap-1 rounded-full border border-line bg-paper p-1">
+          <div className="mt-3 flex items-center justify-between border-t border-line pt-3">
+            <span className="text-[0.78rem] font-semibold text-muted">Appearance</span>
+            <div className="flex items-center gap-1 rounded-full border border-line bg-[var(--color-bg)] p-1">
               <button
                 type="button"
                 onClick={() => setTheme("light")}
-                className={`rounded-full px-3 py-1.5 text-[0.78rem] font-bold transition-colors ${
-                  theme === "light" ? "bg-ink text-cream" : "text-ink/60"
+                aria-pressed={theme === "light"}
+                className={`rounded-full px-3 py-1.5 text-[0.74rem] font-bold transition-colors ${
+                  theme === "light" ? "bg-inverse text-inverse-fg" : "text-ink/65"
                 }`}
               >
                 Light
@@ -200,8 +171,9 @@ export function Nav() {
               <button
                 type="button"
                 onClick={() => setTheme("dark")}
-                className={`rounded-full px-3 py-1.5 text-[0.78rem] font-bold transition-colors ${
-                  theme === "dark" ? "bg-ink text-cream" : "text-ink/60"
+                aria-pressed={theme === "dark"}
+                className={`rounded-full px-3 py-1.5 text-[0.74rem] font-bold transition-colors ${
+                  theme === "dark" ? "bg-inverse text-inverse-fg" : "text-ink/65"
                 }`}
               >
                 Dark

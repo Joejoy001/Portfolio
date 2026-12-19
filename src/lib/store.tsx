@@ -18,6 +18,8 @@ import {
 } from "./content";
 import type { SiteContent, SiteState } from "./types";
 import { publishContent, seedIfEmpty, supabaseConfigured, pullRemote, triggerDeploy } from "./remote";
+import { useTheme } from "./theme";
+import { ensureContrast, getPalette, isHexColor, mixHex } from "./palettes";
 
 type Ctx = {
   state: SiteState;
@@ -31,18 +33,60 @@ type Ctx = {
 
 const SiteCtx = createContext<Ctx | null>(null);
 
-function applyTheme(c: SiteContent) {
+function applyTheme(c: SiteContent, mode: "light" | "dark") {
   const root = document.documentElement;
-  root.style.setProperty("--accent", c.theme.accent);
-  root.style.setProperty("--accent-soft", c.theme.accentSoft);
+  const palette = getPalette(c.theme.palette);
+  const tokens = mode === "dark" ? palette.dark : palette.light;
+  const requestedAccent = isHexColor(c.theme.accent) ? c.theme.accent : palette.accent;
+  const accent = ensureContrast(requestedAccent, tokens.bg, 4.5);
+  const accentFill = ensureContrast(requestedAccent, "#ffffff", 4.5);
+  const accentDeep = ensureContrast(mixHex(accentFill, "#000000", 0.12), "#ffffff", 4.5);
+  const accentSoft = mode === "dark"
+    ? mixHex(accent, tokens.bg, 0.2)
+    : isHexColor(c.theme.accentSoft)
+      ? c.theme.accentSoft
+      : palette.accentSoft;
+
+  // Apply the complete semantic palette in one place. Components use these
+  // role tokens instead of assuming every site is cream, white and crimson.
+  const variables: Record<string, string> = {
+    "--color-bg": tokens.bg,
+    "--color-bg-sunk": tokens.bgSunk,
+    "--color-paper": tokens.paper,
+    "--color-line": tokens.line,
+    "--color-ink": tokens.ink,
+    "--color-ink-2": tokens.ink2,
+    "--color-ink-3": tokens.ink3,
+    "--color-muted": tokens.muted,
+    "--color-inverse": tokens.inverse,
+    "--color-inverse-fg": tokens.inverseFg,
+    "--color-mint": tokens.mint,
+    "--color-cream": tokens.bg,
+    "--color-cream-deep": tokens.bgSunk,
+    "--color-accent": accent,
+    "--color-accent-2": accent,
+    "--color-accent-soft": accentSoft,
+    "--color-accent-deep": accentDeep,
+    "--accent": accent,
+    "--accent-2": accent,
+    "--accent-fill": accentFill,
+    "--accent-deep": accentDeep,
+    "--accent-soft": accentSoft,
+    "--accent-ink": "#ffffff",
+    "--hairline": tokens.line,
+  };
+
+  for (const [name, value] of Object.entries(variables)) root.style.setProperty(name, value);
   root.style.setProperty("--radius-card", c.theme.radius);
-  // The browser chrome colour belongs to the theme, not to the site content.
-  // ThemeProvider (src/lib/theme.tsx) owns it now, so setting it here would
-  // overwrite a dark-mode visitor's chrome with light cream on every content
-  // load. Deliberately left to the theme layer.
+  root.dataset.palette = palette.id;
+  root.dataset.grain = c.theme.grain ? "true" : "false";
+
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", tokens.bg);
 }
 
 export function SiteProvider({ children }: { children: ReactNode }) {
+  const { theme: appearance } = useTheme();
   const [state, setState] = useState<SiteState>(() => loadState());
   const [lastSaved, setLastSaved] = useState<number | null>(null);
   const timer = useRef<number | null>(null);
@@ -72,11 +116,11 @@ export function SiteProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    applyTheme(state.content);
+    applyTheme(state.content, appearance);
     document.title = state.content.seo.title || defaultContent.seo.title;
     const desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute("content", state.content.seo.description);
-  }, [state.content]);
+  }, [state.content, appearance]);
 
   const commit = useCallback((next: SiteContent) => {
     const s: SiteState = { content: next, updatedAt: Date.now() };
