@@ -38,14 +38,16 @@ function applyTheme(c: SiteContent, mode: "light" | "dark") {
   const palette = getPalette(c.theme.palette);
   const tokens = mode === "dark" ? palette.dark : palette.light;
   const requestedAccent = isHexColor(c.theme.accent) ? c.theme.accent : palette.accent;
-  const accent = ensureContrast(requestedAccent, tokens.bg, 4.5);
+  const baseAccent = ensureContrast(requestedAccent, tokens.bg, 4.5);
   const accentFill = ensureContrast(requestedAccent, "#ffffff", 4.5);
   const accentDeep = ensureContrast(mixHex(accentFill, "#000000", 0.12), "#ffffff", 4.5);
   const accentSoft = mode === "dark"
-    ? mixHex(accent, tokens.bg, 0.2)
+    ? mixHex(baseAccent, tokens.bg, 0.2)
     : isHexColor(c.theme.accentSoft)
       ? c.theme.accentSoft
       : palette.accentSoft;
+  const accent = ensureContrast(baseAccent, accentSoft, 4.5);
+  const muted = ensureContrast(tokens.muted, accentSoft, 4.5);
 
   // Apply the complete semantic palette in one place. Components use these
   // role tokens instead of assuming every site is cream, white and crimson.
@@ -57,7 +59,7 @@ function applyTheme(c: SiteContent, mode: "light" | "dark") {
     "--color-ink": tokens.ink,
     "--color-ink-2": tokens.ink2,
     "--color-ink-3": tokens.ink3,
-    "--color-muted": tokens.muted,
+    "--color-muted": muted,
     "--color-inverse": tokens.inverse,
     "--color-inverse-fg": tokens.inverseFg,
     "--color-mint": tokens.mint,

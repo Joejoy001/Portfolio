@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "../lib/router";
 import { useContent } from "../lib/store";
 import { Menu, X, ArrowUpRight, Moon, Sun } from "lucide-react";
@@ -38,6 +38,7 @@ export function Nav() {
   const { theme, setTheme } = useTheme();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const content = useContent();
   const { pathname } = useLocation();
   const spy = useScrollSpy(["services", "testimonials"], 180);
@@ -69,6 +70,17 @@ export function Nav() {
     };
   }, [open]);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      menuButtonRef.current?.focus({ preventScroll: true });
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
   return (
     <motion.header
       className="fixed inset-x-0 top-0 z-50"
@@ -81,8 +93,12 @@ export function Nav() {
           scrolled ? "shadow-[0_10px_28px_-24px_color-mix(in_srgb,var(--color-ink)_55%,transparent)]" : ""
         }`}
       >
-        <nav className="container-x relative flex h-14 items-center justify-between gap-3">
-          <Link to="/" className="group inline-flex items-center" aria-label={`${content.identity.name} — home`}>
+        <nav aria-label="Primary navigation" className="container-x relative flex h-14 items-center justify-between gap-3">
+          <Link
+            to="/"
+            className="group inline-flex items-center"
+            aria-label={`${content.identity.monogram}. ${content.identity.name}, home`}
+          >
             <span className="font-sans text-[1.35rem] font-black leading-none tracking-[-0.08em] text-ink transition-opacity group-hover:opacity-70">
               {content.identity.monogram}<span className="text-[var(--accent)]">.</span>
             </span>
@@ -93,6 +109,7 @@ export function Nav() {
               <Link
                 key={link.to}
                 to={link.to}
+                aria-current={isActive(link.to) ? (link.to.startsWith("/#") ? "location" : "page") : undefined}
                 className={`relative py-2 text-[0.78rem] font-semibold transition-colors after:absolute after:bottom-0.5 after:left-0 after:h-[1.5px] after:w-full after:origin-left after:scale-x-0 after:bg-[var(--accent)] after:transition-transform ${
                   isActive(link.to)
                     ? "text-[var(--accent)] after:scale-x-100"
@@ -114,10 +131,12 @@ export function Nav() {
               <ArrowUpRight size={13} strokeWidth={2.7} />
             </Link>
             <button
+              ref={menuButtonRef}
               type="button"
               onClick={() => setOpen((value) => !value)}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
+              aria-controls="mobile-navigation"
               className="grid h-9 w-9 place-items-center rounded-full border border-line bg-paper text-ink transition-colors hover:bg-[var(--color-bg-sunk)] md:hidden"
             >
               {open ? <X size={17} /> : <Menu size={17} />}
@@ -127,6 +146,8 @@ export function Nav() {
       </div>
 
       <div
+        id="mobile-navigation"
+        inert={!open}
         className={`fixed inset-x-0 bottom-0 top-14 z-40 bg-black/40 backdrop-blur-[2px] transition-opacity md:hidden ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
@@ -139,21 +160,22 @@ export function Nav() {
           }`}
           onClick={(event) => event.stopPropagation()}
         >
-          <div className="grid gap-1">
+          <nav aria-label="Mobile primary navigation" className="grid gap-1">
             {links.map((link, index) => (
               <Link
                 key={link.to}
                 to={link.to}
                 onClick={() => setOpen(false)}
+                aria-current={isActive(link.to) ? (link.to.startsWith("/#") ? "location" : "page") : undefined}
                 className={`flex items-center justify-between rounded-xl px-3.5 py-3 text-[0.98rem] font-bold transition-colors ${
                   isActive(link.to) ? "bg-[var(--accent-soft)] text-[var(--accent)]" : "text-ink hover:bg-[var(--color-bg-sunk)]"
                 }`}
               >
                 <span>{link.label}</span>
-                <span className="font-mono text-[0.68rem] text-muted">0{index + 1}</span>
+                <span aria-hidden="true" className="font-mono text-[0.68rem] text-muted">0{index + 1}</span>
               </Link>
             ))}
-          </div>
+          </nav>
 
           <div className="mt-3 flex items-center justify-between border-t border-line pt-3">
             <span className="text-[0.78rem] font-semibold text-muted">Appearance</span>

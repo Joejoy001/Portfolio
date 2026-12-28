@@ -202,9 +202,9 @@ export function Chip({
   className?: string;
 }) {
   const tones = {
-    cream: "bg-cream-deep/70 text-ink/62 border border-transparent",
-    ink: "bg-ink/6 text-ink/62 border border-transparent",
-    accent: "bg-[var(--accent-soft)] text-[color-mix(in_srgb,var(--accent)_85%,black)] border border-transparent",
+    cream: "bg-cream-deep/70 text-ink/75 border border-transparent",
+    ink: "bg-ink/6 text-ink/75 border border-transparent",
+    accent: "bg-[var(--accent-soft)] text-[var(--accent)] border border-transparent",
     outline: "border border-line text-muted",
   }[tone];
   return (

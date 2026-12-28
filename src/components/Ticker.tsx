@@ -110,7 +110,12 @@ export function Ticker() {
           Tools I use
         </span>
         <span aria-hidden className="h-7 w-px shrink-0 bg-line" />
-        <div className="tools-marquee-viewport min-w-0 flex-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div
+          role="region"
+          aria-label="Tools and platforms"
+          tabIndex={reduced ? 0 : undefined}
+          className="tools-marquee-viewport min-w-0 flex-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
           <div
             className={`marquee-track flex w-max items-center py-1 ${
               animationPaused ? "is-paused" : ""

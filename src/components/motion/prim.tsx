@@ -110,16 +110,19 @@ export function Counter({
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
-  const reduced = useReducedMotion();
+  const inView = useInView(ref, { once: true, margin: "0px" });
+  const reduced = useReducedMotion() || (
+    typeof window !== "undefined" &&
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true
+  );
   const [n, setN] = useState(0);
 
   useEffect(() => {
-    if (!inView) return;
     if (reduced) {
       setN(to);
       return;
     }
+    if (!inView) return;
     let raf = 0;
     const start = performance.now();
     const tick = (now: number) => {
@@ -178,64 +181,6 @@ export function useKenBurns() {
   return { ref, style: reduced ? undefined : { scale, y } };
 }
 
-/* -------------------------------- tilt card ------------------------------- */
-
-/** Subtle 3D tilt that follows the pointer; disabled on touch and reduced motion. */
-export function Tilt({
-  children,
-  className = "",
-  max = 6,
-}: {
-  children: ReactNode;
-  className?: string;
-  max?: number;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
-  const [style, setStyle] = useState({ rx: 0, ry: 0 });
-
-  if (!reduced) {
-    return (
-      <div
-        ref={ref}
-        className={`[perspective:1000px] ${className}`}
-        onPointerMove={(e) => {
-          if (e.pointerType === "touch") return;
-          const el = ref.current;
-          if (!el) return;
-          const r = el.getBoundingClientRect();
-          const px = (e.clientX - r.left) / r.width;
-          const py = (e.clientY - r.top) / r.height;
-          setStyle({
-            rx: (0.5 - py) * max * 2,
-            ry: (px - 0.5) * max * 2,
-          });
-        }}
-        onPointerLeave={() => setStyle({ rx: 0, ry: 0 })}
-      >
-        <motion.div
-          animate={{ rotateX: style.rx, rotateY: style.ry }}
-          transition={{ type: "spring", stiffness: 200, damping: 22, mass: 0.5 }}
-          style={{ transformStyle: "preserve-3d" }}
-          className="relative h-full"
-        >
-          {children}
-          {/* unvibe rule 8: was a radial "cursor spotlight" gradient. Now a
-              flat, barely-there wash that still answers the pointer without
-              a glow. Opacity stays low enough to keep text contrast intact. */}
-          <motion.span
-            aria-hidden
-            className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 hover:opacity-100"
-            style={{
-              background: "rgba(255,255,255,.045)",
-            }}
-          />
-        </motion.div>
-      </div>
-    );
-  }
-  return <div className={className}>{children}</div>;
-}
 
 /* ------------------------------ magnetic CTA ------------------------------ */
 

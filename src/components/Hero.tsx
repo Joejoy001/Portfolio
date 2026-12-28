@@ -42,7 +42,7 @@ export function Hero() {
         <div className={`min-w-0 ${centered ? "mx-auto max-w-2xl text-center" : "max-sm:text-center"}`}>
           <motion.div
             className={`flex ${centered ? "justify-center" : "justify-start max-sm:justify-center"}`}
-            initial={{ opacity: 0, y: -8 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: ease.out }}
           >
@@ -56,7 +56,7 @@ export function Hero() {
 
           <motion.div
             className="mt-5 sm:mt-6"
-            initial={{ opacity: 0, y: 18 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.85, ease: ease.out, delay: 0.1 }}
           >
@@ -94,7 +94,7 @@ export function Hero() {
 
           <motion.p
             className={`mt-4 text-[0.92rem] font-bold leading-relaxed text-ink sm:text-[0.98rem] ${centered ? "text-center" : "max-sm:text-center"}`}
-            initial={{ opacity: 0, y: 10 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: ease.out, delay: 0.22 }}
           >
@@ -105,16 +105,16 @@ export function Hero() {
 
           <motion.p
             className={`mt-2 max-w-[34rem] text-[0.83rem] leading-[1.75] text-muted sm:text-[0.9rem] ${centered ? "mx-auto" : "mobile-justify max-sm:mx-auto"}`}
-            initial={{ opacity: 0, y: 10 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: ease.out, delay: 0.3 }}
+            transition={{ duration: reduced ? 0 : 0.7, ease: ease.out, delay: reduced ? 0 : 0.3 }}
           >
             {hero.subhead}
           </motion.p>
 
           <motion.div
             className={`mt-5 flex flex-wrap gap-3 ${centered ? "justify-center" : "max-sm:justify-center"}`}
-            initial={{ opacity: 0, y: 12 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: ease.out, delay: 0.42 }}
           >
@@ -160,7 +160,7 @@ function HeroPortrait({ content }: { content: ReturnType<typeof useContent> }) {
   return (
     <div className="relative mx-auto w-full max-w-[24rem] px-2 pb-3 pt-2 sm:max-w-[25rem] md:max-w-[23rem] lg:max-w-[34rem]">
       <motion.figure
-        initial={reduced ? { opacity: 0 } : { opacity: 0, y: 24, rotate: 7 }}
+        initial={false}
         animate={{ opacity: 1, y: 0, rotate: 3.2 }}
         transition={{ duration: 1, ease: ease.out, delay: 0.2 }}
         whileHover={reduced || !canHover ? undefined : { rotate: 1.5, y: -4 }}
@@ -203,7 +203,7 @@ function HeroPortrait({ content }: { content: ReturnType<typeof useContent> }) {
       </svg>
 
       <motion.aside
-        initial={{ opacity: 0, y: 12, x: -6 }}
+        initial={false}
         animate={{ opacity: 1, y: 0, x: 0 }}
         transition={{ duration: 0.75, ease: ease.out, delay: 0.65 }}
         className="absolute bottom-[17%] left-0 z-20 flex min-h-[3.5rem] items-center gap-2.5 rounded-xl border border-line bg-paper px-3 py-2 shadow-[0_14px_30px_-20px_color-mix(in_srgb,var(--color-ink)_45%,transparent)] sm:left-1"

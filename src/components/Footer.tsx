@@ -94,7 +94,7 @@ export function Footer() {
             <Link
               to="/admin"
               aria-label="Admin panel"
-              className="flex items-center gap-1 text-[0.8125rem] font-semibold text-ink/60 transition-colors hover:text-ink/60"
+              className="flex items-center gap-1 text-[0.8125rem] font-semibold text-ink/70 transition-colors hover:text-ink"
             >
               <Lock size={11} />
               Admin

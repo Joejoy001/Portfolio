@@ -9,6 +9,7 @@ import { PortfolioPage } from "./pages/PortfolioPage";
 import { ProjectPage } from "./pages/ProjectPage";
 import { ContactPage } from "./pages/ContactPage";
 import { lazy, Suspense } from "react";
+import { MotionConfig } from "motion/react";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { DriftField, Grain, PageFade, ScrollProgress } from "./components/Chrome";
 

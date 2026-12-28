@@ -33,12 +33,14 @@ export function PortfolioPage() {
 
           <Rise delay={0.08}>
             <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-              <div className="flex flex-wrap gap-1.5 rounded-full border border-line bg-paper p-1">
+              <div role="group" aria-label="Filter projects by category" className="flex flex-wrap gap-1.5 rounded-full border border-line bg-paper p-1">
                 {cats.map((c) => (
                   <button
                     key={c}
                     type="button"
                     onClick={() => setCat(c)}
+                    aria-pressed={cat === c}
+                    aria-controls="portfolio-projects"
                     className={`rounded-full px-4 py-2 text-[0.8rem] font-bold transition-colors ${
                       cat === c ? "bg-inverse text-inverse-fg" : "text-ink/67 hover:text-ink"
                     }`}
@@ -47,7 +49,7 @@ export function PortfolioPage() {
                   </button>
                 ))}
               </div>
-              <span className="font-sans tabular-nums text-[0.8125rem] uppercase tracking-[0.14em] text-ink/65">
+              <span aria-live="polite" aria-atomic="true" className="font-sans tabular-nums text-[0.8125rem] uppercase tracking-[0.14em] text-ink/65">
                 {shown.length} {shown.length === 1 ? "project" : "projects"}
               </span>
             </div>
@@ -56,7 +58,8 @@ export function PortfolioPage() {
       </section>
 
       {/* grid */}
-      <section className="py-12 md:py-16">
+      <section id="portfolio-projects" aria-labelledby="portfolio-projects-heading" className="py-12 md:py-16">
+        <h2 id="portfolio-projects-heading" className="sr-only">Project case studies</h2>
         <Stagger className="container-x grid gap-5 sm:grid-cols-2 lg:grid-cols-3" each={0.06}>
           {shown.map((p, i) => (
             <ProjectCard key={p.id} project={p} index={i} />

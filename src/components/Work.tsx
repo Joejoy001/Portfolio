@@ -137,8 +137,8 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
               {project.tools.length > 4 && <Chip>+{project.tools.length - 4}</Chip>}
             </div>
             <div className="mt-4 flex items-center justify-between border-t border-line pt-3.5">
-              <p className="text-[0.8125rem] font-bold text-ink/60">
-                <span className="accent-text">Result: </span>
+              <p className="text-[0.8125rem] font-bold text-ink/75">
+                <span className="text-[var(--accent)]">Result: </span>
                 {project.result}
               </p>
             </div>
@@ -166,12 +166,14 @@ export function WorkSection() {
             title={work.heading}
             intro={work.intro}
             actions={
-              <div className="relative flex flex-wrap gap-1 rounded-full border border-line bg-paper p-1">
+              <div role="group" aria-label="Filter projects by category" className="relative flex flex-wrap gap-1 rounded-full border border-line bg-paper p-1">
                 {cats.map((c) => (
                   <button
                     key={c}
                     type="button"
                     onClick={() => setCat(c)}
+                    aria-pressed={cat === c}
+                    aria-controls="featured-projects"
                     className={`relative rounded-full px-4 py-2 text-[0.8125rem] font-bold transition-colors ${
                       cat === c ? "text-inverse-fg" : "text-ink/67 hover:text-ink"
                     }`}
@@ -192,7 +194,7 @@ export function WorkSection() {
         </Rise>
 
         <AnimatePresence mode="popLayout">
-          <motion.div layout className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <motion.div id="featured-projects" layout className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {visible.map((p, i) => (
               <motion.div
                 key={p.id}
