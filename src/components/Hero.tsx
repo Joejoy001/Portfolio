@@ -40,7 +40,7 @@ export function Hero() {
       <div aria-hidden="true" className="hero-artwork-shade pointer-events-none absolute inset-0" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-14 bg-[#090909]/25" />
 
-      <div className="relative z-10 mx-auto flex min-h-svh w-full max-w-[1000px] flex-col px-4 pb-5 pt-[6.25rem] sm:px-8 sm:pb-7 sm:pt-[6.75rem] lg:pt-[5.75rem]">
+      <div className="relative z-10 mx-auto flex min-h-svh w-full max-w-[1000px] flex-col px-5 pb-5 pt-[6.25rem] sm:px-8 sm:pb-7 sm:pt-[6.75rem] lg:pt-[5.75rem]">
         <div className="flex flex-1 items-center">
           <motion.div
             {...motionProps}
@@ -49,7 +49,7 @@ export function Hero() {
             className="relative z-10 w-full max-w-[38rem] pb-7 sm:pb-10 lg:pb-14"
           >
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              <p className="flex items-center gap-2 text-[1rem] font-semibold tracking-[-0.01em] text-white/95 sm:text-[1.06rem]">
+              <p className="flex items-center gap-2 text-[0.8125rem] font-semibold leading-[1.45] tracking-normal text-white/95 sm:text-[1rem]">
                 <span aria-hidden="true" className="grid h-5 w-5 place-items-center text-[#ffc96b]">
                   <Hand size={17} strokeWidth={2.2} className="-rotate-12" />
                 </span>
@@ -64,17 +64,17 @@ export function Hero() {
             <h1
               id="hero-title"
               aria-label={`${hero.titleLead.trim() || "I'm"} ${hero.titleName || identity.name}`}
-              className="mt-5 max-w-full text-balance font-sans text-[clamp(3.15rem,5vw,4.1rem)] font-extrabold leading-[0.98] tracking-[-0.05em] text-white sm:mt-6"
+              className="mt-3 max-w-full text-balance font-sans text-[clamp(2.25rem,5vw,4rem)] font-extrabold leading-[1.15] tracking-[-0.025em] text-white sm:mt-6 sm:leading-[1.05]"
             >
               <span>{hero.titleLead.trim() || "I'm"}</span>{" "}
               <span>{firstName}</span>{" "}
               {lastName && <span className="hero-name-accent">{lastName}</span>}
             </h1>
 
-            <p className="mt-4 max-w-[39rem] text-[clamp(1.36rem,2.6vw,1.95rem)] font-semibold leading-[1.18] tracking-[-0.02em] text-white/95 sm:mt-5">
+            <p className="mt-2 max-w-[39rem] text-[clamp(1.35rem,2.6vw,1.95rem)] font-semibold leading-[1.22] tracking-[-0.01em] text-white/95 sm:mt-4">
               I am {roleArticle} {role}
             </p>
-            <p className="mt-4 max-w-[30rem] text-[0.96rem] leading-[1.8] text-white/70 sm:text-[1.02rem]">
+            <p className="mt-4 max-w-[30rem] text-[0.82rem] leading-[1.65] text-white/70 sm:text-[0.94rem]">
               {hero.subhead}
             </p>
 
