@@ -1,45 +1,36 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
 /**
- * Light / dark appearance choice.
+ * Light / dark appearance preference.
  *
- * This provider remembers the visitor's mode and applies it before paint.
- * SiteProvider combines that mode with the admin-selected palette and writes
- * the complete semantic colour tokens to <html>; components only use roles.
+ * New visitors get the site's charcoal-first default; an explicit choice is
+ * saved so the optional light appearance can still be kept across visits.
  */
 
 export type Theme = "light" | "dark";
 
 const STORAGE_KEY = "ayomide.theme.v1";
 
-/** The colour the browser paints its own chrome with, per theme. Keep these
- *  in step with `--color-bg` in index.css. */
+/** The colour the browser paints its own chrome with, per appearance mode. */
 const CHROME: Record<Theme, string> = {
   light: "#faf9f6",
-  dark: "#000000",
+  dark: "#0f0f0f",
 };
 
 type Ctx = {
   theme: Theme;
-  /** true once the user has made an explicit choice (vs. following the OS) */
-  explicit: boolean;
   setTheme: (t: Theme) => void;
   toggle: () => void;
 };
 
 const ThemeContext = createContext<Ctx | null>(null);
 
-function systemPrefers(): Theme {
-  if (typeof window === "undefined" || !window.matchMedia) return "light";
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-}
-
 function readStored(): Theme | null {
   try {
-    const v = localStorage.getItem(STORAGE_KEY);
-    return v === "light" || v === "dark" ? v : null;
+    const value = localStorage.getItem(STORAGE_KEY);
+    return value === "light" || value === "dark" ? value : null;
   } catch {
-    // private mode, or storage disabled — fall back to the OS
+    // private mode, or storage disabled — fall back to the site's dark default
     return null;
   }
 }
@@ -55,32 +46,16 @@ function apply(theme: Theme) {
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  // Initial value order matters:
-  //  1. the stored choice, if there is one — the inline script in index.html
-  //     has already applied it, so this just agrees with what is painted;
-  //  2. otherwise the `data-theme` attribute, which the same script set from
-  //     the OS preference;
-  //  3. otherwise light, for SSR and for the no-attribute edge case.
-  // Reading storage first (rather than the attribute alone) matters when the
-  // provider remounts inside a live document whose attribute is stale.
-  const [theme, setThemeState] = useState<Theme>(() => {
-    const stored = readStored();
-    if (stored) return stored;
-    if (typeof document === "undefined") return "light";
-    return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
-  });
+  const [theme, setThemeState] = useState<Theme>(() => readStored() ?? "dark");
 
-  const [explicit, setExplicit] = useState<boolean>(() => readStored() !== null);
-
-  const setTheme = useCallback((t: Theme) => {
-    setThemeState(t);
-    setExplicit(true);
+  const setTheme = useCallback((next: Theme) => {
+    setThemeState(next);
     try {
-      localStorage.setItem(STORAGE_KEY, t);
+      localStorage.setItem(STORAGE_KEY, next);
     } catch {
       // nothing to do; the choice just will not persist
     }
-    apply(t);
+    apply(next);
   }, []);
 
   const toggle = useCallback(() => {
@@ -91,21 +66,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     apply(theme);
   }, [theme]);
 
-  // Follow the OS while the visitor has not chosen for themselves. Once they
-  // have, their choice wins — including across reloads.
-  useEffect(() => {
-    if (explicit || !window.matchMedia) return;
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const onChange = () => {
-      const next = mq.matches ? "dark" : "light";
-      setThemeState(next);
-      apply(next);
-    };
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, [explicit]);
-
-  const value = useMemo(() => ({ theme, explicit, setTheme, toggle }), [theme, explicit, setTheme, toggle]);
+  const value = useMemo(() => ({ theme, setTheme, toggle }), [theme, setTheme, toggle]);
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }

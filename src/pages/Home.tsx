@@ -16,7 +16,7 @@ export function Home() {
       <Hero />
       <Ticker />
       <Services />
-      <WorkSection />
+      <WorkSection stacked />
       <Roi />
       <Testimonials />
       <FinalCta />

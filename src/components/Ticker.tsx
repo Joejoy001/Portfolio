@@ -1,6 +1,5 @@
-import { Pause, Play, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { useReducedMotion } from "motion/react";
-import { useState } from "react";
 import { BrandMark, brandColor, type BrandKey } from "./BrandMark";
 import { useContent } from "../lib/store";
 
@@ -78,7 +77,6 @@ function ToolWordmark({ tool }: { tool: Tool }) {
 export function Ticker() {
   const { ticker, toolStack } = useContent();
   const reduced = useReducedMotion();
-  const [paused, setPaused] = useState(false);
   const source = [...ticker, ...toolStack.flatMap((group) => group.items)];
   const knownTools = TOOL_CATALOG.filter((tool) => source.some((entry) => matchesTool(entry, tool)));
   const customTools: Tool[] = [];
@@ -101,7 +99,6 @@ export function Ticker() {
 
   const tools = [...knownTools, ...customTools];
   const duration = `${Math.max(30, tools.length * 1.2)}s`;
-  const animationPaused = paused || Boolean(reduced);
 
   return (
     <section aria-label="Tools and platforms I use" className="border-b border-line bg-paper">
@@ -117,9 +114,7 @@ export function Ticker() {
           className="tools-marquee-viewport min-w-0 flex-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           <div
-            className={`marquee-track flex w-max items-center py-1 ${
-              animationPaused ? "is-paused" : ""
-            }`}
+            className="marquee-track flex w-max items-center py-1"
             style={{ animationDuration: duration }}
           >
             <div className="marquee-group flex shrink-0 items-center gap-7 pr-7 sm:gap-9 sm:pr-9">
@@ -135,17 +130,6 @@ export function Ticker() {
             )}
           </div>
         </div>
-        {!reduced && (
-          <button
-            type="button"
-            className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-bg-sunk hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-            onClick={() => setPaused((value) => !value)}
-            aria-label={paused ? "Resume tools marquee" : "Pause tools marquee"}
-            title={paused ? "Resume tools marquee" : "Pause tools marquee"}
-          >
-            {paused ? <Play size={14} fill="currentColor" aria-hidden /> : <Pause size={14} aria-hidden />}
-          </button>
-        )}
       </div>
     </section>
   );

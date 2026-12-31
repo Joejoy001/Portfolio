@@ -2,6 +2,7 @@ import { SiteProvider } from "./lib/store";
 import { ThemeProvider } from "./lib/theme";
 import { RouterProvider, useLocation } from "./lib/router";
 import { Nav } from "./components/Nav";
+import { HomeIntro } from "./components/HomeIntro";
 import { Footer } from "./components/Footer";
 import { Home } from "./pages/Home";
 import { AboutPage } from "./pages/AboutPage";
@@ -11,7 +12,7 @@ import { ContactPage } from "./pages/ContactPage";
 import { lazy, Suspense } from "react";
 import { MotionConfig } from "motion/react";
 import { ErrorBoundary } from "./components/ErrorBoundary";
-import { DriftField, Grain, PageFade, ScrollProgress } from "./components/Chrome";
+import { Grain, PageFade, ScrollProgress } from "./components/Chrome";
 
 /* A lazy chunk can fail to load when a deploy has replaced the hashed asset
    that this page's HTML points at (a stale tab, or a flaky network). Without
@@ -73,7 +74,7 @@ function Shell() {
       >
         Skip to content
       </a>
-      <DriftField />
+      {pathname === "/" && <HomeIntro />}
       <Nav />
       <ScrollProgress />
       <main id="main" className="relative z-[2] flex-1">

@@ -472,14 +472,14 @@ function Overview({
   onPublish: () => void;
 }) {
   const imageCount = useMemo(() => {
-    const list = [content.identity.heroImage, content.seo.ogImage];
+    const list = [content.identity.aboutImage, content.seo.ogImage];
     content.projects.forEach((p) => list.push(p.image));
     content.testimonials.items.forEach((t) => list.push(t.avatar));
     return list.filter(Boolean).length;
   }, [content]);
 
   const checks = [
-    { label: "Hero photo uploaded", done: Boolean(content.identity.heroImage), tab: "hero" as Tab },
+    { label: "Hero artwork included", done: true, tab: "hero" as Tab },
     { label: "Project screenshots added", done: content.projects.every((p) => p.image), tab: "projects" as Tab },
     { label: "Testimonials collected", done: content.testimonials.items.length > 0, tab: "testimonials" as Tab },
     { label: "Calendly booking link set", done: Boolean(content.contact.calendly), tab: "contact" as Tab },
@@ -642,39 +642,30 @@ function HeroEditor() {
   const { content, update } = useSite();
   return (
     <div className="grid gap-5">
-      <Card title="The portrait" desc="This is the photo in the middle of the page. Upload a cut-out with a transparent or plain background for the best result.">
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-          <ImagePicker
-            label="Hero photo"
-            value={content.identity.heroImage}
-            onChange={(v) => update((d) => void (d.identity.heroImage = v))}
-            aspect="aspect-[3/4]"
-            placeholder="Upload your portrait"
-            hint="Portrait orientation, at least 900px wide."
-          />
+      <Card title="Hero artwork" desc="This full-width black-and-white portrait with a warm red glow is the fixed homepage backdrop. Your headline, role, contact details, and calls to action remain editable below.">
+        <div className="grid gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
+          <figure className="overflow-hidden rounded-2xl border border-line bg-[#090909]">
+            <img
+              src="/hero/hero-backdrop.png"
+              alt="Black-and-white portrait against a dark red glow, used as the homepage hero backdrop"
+              width={1440}
+              height={720}
+              className="aspect-[2/1] w-full object-cover"
+            />
+            <figcaption className="p-3 text-[0.74rem] font-semibold text-muted">
+              Included in the website bundle and displayed edge to edge on the homepage.
+            </figcaption>
+          </figure>
           <div className="grid content-start gap-4">
             <ImagePicker
               label="About section photo"
               value={content.identity.aboutImage}
               onChange={(v) => update((d) => void (d.identity.aboutImage = v))}
               aspect="aspect-[4/5]"
-              placeholder="Upload a second portrait"
-              hint="Used in the About block. Falls back to the hero photo."
+              placeholder="Upload a portrait for About"
+              hint="Used in the About section."
             />
-            <Field label="Photo shape" hint="Change the crop inside the paper snapshot frame.">
-              <select
-                className="field"
-                value={content.identity.heroShape}
-                onChange={(e) =>
-                  update((d) => void (d.identity.heroShape = e.target.value as SiteContent["identity"]["heroShape"]))
-                }
-              >
-                <option value="arch">Arch (reference style)</option>
-                <option value="circle">Circle</option>
-                <option value="squircle">Squircle</option>
-              </select>
-            </Field>
-            <Field label="Availability pill" hint="The small tag above the headline.">
+            <Field label="Availability" hint="Shown beside the greeting and in the hero contact strip.">
               <Input value={content.identity.availability} onChange={(v) => update((d) => void (d.identity.availability = v))} />
             </Field>
             <Field label="Monogram" hint="Two letters used on the logo and the photo placeholder.">
@@ -684,15 +675,15 @@ function HeroEditor() {
         </div>
       </Card>
 
-      <Card title="Headline" desc="Your name wraps into the bold two-line headline; the lead-in and smaller tail are optional.">
+      <Card title="Headline" desc="The opening headline puts the lead-in and first name in white, with the rest of your name highlighted in warm orange.">
         <div className="grid gap-4 sm:grid-cols-3">
-          <Field label="Lead-in" hint="Optional line above the name.">
+          <Field label="Lead-in" hint="Prefix before your name. Leave blank to use “I'm”.">
             <Input value={content.hero.titleLead} onChange={(v) => update((d) => void (d.hero.titleLead = v))} />
           </Field>
           <Field label="Your name">
             <Input value={content.hero.titleName} onChange={(v) => update((d) => void (d.hero.titleName = v))} />
           </Field>
-          <Field label="Tail (optional)" hint="e.g. Product Designer">
+          <Field label="Role override (optional)" hint="Overrides your main role in the line below your name, e.g. Product Designer.">
             <Input value={content.hero.titleTail} onChange={(v) => update((d) => void (d.hero.titleTail = v))} />
           </Field>
         </div>
@@ -701,7 +692,7 @@ function HeroEditor() {
             <Textarea value={content.hero.subhead} onChange={(v) => update((d) => void (d.hero.subhead = v))} rows={3} />
           </Field>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Availability badge" hint="The small status pill above your name.">
+            <Field label="Greeting status" hint="Shown beside the greeting at the top of the hero.">
               <Input value={content.hero.kicker} onChange={(v) => update((d) => void (d.hero.kicker = v))} />
             </Field>
             <Field label="Primary button">
@@ -1556,19 +1547,9 @@ function ThemeEditor() {
         </div>
       </Card>
 
-      <Card title="Hero layout & finish">
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Homepage hero">
-            <select
-              className="field"
-              value={content.theme.heroLayout}
-              onChange={(event) => update((draft) => void (draft.theme.heroLayout = event.target.value as SiteContent["theme"]["heroLayout"]))}
-            >
-              <option value="split">Split — copy beside portrait</option>
-              <option value="centered">Centered — portrait below copy</option>
-            </select>
-          </Field>
-          <Field label="Snapshot card corners">
+      <Card title="Surface finish">
+        <div className="grid gap-4">
+          <Field label="Card corners">
             <select
               className="field"
               value={content.theme.radius}

@@ -1,92 +1,27 @@
 @import "tailwindcss";
-/* Fonts are picked for the subject, not by habit (unvibe rule 6).
-   Bricolage Grotesque and Manrope were both on the banned list, so they
-   are gone. What replaced them:
-   - Source Serif 4 carries the headings and the signature. A serif for an
-     automation specialist is the opposite of the safe template choice, and
-     it reads like a document of record rather than a startup landing page.
-   - JetBrains Mono is already in the tree and now does the small labels.
-     It is a typewriter face, so structure, counts and stages look indexed
-     instead of advertised.
-   - Instrument Serif italic is kept for one job only: the name in the hero,
-     which is the hand-written signature of the page. */
-/* Latin subset only. The full @fontsource stylesheet ships six language
-   subsets per weight, so four faces became 24 files and every visitor paid
-   for Cyrillic and Vietnamese they will never see. Two weights is the rule. */
+/* One family across the public site, including the serif/mono utility classes.
+   Latin variable files keep the chosen Plus Jakarta Sans face self-hosted. */
 @font-face {
-  font-family: "Source Serif 4";
+  font-family: "Plus Jakarta Sans";
   font-style: normal;
   font-display: swap;
-  font-weight: 400 600;
-  src: url("@fontsource/source-serif-4/files/source-serif-4-latin-400-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  src: url("@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2-variations");
 }
 @font-face {
-  font-family: "Source Serif 4";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 500;
-  src: url("@fontsource/source-serif-4/files/source-serif-4-latin-500-normal.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Source Serif 4";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 600;
-  src: url("@fontsource/source-serif-4/files/source-serif-4-latin-600-normal.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Source Serif 4";
+  font-family: "Plus Jakarta Sans";
   font-style: italic;
   font-display: swap;
-  font-weight: 400;
-  src: url("@fontsource/source-serif-4/files/source-serif-4-latin-400-italic.woff2") format("woff2");
-}
-/* unvibe rule 6 bans Instrument Serif outright — it names the overused
-   serif trio as Instrument Serif, Playfair Display and Fraunces. It was
-   replaced with Bodoni Moda: a Didone with a genuine italic, much higher
-   stroke contrast, and none of the "AI portfolio default" association. */
-@font-face {
-  font-family: "Bodoni Moda Variable";
-  font-style: italic;
-  font-display: swap;
-  font-weight: 400 900;
-  src: url("@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-wght-italic.woff2") format("woff2-variations");
-}
-@font-face {
-  font-family: "Bodoni Moda Variable";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 400 900;
-  src: url("@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-wght-normal.woff2") format("woff2-variations");
-}
-@font-face {
-  font-family: "Caveat Variable";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 400 700;
-  src: url("@fontsource-variable/caveat/files/caveat-latin-wght-normal.woff2") format("woff2-variations");
-}
-@font-face {
-  font-family: "Figtree Variable";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 300 900;
-  src: url("@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2") format("woff2-variations");
-}
-@font-face {
-  font-family: "JetBrains Mono Variable";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 100 800;
-  src: url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 200 800;
+  src: url("@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-italic.woff2") format("woff2-variations");
 }
 
 @theme {
-  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --font-sans: "Figtree Variable", "Figtree", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Bodoni Moda Variable", "Bodoni Moda", Georgia, serif;
-  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
-  --font-hand: "Caveat Variable", "Caveat", ui-rounded, cursive;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 
   /* named by job, not by hue (unvibe finish standard). The legacy names
      below stay as aliases so the ~200 existing `bg-cream` / `text-ink`
@@ -122,7 +57,7 @@
   --color-cream-deep: var(--color-bg-sunk);
   --color-accent-2: var(--color-accent);
 
-  --display-weight: 400;
+  --display-weight: 600;
   --display-tracking: -0.03em;
   --display-tracking-xl: -0.04em;
   --display-stretch: 96%;
@@ -154,9 +89,7 @@ html {
 
 body {
   margin: 0;
-  /* body copy is the humanist sans; the serif is reserved for `display`,
-     so headings and prose have different texture instead of one flat voice */
-  /* notch / home-indicator breathing room on phones */
+  /* Notch / home-indicator breathing room on phones. */
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);
   background: var(--color-cream);
@@ -183,7 +116,7 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-block: 4rem;
+  padding-block: 3rem;
   @media (min-width: 1024px) {
     /* one screen is the ceiling, not a target: a section only grows to fill
        the viewport when its content nearly does, otherwise the padding sets
@@ -221,7 +154,6 @@ body {
   letter-spacing: var(--display-tracking, -0.03em);
   line-height: 1.02;
   text-wrap: balance;
-  font-variation-settings: "opsz" 96, "wdth" 96;
 }
 
 /* hero-size display text takes the extra tracking and the last of the squeeze */
@@ -372,8 +304,7 @@ body {
 }
 
 .marquee-track:hover,
-.marquee-track:focus-within,
-.marquee-track.is-paused {
+.marquee-track:focus-within {
   animation-play-state: paused;
 }
 
@@ -575,9 +506,13 @@ img {
 }
 
 @media (max-width: 640px) {
+  .container-x {
+    padding-inline: 1rem;
+  }
+
   .mobile-justify {
-    text-align: justify;
-    text-justify: inter-word;
+    text-align: left;
+    text-justify: auto;
     hyphens: auto;
   }
 
@@ -636,9 +571,9 @@ html[data-theme="dark"] {
 
   /* Fallback dark palette; SiteProvider replaces these with the selected
      preset's matching dark tokens once the saved site content is loaded. */
-  --color-bg: #000000;
-  --color-bg-sunk: #080808;
-  --color-paper: #0d0d0d;
+  --color-bg: #0f0f0f;
+  --color-bg-sunk: #0a0a0a;
+  --color-paper: #121212;
   --color-line: #262626;
   --color-ink: #f2f2ef;
   --color-ink-2: #dfdfdc;
@@ -691,6 +626,66 @@ html[data-theme="dark"] .site-grain {
 
 html[data-grain="false"] .site-grain {
   display: none;
+}
+
+/* ---------- cinematic home hero ---------- */
+.hero-atmosphere {
+  background:
+    radial-gradient(ellipse 76% 118% at -3% 43%, rgba(132, 35, 7, 0.98) 0%, rgba(88, 25, 12, 0.78) 34%, rgba(26, 17, 14, 0.35) 67%, transparent 100%),
+    linear-gradient(108deg, #210c06 0%, #101010 51%, #080808 100%);
+}
+
+.hero-artwork {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-grid {
+  z-index: 1;
+  opacity: 0.38;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.55) 54%, transparent 88%);
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.55) 54%, transparent 88%);
+}
+
+.hero-artwork-shade {
+  background: linear-gradient(0deg, rgba(9, 9, 9, 0.82) 0%, rgba(9, 9, 9, 0.12) 18%, transparent 36%);
+}
+
+.hero-name-accent {
+  color: #ff6244;
+}
+
+@media (max-width: 767px) {
+  .hero-atmosphere {
+    background:
+      radial-gradient(ellipse 112% 46% at -18% 8%, rgba(131, 34, 7, 0.72) 0%, rgba(73, 23, 12, 0.48) 42%, transparent 100%),
+      linear-gradient(180deg, #140805 0%, #090909 54%);
+  }
+
+  .hero-artwork {
+    top: 3.5rem;
+    right: -12.5rem;
+    bottom: auto;
+    left: auto;
+    width: auto;
+    height: min(100vw, 25rem);
+    object-fit: contain;
+    object-position: right top;
+  }
+
+  .hero-artwork-shade {
+    background:
+      linear-gradient(90deg, rgba(9, 9, 9, 0.7) 0%, rgba(9, 9, 9, 0.55) 42%, rgba(9, 9, 9, 0.18) 76%, transparent 100%),
+      linear-gradient(0deg, #090909 0%, rgba(9, 9, 9, 0.82) 31%, rgba(9, 9, 9, 0.18) 56%, transparent 73%);
+  }
 }
 
 /* ---------------------------------------------------------------- toggle --- */

@@ -13,7 +13,7 @@ export function MediaEditor() {
 
   const usage = (ref: string): string[] => {
     const hits: string[] = [];
-    if (content.identity.heroImage === ref) hits.push("Hero portrait");
+    if (content.identity.aboutImage === ref) hits.push("About portrait");
     if (content.seo.ogImage === ref) hits.push("Share image");
     content.projects.forEach((p) => p.image === ref && hits.push(p.title));
     content.testimonials.items.forEach((t) => t.avatar === ref && hits.push(`Testimonial · ${t.name}`));

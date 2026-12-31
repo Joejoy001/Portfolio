@@ -183,7 +183,7 @@ export const defaultContent: SiteContent = {
     name: "Ayomide Joseph",
     firstName: "Ayomide",
     role: "AI Automation Specialist",
-    role2: "Workflow Strategist",
+    role2: "",
     email: "Josephayomide013@gmail.com",
     monogram: "AJ",
     location: "Lagos, Nigeria",

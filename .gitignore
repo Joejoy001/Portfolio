@@ -6,6 +6,9 @@ dist
 .DS_Store
 tsconfig.tsbuildinfo
 
+# local browser QA screenshots and preview artifacts
+.arena/
+
 # preview renders, not shipped
 preview-hero-overlay.png
 

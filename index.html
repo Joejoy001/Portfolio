@@ -8,28 +8,19 @@
       name="description"
       content="AI Automation Specialist and Workflow Strategist. I help businesses build systems that remove repetitive work and scale without extra effort."
     />
-    <meta name="theme-color" content="#faf9f6" />
-    <!--
-      Runs before the first paint so the correct theme is on <html> before the
-      stylesheet matters. Without this, a dark-mode visitor sees a white page
-      flash for one frame on every navigation. Kept inline and synchronous on
-      purpose; a deferred script would be too late.
-    -->
+    <meta name="theme-color" content="#0f0f0f" />
+    <!-- Apply the saved choice before first paint; new visitors start on the
+         charcoal canvas, regardless of the operating-system color preference. -->
     <script>
       (function () {
         try {
           var stored = localStorage.getItem("ayomide.theme.v1");
-          var theme =
-            stored === "light" || stored === "dark"
-              ? stored
-              : window.matchMedia("(prefers-color-scheme: dark)").matches
-                ? "dark"
-                : "light";
+          var theme = stored === "light" || stored === "dark" ? stored : "dark";
           document.documentElement.setAttribute("data-theme", theme);
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#faf9f6");
+          if (meta) meta.setAttribute("content", theme === "dark" ? "#0f0f0f" : "#faf9f6");
         } catch (e) {
-          document.documentElement.setAttribute("data-theme", "light");
+          document.documentElement.setAttribute("data-theme", "dark");
         }
       })();
     </script>
@@ -41,8 +32,8 @@
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <!-- the headline face loads first so the name never flashes unstyled -->
-    <link rel="preload" as="font" type="font/woff2" href="/assets/source-serif-4-latin-400-normal.woff2" crossorigin />
-    <link rel="preload" as="image" href="/portraits/about.webp" fetchpriority="high" />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/plus-jakarta-sans-latin-wght-normal.woff2" crossorigin />
+    <link rel="preload" as="image" href="/hero/hero-backdrop.png" fetchpriority="high" />
     <link rel="canonical" href="https://josephayomide-portfolio.vercel.app/" />
     <meta name="author" content="Joseph Ayomide" />
     <meta name="robots" content="index,follow" />

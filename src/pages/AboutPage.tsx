@@ -34,10 +34,10 @@ export function AboutPage() {
     <>
       {/* ── statement: portrait on the left, copy on the right ───── */}
       <section className="relative overflow-hidden pb-14 pt-[6.5rem] sm:pt-28">
-        <div className="container-x grid gap-10 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:gap-14">
+        <div className="container-x grid gap-7 sm:gap-10 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:gap-14">
           {/* portrait — contained, not floating, as in the reference */}
           <motion.div
-            className="relative mx-auto w-full max-w-[22rem] lg:mx-0"
+            className="relative mx-auto w-full max-w-[20rem] sm:max-w-[22rem] lg:mx-0"
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: ease.out, delay: 0.1 }}

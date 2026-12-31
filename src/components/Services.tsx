@@ -9,7 +9,9 @@ import { useCanHover } from "../lib/useCanHover";
 
 export function Services() {
   const { services, deliverables } = useContent();
-  const [open, setOpen] = useState(0);
+  const [open, setOpen] = useState(() =>
+    typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches ? 0 : -1,
+  );
   const reduced = useReducedMotion();
   const canHover = useCanHover();
 
@@ -31,10 +33,9 @@ export function Services() {
                   onMouseEnter={() => {
                     if (canHover) setOpen(i);
                   }}
-                  onFocusCapture={() => setOpen(i)}
                   whileHover={reduced || !canHover ? undefined : { y: -4 }}
                   transition={{ type: "spring", stiffness: 260, damping: 22 }}
-                  className={`group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] border p-6 transition-colors duration-300 ${
+                  className={`group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] border p-5 transition-colors duration-300 sm:p-6 ${
                     active
                       ? "border-ink bg-inverse text-inverse-fg shadow-[0_40px_80px_-56px_rgba(16,19,26,.9)]"
                       : "border-line bg-paper hover:border-ink/25"
@@ -74,7 +75,7 @@ export function Services() {
                     {s.desc}
                   </p>
 
-                  {/* Hover and keyboard focus preview the details; the button keeps them available to touch users. */}
+                  {/* Fine-pointer hover previews details; the disclosure button also works on touch and keyboard. */}
                   <motion.div
                     id={`service-details-${i}`}
                     aria-labelledby={`service-title-${i}`}
@@ -129,7 +130,7 @@ export function Services() {
           <Stagger className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" each={0.06}>
             {deliverables.items.map((d) => (
               <StaggerItem key={d.title} className="h-full">
-                <article className="group h-full rounded-[1.4rem] border border-line bg-paper p-6 transition-colors hover:border-ink/20">
+                <article className="group h-full rounded-[1.4rem] border border-line bg-paper p-5 transition-colors hover:border-ink/20 sm:p-6">
                   <div className="flex items-center justify-between">
                     <motion.span
                       whileHover={reduced || !canHover ? undefined : { rotate: -8, scale: 1.08 }}

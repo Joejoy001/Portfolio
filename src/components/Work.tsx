@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useContent } from "../lib/store";
 import { Chip, SectionHeading } from "./ui";
 import { ArrowUpRight, Sparkles } from "lucide-react";
@@ -149,16 +149,125 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
   );
 }
 
-export function WorkSection() {
-  const { work, projects } = useContent();
-  const [cat, setCat] = useState("All");
-  const cats = ["All", ...Array.from(new Set(projects.map((p) => p.category)))];
-  const shown = projects.filter((p) => cat === "All" || p.category === cat);
-  const visible = cat === "All" ? shown.slice(0, 3) : shown;
+function StackedProjectCard({
+  project,
+  index,
+  total,
+  progress,
+}: {
+  project: Project;
+  index: number;
+  total: number;
+  progress: MotionValue<number>;
+}) {
+  const src = useImage(project.image);
+  const reduced = useReducedMotion();
+  const projectHref = `/portfolio/${project.slug}`;
+  const slot = 1 / Math.max(total - 1, 1);
+  const entryStart = index === 0 ? 0 : Math.max(0, index * slot - slot * 0.14);
+  const entryEnd = Math.max(entryStart + 0.001, Math.min(1, index * slot + slot * 0.14));
+  const fadeStart = (index + 1) * slot - slot * 0.15;
+  const fadeEnd = (index + 1) * slot + slot * 0.15;
+  const fadesOut = index < total - 1;
+  const opacity = useTransform(
+    progress,
+    [entryStart, entryEnd, fadeStart, fadeEnd],
+    [1, 1, 1, fadesOut ? 0.035 : 1],
+  );
+  const scale = useTransform(
+    progress,
+    [entryStart, entryEnd, fadeStart, fadeEnd],
+    [index === 0 ? 1 : 0.97, 1, 1, fadesOut ? 0.96 : 1],
+  );
+  const y = useTransform(
+    progress,
+    [entryStart, entryEnd, fadeStart, fadeEnd],
+    [index === 0 ? 0 : 22, 0, 0, fadesOut ? -14 : 0],
+  );
 
   return (
-    <section id="work" style={{ "--h": 1 } as React.CSSProperties}
-      className="shell scroll-mt-28 overflow-hidden bg-cream-deep/50">
+    <motion.article
+      style={reduced ? undefined : { opacity, scale, y }}
+      className="grid h-full overflow-hidden rounded-xl border border-white/[0.08] bg-[#121212] text-white shadow-[0_28px_100px_-60px_rgba(0,0,0,.92)] md:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)]"
+    >
+      <div className="order-2 flex min-h-[18rem] flex-col justify-between p-5 sm:order-1 sm:p-7 lg:p-8">
+        <div>
+          <div className="flex flex-wrap gap-2">
+            <span className="rounded-full border border-white/10 px-3 py-1 text-[0.64rem] font-bold uppercase tracking-[0.12em] text-white/75">
+              {project.category}
+            </span>
+            {project.tools[0] && (
+              <span className="rounded-full border border-white/10 px-3 py-1 text-[0.64rem] font-bold uppercase tracking-[0.12em] text-white/75">
+                {project.tools[0]}
+              </span>
+            )}
+          </div>
+          <h3 className="mt-3 max-w-[25rem] font-sans text-[clamp(1.55rem,3vw,2.45rem)] font-semibold leading-[1.08] tracking-[-0.05em]">
+            {project.title}
+          </h3>
+        </div>
+
+        <div className="mt-8">
+          <p className="line-clamp-4 max-w-[30rem] text-[0.85rem] leading-relaxed text-white/65 sm:text-[0.92rem]">
+            {project.problem}
+          </p>
+          <p className="mt-3 line-clamp-2 text-[0.74rem] font-semibold leading-relaxed text-white/65">
+            Outcome: {project.result}
+          </p>
+          <Link
+            to={projectHref}
+            className="mt-5 inline-flex items-center gap-1.5 text-[0.72rem] font-bold uppercase tracking-[0.14em] text-[#ff6244] underline decoration-[#ff6244]/45 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+          >
+            View details <ArrowUpRight size={14} strokeWidth={2.5} aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
+
+      <Link
+        to={projectHref}
+        aria-label={`${project.category} — view ${project.title} project`}
+        className="group relative order-1 block aspect-[16/9] overflow-hidden bg-inverse sm:order-2 md:aspect-auto md:min-h-[26rem]"
+      >
+        {src ? (
+          <img
+            src={src}
+            alt=""
+            width={1200}
+            height={750}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.025]"
+          />
+        ) : (
+          <WorkflowArt seed={index + 3} label={project.category} />
+        )}
+        <span aria-hidden="true" className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10" />
+      </Link>
+    </motion.article>
+  );
+}
+
+export function WorkSection({ stacked = false }: { stacked?: boolean }) {
+  const { work, projects } = useContent();
+  const [cat, setCat] = useState("All");
+  const reduced = useReducedMotion();
+  const stackRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: stackProgress } = useScroll({
+    target: stackRef,
+    // A 99% endpoint keeps Motion on its cross-browser scroll listener rather
+    // than native keyframe offsets, which must stay inside the 0–1 range.
+    offset: ["start start", "end 99%"],
+  });
+  const cats = ["All", ...Array.from(new Set(projects.map((p) => p.category)))];
+  const shown = projects.filter((p) => cat === "All" || p.category === cat);
+  const visible = stacked || cat !== "All" ? shown : shown.slice(0, 3);
+
+  return (
+    <section
+      id="work"
+      style={{ "--h": 1 } as React.CSSProperties}
+      className={stacked ? "relative scroll-mt-20 py-16 sm:py-20" : "shell scroll-mt-28 overflow-hidden bg-cream-deep/50"}
+    >
       <div className="container-x">
         <Rise>
           <SectionHeading
@@ -193,22 +302,44 @@ export function WorkSection() {
           />
         </Rise>
 
-        <AnimatePresence mode="popLayout">
-          <motion.div id="featured-projects" layout className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {visible.map((p, i) => (
-              <motion.div
-                key={p.id}
-                layout
-                initial={{ opacity: 0, y: 22, scale: 0.97 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.24 } }}
-                transition={{ duration: 0.85, ease: ease.out, delay: i * 0.09 }}
-              >
-                <ProjectCard project={p} index={i} />
-              </motion.div>
-            ))}
-          </motion.div>
-        </AnimatePresence>
+        {stacked ? (
+          <div ref={stackRef} id="featured-projects" className="mt-10">
+            <AnimatePresence initial={false} mode="popLayout">
+              {visible.map((p, i) => (
+                <motion.div
+                  key={p.id}
+                  layout
+                  initial={reduced ? false : { opacity: 0, y: 24, scale: 0.985 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.97, transition: { duration: reduced ? 0 : 0.2 } }}
+                  transition={{ duration: reduced ? 0 : 0.7, ease: ease.out, delay: reduced ? 0 : i * 0.07 }}
+                  className="sticky pb-4"
+                  style={{ top: `${5.5 + i * 1.15}rem`, zIndex: i + 1 }}
+                >
+                  <StackedProjectCard project={p} index={i} total={visible.length} progress={stackProgress} />
+                </motion.div>
+              ))}
+            </AnimatePresence>
+            <div aria-hidden="true" className="h-[35vh] min-h-32" />
+          </div>
+        ) : (
+          <AnimatePresence mode="popLayout">
+            <motion.div id="featured-projects" layout className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {visible.map((p, i) => (
+                <motion.div
+                  key={p.id}
+                  layout
+                  initial={{ opacity: 0, y: 22, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.24 } }}
+                  transition={{ duration: 0.85, ease: ease.out, delay: i * 0.09 }}
+                >
+                  <ProjectCard project={p} index={i} />
+                </motion.div>
+              ))}
+            </motion.div>
+          </AnimatePresence>
+        )}
 
         <Rise delay={0.05}>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">

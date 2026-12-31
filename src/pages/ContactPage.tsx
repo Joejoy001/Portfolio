@@ -264,7 +264,7 @@ export function ContactPage() {
       <section id="project-brief" className="scroll-mt-28 pb-10">
         <div className="container-x">
           <Rise>
-            <div className="card p-6 sm:p-9">
+            <div className="card p-5 sm:p-9">
               {sent ? (
                 <div className="grid place-items-center py-14 text-center">
                   <span className="grid h-14 w-14 place-items-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">

@@ -89,7 +89,7 @@ export function Roi() {
 
         <div className="mt-10 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)]">
           <Rise>
-            <div className="card p-6 sm:p-8">
+            <div className="card p-5 sm:p-8">
               <div className="flex items-center gap-2.5">
                 <span className="grid h-9 w-9 place-items-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
                   <Calculator size={17} />
@@ -132,7 +132,7 @@ export function Roi() {
           </Rise>
 
           <Rise delay={0.08}>
-            <div className="relative flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-inverse p-6 text-inverse-fg sm:p-8">
+            <div className="relative flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-inverse p-5 text-inverse-fg sm:p-8">
               <div
                 aria-hidden
                 className="absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[var(--accent)]/25 blur-3xl"

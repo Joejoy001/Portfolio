@@ -43,7 +43,7 @@ export const PALETTE_PRESETS: PalettePreset[] = [
       inverse: "#171715", inverseFg: "#f6f4ef", mint: "#14825f",
     },
     dark: {
-      bg: "#000000", bgSunk: "#080808", paper: "#0d0d0d", line: "#262626",
+      bg: "#0f0f0f", bgSunk: "#0a0a0a", paper: "#121212", line: "#262626",
       ink: "#f2f2ef", ink2: "#dfdfdc", ink3: "#c7c7c3", muted: "#a09f99",
       inverse: "#151515", inverseFg: "#f6f4ef", mint: "#3ddc9a",
     },
