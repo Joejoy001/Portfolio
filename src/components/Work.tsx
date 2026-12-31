@@ -202,7 +202,7 @@ function StackedProjectCard({
               </span>
             )}
           </div>
-          <h3 className="mt-3 max-w-[25rem] font-sans text-[clamp(1.55rem,3vw,2.45rem)] font-semibold leading-[1.08] tracking-[-0.05em]">
+          <h3 className="mt-3 max-w-[25rem] font-sans text-[clamp(1.55rem,3vw,2.45rem)] font-semibold leading-[1.08] tracking-[-0.035em]">
             {project.title}
           </h3>
         </div>

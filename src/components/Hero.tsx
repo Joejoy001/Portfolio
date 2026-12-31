@@ -49,7 +49,7 @@ export function Hero() {
             className="relative z-10 w-full max-w-[38rem] pb-7 sm:pb-10 lg:pb-14"
           >
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              <p className="flex items-center gap-2 text-[1rem] font-semibold tracking-[-0.02em] text-white/95 sm:text-[1.06rem]">
+              <p className="flex items-center gap-2 text-[1rem] font-semibold tracking-[-0.01em] text-white/95 sm:text-[1.06rem]">
                 <span aria-hidden="true" className="grid h-5 w-5 place-items-center text-[#ffc96b]">
                   <Hand size={17} strokeWidth={2.2} className="-rotate-12" />
                 </span>
@@ -64,14 +64,14 @@ export function Hero() {
             <h1
               id="hero-title"
               aria-label={`${hero.titleLead.trim() || "I'm"} ${hero.titleName || identity.name}`}
-              className="mt-5 max-w-full text-balance font-sans text-[clamp(3.15rem,5vw,4.1rem)] font-extrabold leading-[0.98] tracking-[-0.065em] text-white sm:mt-6"
+              className="mt-5 max-w-full text-balance font-sans text-[clamp(3.15rem,5vw,4.1rem)] font-extrabold leading-[0.98] tracking-[-0.05em] text-white sm:mt-6"
             >
               <span>{hero.titleLead.trim() || "I'm"}</span>{" "}
               <span>{firstName}</span>{" "}
               {lastName && <span className="hero-name-accent">{lastName}</span>}
             </h1>
 
-            <p className="mt-4 max-w-[39rem] text-[clamp(1.36rem,2.6vw,1.95rem)] font-semibold leading-[1.18] tracking-[-0.035em] text-white/95 sm:mt-5">
+            <p className="mt-4 max-w-[39rem] text-[clamp(1.36rem,2.6vw,1.95rem)] font-semibold leading-[1.18] tracking-[-0.02em] text-white/95 sm:mt-5">
               I am {roleArticle} {role}
             </p>
             <p className="mt-4 max-w-[30rem] text-[0.96rem] leading-[1.8] text-white/70 sm:text-[1.02rem]">

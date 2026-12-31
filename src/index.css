@@ -58,8 +58,8 @@
   --color-accent-2: var(--color-accent);
 
   --display-weight: 600;
-  --display-tracking: -0.03em;
-  --display-tracking-xl: -0.04em;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.03em;
   --display-stretch: 96%;
 
   --radius-card: 1.75rem;
@@ -95,6 +95,8 @@ body {
   background: var(--color-cream);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  letter-spacing: 0.005em;
+  word-spacing: 0.025em;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -166,7 +168,7 @@ body {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   color: var(--accent);
 }
 

@@ -116,7 +116,7 @@ export function Nav() {
             className="group inline-flex items-center"
             aria-label={`${content.identity.monogram}. ${content.identity.name}, home`}
           >
-            <span className={`font-sans text-[1.35rem] font-black leading-none tracking-[-0.08em] transition-opacity group-hover:opacity-70 ${overHero ? "text-white" : "text-ink"}`}>
+            <span className={`font-sans text-[1.35rem] font-black leading-none tracking-[-0.06em] transition-opacity group-hover:opacity-70 ${overHero ? "text-white" : "text-ink"}`}>
               {content.identity.monogram}<span className="text-[var(--accent)]">.</span>
             </span>
           </Link>
