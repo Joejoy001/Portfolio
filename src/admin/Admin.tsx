@@ -1080,6 +1080,45 @@ function ServicesEditor() {
 
 /* ================================= projects ================================ */
 
+function ToolListInput({
+  items,
+  onChange,
+}: {
+  items: string[];
+  onChange: (items: string[]) => void;
+}) {
+  const savedText = items.join(", ");
+  const [draft, setDraft] = useState(savedText);
+
+  // Keep the draft local while typing so commas and trailing spaces aren't
+  // removed by parsing on every keystroke. Sync only when saved data changes.
+  useEffect(() => setDraft(savedText), [savedText]);
+
+  const commit = useCallback(() => {
+    const next = draft
+      .split(/[,\n]/)
+      .map((item) => item.trim())
+      .filter(Boolean);
+    onChange(next);
+    setDraft(next.join(", "));
+  }, [draft, onChange]);
+
+  return (
+    <Input
+      value={draft}
+      onChange={setDraft}
+      onBlur={commit}
+      onKeyDown={(event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          commit();
+        }
+      }}
+      placeholder="e.g. n8n, Airtable, Make"
+    />
+  );
+}
+
 function ProjectsEditor() {
   const { content, update } = useSite();
   const [open, setOpen] = useState<string | null>(content.projects[0]?.id ?? null);
@@ -1150,16 +1189,16 @@ function ProjectsEditor() {
               />
             </Field>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Tools (card chips)" hint="Comma separated.">
-                <Input
-                  value={p.tools.join(", ")}
-                  onChange={(v) => update((d) => void (d.projects[i].tools = v.split(",").map((t) => t.trim()).filter(Boolean)))}
+              <Field label="Tools (card chips)" hint="Separate with commas; press Enter or click away to save.">
+                <ToolListInput
+                  items={p.tools}
+                  onChange={(tools) => update((d) => void (d.projects[i].tools = tools))}
                 />
               </Field>
-              <Field label="Full tool list (case study)" hint="Comma separated.">
-                <Input
-                  value={p.toolsFull.join(", ")}
-                  onChange={(v) => update((d) => void (d.projects[i].toolsFull = v.split(",").map((t) => t.trim()).filter(Boolean)))}
+              <Field label="Full tool list (case study)" hint="Separate with commas; press Enter or click away to save.">
+                <ToolListInput
+                  items={p.toolsFull}
+                  onChange={(tools) => update((d) => void (d.projects[i].toolsFull = tools))}
                 />
               </Field>
             </div>
