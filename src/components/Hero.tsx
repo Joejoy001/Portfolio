@@ -22,7 +22,7 @@ export function Hero() {
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="hero-stage relative isolate min-h-svh overflow-hidden border-b border-white/10 bg-[#090909] text-white"
+      className="hero-stage relative isolate min-h-0 overflow-hidden border-b border-white/10 bg-[#090909] text-white md:min-h-svh"
     >
       <div aria-hidden="true" className="hero-atmosphere pointer-events-none absolute inset-0" />
       <img
@@ -40,13 +40,13 @@ export function Hero() {
       <div aria-hidden="true" className="hero-artwork-shade pointer-events-none absolute inset-0" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-14 bg-[#090909]/25" />
 
-      <div className="relative z-10 mx-auto flex min-h-svh w-full max-w-[1000px] flex-col px-5 pb-5 pt-[6.25rem] sm:px-8 sm:pb-7 sm:pt-[6.75rem] lg:pt-[5.75rem]">
-        <div className="flex flex-1 items-center">
+      <div className="relative z-10 mx-auto flex min-h-0 w-full max-w-[1000px] flex-col px-5 pb-5 pt-[5.25rem] md:min-h-svh md:pt-[6.75rem] sm:px-8 sm:pb-7 lg:pt-[5.75rem]">
+        <div className="flex flex-1 items-start md:items-center">
           <motion.div
             {...motionProps}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduced ? 0 : 0.75, ease: ease.out }}
-            className="relative z-10 w-full max-w-[38rem] pb-7 sm:pb-10 lg:pb-14"
+            className="relative z-10 w-full max-w-[38rem] pb-2 md:pb-10 lg:pb-14"
           >
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
               <p className="flex items-center gap-2 text-[0.8125rem] font-semibold leading-[1.45] tracking-normal text-white/95 sm:text-[1rem]">
@@ -78,7 +78,7 @@ export function Hero() {
               {hero.subhead}
             </p>
 
-            <div className="mt-6 flex items-center gap-3 sm:mt-8">
+            <div className="mt-4 flex items-center gap-3 md:mt-8">
               <Link
                 to="/contact"
                 className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/70 px-6 py-3 text-[0.88rem] font-semibold text-white transition-[background-color,border-color,transform] hover:-translate-y-0.5 hover:border-white hover:bg-white/10 active:translate-y-0"

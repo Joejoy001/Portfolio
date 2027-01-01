@@ -678,7 +678,7 @@ html[data-grain="false"] .site-grain {
     bottom: auto;
     left: auto;
     width: auto;
-    height: min(100vw, 25rem);
+    height: min(120vw, 25rem);
     object-fit: contain;
     object-position: right top;
   }
